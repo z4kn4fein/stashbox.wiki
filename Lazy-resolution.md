@@ -5,11 +5,13 @@ container.RegisterType<ICreature, Drow>("Drizzt");
 container.RegisterType<ICreature, Human>("Catti-brie");
 container.RegisterType<ICreature, Barbarian>("Wulfgar");
 container.RegisterType<ICreature, Halfling>("Regis");
-
-//resolution
+```
+Then you can get your service lazily loaded by wrapping your type request into a `Lazy<T>` type.
+```c#
 var lazyMemberOfTheCompanionsOfTheHall = container.Resolve<Lazy<ICreature>>("Regis");
-
-//or
+```
+This works for every other injection type as well.
+```c#
 class CompanionsOfTheHall
 {
 	[Dependency("Regis")]
