@@ -7,7 +7,7 @@ Stashbox contains three pre-defined Resolvers:
 * `EnumerableResolver`: It resolves every registered type of a service as an `IEnumerable` or array.
 * `LazyResolver`: It can resolve services registered into the container wrapped by a `Lazy<T>`.
 
-You can also specify a special rule to resolve services and extend the functionality of Stashbox. To achieve this you can register a custom `Resolver` implementation into Stashbox:
+You can also specify a special rule to resolve services and extend the functionality of Stashbox by registering a custom `Resolver` implementation into it:
 ```c#
 class MagicalWeaponResolver : Resolver
 {
