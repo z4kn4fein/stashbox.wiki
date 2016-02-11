@@ -1,17 +1,17 @@
 Stashbox is a lightweight, portable dependency injection framework for .NET based solutions.
 
-**Features**:
+##Features
 
- - Fluent interface and attributes for easier configuration
- - Child container
- - Lifetime scopes
- - Conditional resolution
- - IDisposable object tracking
- - Special type resolution like IEnumerable, arrays, `Lazy<T>`, generics
- - Custom resolvers can be added
- - Can be extended by container extensions
+ - *Fluent interface* - for faster and easier configuration.
+ - *Child container* - scopes can be managed with child containers with automatic fallback to parent when required.
+ - *Lifetime scopes* - including singleton and transient scope, custom lifetimes also can be used.
+ - *Conditional resolution* - attribute and parent-type based conditions can be specified.
+ - *IDisposable object tracking* - disposable objects are being disposed by the container when needed.
+ - *Special types* - including IEnumerable, arrays, `Lazy<T>` and open generic types.
+ - *Custom resolvers* - the built-in resolution operations can be extended by custom resolvers.
+ - *Container extensions* - the functionality of the container can be extended by custom extensions.
 
-**Supported platforms**:
+##Supported platforms
 
  - .NET 4.5 and above
  - Windows 8/8.1/10
