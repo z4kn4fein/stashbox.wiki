@@ -22,4 +22,4 @@ var drizzt = child.Resolve<IDrow>();
 ```
 > In the example above, `Twinkle` will be injected by the parent container, but if you registers a new service with the name Twinkle into the child, the child's one will be used.
 
-The extensions and the resolvers are being copied to the child from the parent during child creation.
+All the extensions and resolvers are being copied to the child from the parent during child creation.
