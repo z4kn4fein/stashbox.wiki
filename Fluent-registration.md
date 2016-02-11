@@ -11,4 +11,6 @@ container.PrepareType<IDrow, Drizzt>()
 	.WithFactory(() => new Drizzt())
 	.Register();
 ```
-You always have to finish the fluent configuration with the `Register()` or the `ReMap()` method. This is neccessary because when registrations and resolutions are executed concurrently, a registration could easily get an inconsistent state if it's being registered into the container too early. To avoid this only the `Register()` or `ReMap()` call will finalize the actual configuration and registers it into the container.
+You always have to finish the fluent configuration with the `Register()` or the `ReMap()` method. This is neccessary because when registrations and resolutions are executed concurrently, a registration could easily get an inconsistent state if it's being registered into the container too early. 
+
+To avoid this only the `Register()` or `ReMap()` call will finalize the actual configuration and registers it into the container.
