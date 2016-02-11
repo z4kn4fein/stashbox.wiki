@@ -1,4 +1,4 @@
-In some cases, you may want to use pre-evaluated values at resolution time to override the parameters which would be resolved by the container. You have two options to achieve this.
+In some cases, you may want to use pre-evaluated values at resolution time to override parameters which would be resolved by the container. You have two options to achieve this.
 ##Type overrides
 Override parameters by their type:
 ```c#
@@ -16,7 +16,7 @@ container.RegisterType<IHuman, Catti>();
 //resolution
 var catti = container.Resolve<IHuman>(overrides: new[] { new TypeOverride(typeof(IWeapon), new Taulmaril()) });
 ```
-> The configuration above indicates that instead of the standard registration, Stashbox will override Catti's weapon with Taulmaril.  
+> The configuration above indicates that instead of the registered `Khazidhea`, Stashbox will inject `Taulmaril` as Catti's weapon.  
 
 ##Named overrides
 Override parameters by their name:
