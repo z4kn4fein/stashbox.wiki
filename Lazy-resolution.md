@@ -6,7 +6,7 @@ container.RegisterType<ICreature, Human>("Catti-brie");
 container.RegisterType<ICreature, Barbarian>("Wulfgar");
 container.RegisterType<ICreature, Halfling>("Regis");
 ```
-Then you can get your service lazily loaded by wrapping your type request into a `Lazy<T>` type.
+Then you can get your service lazy loaded by wrapping your type request into a `Lazy<T>` type.
 ```c#
 var lazyMemberOfTheCompanionsOfTheHall = container.Resolve<Lazy<ICreature>>("Regis");
 ```
