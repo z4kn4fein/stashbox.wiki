@@ -5,11 +5,13 @@ container.RegisterType<ICreature, Drow>("Drizzt");
 container.RegisterType<ICreature, Human>("Catti-brie");
 container.RegisterType<ICreature, Barbarian>("Wulfgar");
 container.RegisterType<ICreature, Halfling>("Regis");
-
-//resolution
+```
+Then you can get all of your services by calling the `ResolveAll()` method.
+```c#
 var companionsOfTheHall = container.ResolveAll<ICreature>();
-
-//or
+```
+Or you can just let Stashbox to do the work for you.
+```c#
 class CompanionsOfTheHall
 {
 	public CompanionsOfTheHall(IEnumerable<ICreature> members)
