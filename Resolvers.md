@@ -1,6 +1,6 @@
 Stashbox internally maintains a resolution graph between the registered services with a `Resolver` instance assigned to each of them. 
 
-For faster resolution it also maintains an internal Expression tree through all the dependencies.
+For faster resolution it also maintains an internal **Expression tree** through all the dependencies.
 
 Stashbox contains three pre-defined Resolvers:
 * `ContainerResolver`: It mainly uses the container itself for resolving dependencies.
