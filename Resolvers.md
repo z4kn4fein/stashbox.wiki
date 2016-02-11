@@ -1,4 +1,7 @@
-Stashbox internally maintains a resolution graph between the registered services with a `Resolver` instance assigned to each of them. For the faster resolution it also builds an Expression tree through all the dependencies.
+Stashbox internally maintains a resolution graph between the registered services with a `Resolver` instance assigned to each of them. 
+
+For the faster resolution it also builds an Expression tree through all the dependencies.
+
 Stashbox contains three pre-defined Resolvers:
 * `ContainerResolver`: It mainly uses the container itself for resolving dependencies.
 * `EnumerableResolver`: It resolves every registered type of a service as an `IEnumerable` or array.
