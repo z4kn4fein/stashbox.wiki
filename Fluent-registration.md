@@ -1,4 +1,4 @@
-As you may noticed from the several parts of the examples, there is a fluent way for configuring a service registration. The fluent api starts with the `PrepareType()` method and you can use the following operations:
+As you may noticed from the several parts of the examples, there is a fluent way for configuring a service registration. The fluent API starts with the `PrepareType()` method and allows the following operations:
 ```c#
 container.PrepareType<IDrow, Drizzt>()
 	.WithName("Drizzt")
