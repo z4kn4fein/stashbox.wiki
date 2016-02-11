@@ -12,7 +12,7 @@ container.PrepareType<IWeapon, AegisFang>().WhenDependantIs<Wulfgar>().Register(
 > The constraint above indicates that Stashbox will choose the `AegisFang` implementation of the `IWeapon` interface when `Wulfgar` is being resolved.
 
 ##Attribute filter
-If you set attribute filter for your registration, Stashbox will inject it only, if the dependency is decorated with that attribute:
+If you set an attribute filter for your registration, Stashbox will inject it only, if the dependency is decorated with that attribute:
 ```c#
 class NeutralGoodAttribute : Attribute { }
 class ChaoticEvilAttribute : Attribute { }
