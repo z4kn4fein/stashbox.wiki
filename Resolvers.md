@@ -35,7 +35,7 @@ The `ResolutionInfoExpression` parameter represents a `ParameterExpression` whic
 
 ##Resolver registration
 ```c#
-container.RegisterResolver((context, typeInfo) => new MagicalWeaponResolver(context, typeInfo),
+container.RegisterResolver<MagicalWeaponResolver>((context, typeInfo) => new MagicalWeaponResolver(context, typeInfo),
 	(context, typeInfo) => Gauntlgrym.CanProduce(typeInfo));
 ```
 > The first parameter is a factory delegate for creating a resolver instance. The second parameter is a predicate delegate which can decide the actual type can be resolved by the resolver or not.
