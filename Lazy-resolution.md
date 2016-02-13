@@ -1,4 +1,4 @@
-Stashbox supports the lazy resolution of the services:
+If you need something lazy loaded, just ask Stashbox and it'll wrap your service into a `Lazy<T>` type.
 ```c#
 container.RegisterType<ICreature, Dwarf>("Bruenor");
 container.RegisterType<ICreature, Drow>("Drizzt");
@@ -6,7 +6,7 @@ container.RegisterType<ICreature, Human>("Catti-brie");
 container.RegisterType<ICreature, Barbarian>("Wulfgar");
 container.RegisterType<ICreature, Halfling>("Regis");
 ```
-Then you can get your service lazy loaded by wrapping your type request into a `Lazy<T>` type.
+Then you can get your service lazy loaded in the following way.
 ```c#
 var lazyMemberOfTheCompanionsOfTheHall = container.Resolve<Lazy<ICreature>>("Regis");
 ```
