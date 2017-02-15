@@ -56,15 +56,6 @@ Similar to the *Instance* registration except that with this type of registratio
 var elf = new Elf();
 container.BuildUp<ICreature>(elf);
 ```
-##Factory
-In some cases, you may want to use a specific factory method for creating an instance from your service. 
-```c#
-container.PrepareType<IDrow, Drizzt>().WithFactory(weapon => new Drizzt(weapon)).Register();
-
-//resolution
-container.Resolve<IDrow>(factoryParameters: new[] { MagicalWeapons.Twinkle });
-```
-
 ##Injection parameters
 If you have some special parameters in your service's constructor which you'd like to set manually (primitive types for example, or some pre-evaluated values) you can use injection parameters.
 ```c#
