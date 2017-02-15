@@ -50,11 +50,11 @@ Stashbox supports the remapping of already registered services:
 container.RegisterType<IDwarf, Bruenor>();
 container.ReMap<IDwarf, Pwent>();
 ```
-##BuildUp
-Similar to the *Instance* registration except that with this type of registration the container will execute further operations (property injection, container extensions, etc.) on the registered instance.
+##WireUp
+Similar to the *Instance* registration except that with this type of registration the container will execute further operations (member injection, container extensions, etc.) on the registered instance.
 ```c#
 var elf = new Elf();
-container.BuildUp<ICreature>(elf);
+container.WireUp<ICreature>(elf);
 ```
 ##Injection parameters
 If you have some special parameters in your service's constructor which you'd like to set manually (primitive types for example, or some pre-evaluated values) you can use injection parameters.
