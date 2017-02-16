@@ -8,5 +8,5 @@
 1. [[Multi resolution]]
 1. [[Generic wrappers]]
 1. [[Resolvers]]
-1. [[Child container]]
+1. [[Child scopes]]
 1. [[Extensions]]
