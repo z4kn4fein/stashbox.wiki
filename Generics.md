@@ -1,4 +1,4 @@
-Stashbox supports the registration of open generic types:
+Stashbox supports the registration of open generic types, and concrete generic service creation from them with generic parameter constraint checking:
 ```c#
 interface IDrow<TLeftHand, TRightHand> 
 {
