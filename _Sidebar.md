@@ -1,6 +1,6 @@
 1. [[Service Registration]] 
 1. [[Lifetime]]
-1. [[Overrides]]
+1. [[Delegate resolution]]
 1. [[Attributes]]
 1. [[Generics]]
 1. [[Conditional resolution]]
