@@ -10,3 +10,4 @@
 1. [[Resolvers]]
 1. [[Child scopes]]
 1. [[Extensions]]
+1. [[Container configuration]]
