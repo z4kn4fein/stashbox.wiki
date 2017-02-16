@@ -23,7 +23,7 @@ using(var scope = container.BeginScope())
 > The scoped service will be the same instance (singleton) for the entire lifetime of the scope.
 ```
 ##Custom lifetime
-If you'd like to use a custom lifetime then you can create your own by implementing the `ILifetime` interface and pass it to the `WithLifetime()` method.
+If you'd like to use a custom lifetime then you can create your own by implementing the `LifetimeBase` base class and pass it to the `WithLifetime()` method.
 ```c#
 class DwarvenLifetime : ILifetime
 {
