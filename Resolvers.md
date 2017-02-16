@@ -9,6 +9,7 @@ Stashbox contains three pre-defined Resolvers:
 * `FuncResolver`: It can resolve services wrapped into a `Func<>` delegate.
 * `DefaultValueResolver`: It can resolve optional and default values.
 * `UnknownTypeResolver`: It can resolve services which are not registered into the container.
+* `ParentContainerResolver`: It can resolve services which are not registered into the container but they can be found in the parent.
 
 You can also specify a special rule to resolve services and extend the functionality of Stashbox by registering a custom `Resolver` implementation into it:
 ```c#
@@ -50,5 +51,5 @@ Stashbox will choose from the resolvers to accomplish the current resolution req
 4. `FuncResolver`
 5. `DefaultValueResolver`
 6. `UnknownTypeResolver`
-7. Custom, external resolvers
-8. Parent container resolvers
+7. `ParentContainerResolver`
+8. Custom, external resolvers
