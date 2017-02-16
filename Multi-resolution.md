@@ -26,4 +26,8 @@ class CompanionsOfTheHall
 		//...
 	}
 }
+
+//or
+
+var companions = container.Resolve<IEnumerable<ICreature>>();
 ```
