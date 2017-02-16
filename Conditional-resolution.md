@@ -33,7 +33,7 @@ container.PrepareType<IPatron, Mielikki>().WhenHas<NeutralGood>().Register();
 container.PrepareType<IPatron, Lolth>().WhenHas<ChaoticEvil>().Register();
 ```
 ##Custom user defined filter
-You can specify custom filters yourself if you register your service in the following way:
+You can specify custom filters yourself if you decorate your registration with `When(...)` calls e.g.:
 ```c#
 class Drizzt : IDrow
 {
