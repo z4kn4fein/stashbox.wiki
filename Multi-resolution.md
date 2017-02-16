@@ -25,9 +25,19 @@ class CompanionsOfTheHall
 	{
 		//...
 	}
+
+        //or
+	
+	public CompanionsOfTheHall(ICollection<ICreature> members)
+	{
+		//...
+	}
+ 
+        //etc...
 }
 
 //or
 
 var companions = container.Resolve<IEnumerable<ICreature>>();
+//etc...
 ```
