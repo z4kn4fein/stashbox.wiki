@@ -22,7 +22,7 @@ var drizzt = container.Resolve<IDrow<Twinkle, Icingdeath>>();
 ```
 > The registered concrete generic types always has a priority over the open generic types.
 
-#Checking generic type argument contraints
+##Checking generic type argument contraints
 The dependency selection for generic types is driven by the generic argument constraint matching.
 ##Dependency selection
 ```c#
