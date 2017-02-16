@@ -7,8 +7,11 @@ container.PrepareType<IDrow, Drizzt>()
 	.WhenHas<StealthFighterNeeded>()
 	.WhenDependantIs<CompanionsOfTheHall>()
 	.WhenDependantIs<ICompanion>()
+        .When(...)
+        .When(...)
 	.WithInjectionParameters(new InjectionParameter { Value = new Icingdeath(), Name = "rightHand" })
-	.WithFactory(() => new Drizzt())
+        .WithFactory(container => container.Resolve<IDrow>())
+	.Instance(new Drizzt())
 	.Register();
 ```
 You always have to finish the fluent configuration with the `Register()` or the `ReMap()` method. 
