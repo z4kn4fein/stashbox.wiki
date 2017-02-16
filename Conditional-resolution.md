@@ -32,3 +32,19 @@ class Yvonnel : IDrow
 container.PrepareType<IPatron, Mielikki>().WhenHas<NeutralGood>().Register();
 container.PrepareType<IPatron, Lolth>().WhenHas<ChaoticEvil>().Register();
 ```
+##Custom user defined filter
+You can specify custom filters yourself if you register your service in the following way:
+```c#
+class Drizzt : IDrow
+{
+	public IPatron Patron { get; set; }
+}
+
+class Yvonnel : IDrow
+{
+	public IPatron Patron { get; set; }
+}
+
+container.PrepareType<IPatron, Mielikki>().When(t => t.ParentType.Equals(typeof(Drizzt))).Register();
+container.PrepareType<IPatron, Lolth>().When(t => t.ParentType.Equals(typeof(Yvonnel))).Register();
+```
