@@ -6,7 +6,7 @@
 1. [[Conditional resolution]]
 1. [[Fluent registration]]
 1. [[Multi resolution]]
-1. [[Lazy resolution]]
+1. [[Generic wrappers]]
 1. [[Resolvers]]
 1. [[Child container]]
 1. [[Extensions]]
