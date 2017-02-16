@@ -61,4 +61,4 @@ using (var container = new StashboxContainer())
     Assert.AreEqual(1, inst.Length);
 }
 ```
-> The example above shows that the container will filter out those services which's constraint doesn't allow the resolution of the given closed generic type.
+> The example above shows that the container will filter out those services from the returned collection which's constraint doesn't allow the resolution of the given closed generic type.
