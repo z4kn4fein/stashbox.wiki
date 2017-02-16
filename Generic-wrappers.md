@@ -1,5 +1,5 @@
-##`Lazy<T>`
-If you need something lazy loaded, just ask Stashbox and it'll wrap your service into a `Lazy<T>` type.
+##`Lazy<>`
+If you need something lazy loaded, just ask Stashbox and it'll wrap your service into a `Lazy<>` type.
 ```c#
 container.RegisterType<ICreature, Dwarf>("Bruenor");
 container.RegisterType<ICreature, Drow>("Drizzt");
@@ -24,8 +24,8 @@ class CompanionsOfTheHall
 	}
 }
 ```
-##`Func<T>`
-You can also use the `Func<T>` resolution feature of the container, which also allows lazy resolution.
+##`Func<>`
+You can also use the `Func<>` resolution feature of the container, which allows factory delegate resolution with parameter injection override.
 ```c#
 var lazyMemberOfTheCompanionsOfTheHallFactory = container.Resolve<Func<ICreature>>("Regis");
 var regis = lazyMemberOfTheCompanionsOfTheHallFactory();
