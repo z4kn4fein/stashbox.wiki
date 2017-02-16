@@ -76,3 +76,9 @@ container.RegisterType<IWeapon, Twinkle>();
 container.PrepareType<IDrow, Drizzt>().WithInjectionParameters(new InjectionParameter { Value = new Icingdeath(), Name = "rightHand" }).Register();
 ```
 > The configuration above indicates that Stashbox will inject the pre-evaluated *Icingdeath* object as Drizzt's right-hand weapon and the other one will be resolved through the standard registration.
+
+##Container factory
+You can also register a service with a factory delegate which gets the container itself as an argument.
+```c#
+container.PrepareType<IDrow, Drizzt>().WithFactory(container => new Drizzt(container.Resolve<IWeapon>(), container.Resolve<IWeapon>())).Register();
+```
