@@ -1,21 +1,5 @@
 For a deeper customization you can use the following built-in attributes to get more control on the dependency resolution.
 ##Constructor injection
-If you'd like to specify your preferences about which constructor you want to use for resolution, you can use the `InjectionConstructor` attribute.
-```c#
-class Bruenor : IDwarf
-{
-	public Bruenor(IWeapon weapon)
-	{ 
-		//...
-	}
-	
-	[InjectionConstructor]
-	public Bruenor(IShield shield, IWeapon weapon)
-	{
-		//...
-	}
-}
-```
 If you have multiple registrations for a service, you can use the `Dependency` attribute to specify which one you want to being injected.
 ```c#
 class Drizzt : IDrow
