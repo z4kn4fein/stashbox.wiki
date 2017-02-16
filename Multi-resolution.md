@@ -26,14 +26,14 @@ class CompanionsOfTheHall
 		//...
 	}
 
-        //or
+    //or
 	
 	public CompanionsOfTheHall(ICollection<ICreature> members)
 	{
 		//...
 	}
- 
-        //etc...
+
+	//etc...
 }
 
 //or
