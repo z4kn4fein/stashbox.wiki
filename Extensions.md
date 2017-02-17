@@ -37,7 +37,7 @@ public class ContainerExtension : IPostBuildExtension
 		//will be called when the extension is being registered into Stashbox.
 	}
 	
-	object PostBuild(object instance, Type targetType, IContainerContext containerContext, ResolutionInfo resolutionInfo,
+	object PostBuild(object instance, IContainerContext containerContext, ResolutionInfo resolutionInfo,
             TypeInformation resolveType, InjectionParameter[] injectionParameters = null);
 	{
 		//will be called when a service is constructed by the container.
