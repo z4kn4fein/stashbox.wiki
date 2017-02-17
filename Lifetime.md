@@ -32,4 +32,4 @@ class DwarvenLifetime : LifetimeBase
 
 container.PrepareType<IDwarf, Bruenor>().WithLifetime(new DwarvenLifetime()).Register();
 ```
-> You can check the already implemented `TransientLifetime` or `SingletonLifetime` as an example for a custom lifetime.
+> You can check the already implemented lifetime managers as an example for a custom lifetime.
