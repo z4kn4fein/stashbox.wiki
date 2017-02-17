@@ -57,7 +57,7 @@ var elf = new Elf();
 container.WireUp<ICreature>(elf);
 ```
 ##BuildUp
-Similar to the *WireUp* except that with this method the container will execute post build operations e.g. member injection, container extensions, etc. on the given instance without registering it into the container.
+Similar to the *WireUp* except that the given instance will not being registered into the container.
 ```c#
 var elf = new Elf();
 var builtElf = container.BuildUp<ICreature>(elf);
