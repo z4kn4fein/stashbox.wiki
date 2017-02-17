@@ -25,7 +25,7 @@ Options available:
  - **WithDependencySelectionRule(...)** - Sets the dependency selection rule.
   - *PreferLastRegistered* - Prefers the last registered service.
   - *PreferFirstRegistered* - Prefers the first registered service.
-  - *ByPass* - Doesn't change the dependency order, it fill use the first usable dependency.
+  - *ByPass* - Doesn't change the dependency order, it'll use the first usable dependency.
  - **WithEnumerableOrderRule(...)** - Sets the enumerable ordering rule.
   - *PreserveOrder* - Preserves the registration order of the resolved services.
   - *ByPass* - Doesn't change the resolution order of the services.
