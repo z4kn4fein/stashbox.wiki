@@ -1,6 +1,6 @@
 Stashbox supports the creation of child scopes which you can use for separating scopes for your services. 
 
-If you creates a new child scope it will remain in a child-parent relationship with the original one, which means when you want to resolve something which is not available in the child, it will try to resolve it through it's parent.
+If you create a new child scope it will remain in a child-parent relationship with the original one, which means when you want to resolve something which is not available in the child, it will try to resolve it through it's parent scope.
 
 If you register a service with scoped lifetime then the whole registration will copied into the child with a clean state. It means the scoped registrations will produce singleton instances between scopes, so every new scope will create a new singleton service and will use it during the whole lifetime of the scope. 
 
