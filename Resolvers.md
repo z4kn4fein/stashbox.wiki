@@ -4,7 +4,7 @@ For faster resolution it also maintains an internal **Expression tree** through 
 
 Stashbox contains pre-defined Resolvers:
 * `ContainerResolver`: It mainly uses the container itself for resolving dependencies.
-* `EnumerableResolver`: It resolves every registered type of a service as an `IEnumerable` or array.
+* `EnumerableResolver`: It resolves every registered type of a service as a collection type.
 * `LazyResolver`: It can resolve services registered into the container wrapped by a `Lazy<>`.
 * `FuncResolver`: It can resolve services wrapped into a `Func<>` delegate.
 * `DefaultValueResolver`: It can resolve optional and default values.
