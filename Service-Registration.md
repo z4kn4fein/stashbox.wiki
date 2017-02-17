@@ -80,5 +80,5 @@ container.PrepareType<IDrow, Drizzt>().WithInjectionParameters(new InjectionPara
 ##Container factory
 You can also register a service with a factory delegate which gets the container itself as an argument.
 ```c#
-container.PrepareType<IDrow, Drizzt>().WithFactory(container => new Drizzt(container.Resolve<IWeapon>(), container.Resolve<IWeapon>())).Register();
+container.PrepareType<IDrow, Drizzt>().WithFactory(container => new Drizzt(container.Resolve<IWeapon>("Twinkle"), container.Resolve<IWeapon>("Icingdeath"))).Register();
 ```
