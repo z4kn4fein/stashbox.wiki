@@ -22,7 +22,7 @@ var catti = factory(new Taulmaril());
 ##Using the `ResolveFactory(...)` method
 Stashbox supports the creation of factory delegates without generic parameters as well with the following syntax:
 ```c#
-var factory = container.ResolveFactory<IHuman>(typeof(IHuman), name: null, parameterTypes: typeof(IWeapon));
+var factory = container.ResolveFactory(typeof(IHuman), name: null, parameterTypes: typeof(IWeapon));
 var catti = factory.DynamicInvoke(new Taulmaril());
 ```
 > Any number of parameter type argument supported.
