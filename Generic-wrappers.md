@@ -30,3 +30,9 @@ You can also use the `Func<>` resolution feature of the container, which allows 
 var lazyMemberOfTheCompanionsOfTheHallFactory = container.Resolve<Func<ICreature>>("Regis");
 var regis = lazyMemberOfTheCompanionsOfTheHallFactory();
 ```
+##`Tuple<>`
+```c#
+var tuple = container.Resolve<Tuple<IDrow, IWeapon>>();
+var drizzt = tuple.Item1;
+var twinkle = tuple.Item2;
+```
