@@ -21,7 +21,7 @@ class MagicalWeaponResolver : Resolver
     }
 
     public override bool SupportsMany => ...; //Should return true, if the resolver can be used for enumerable argument resolution e.g. the enumerable
-    															 //argument is a wrapped generic type which can be resolved by this resolver, otherwise false.
+    												//argument is a wrapped generic type which can be resolved by this resolver, otherwise false.
 
     public override Expression[] GetExpressions(IContainerContext containerContext, TypeInformation typeInfo, ResolutionInfo resolutionInfo)
     {
