@@ -31,7 +31,7 @@ class MagicalWeaponResolver : Resolver
 	public override bool CanUseForResolution(IContainerContext containerContext, TypeInformation typeInfo)
 	{
 		//Returns the predicate which indicates the resolver can be used to activate the requested service or not.
-          return Gauntlgrym.CanProduce(typeInfo);
+        return Gauntlgrym.CanProduce(typeInfo);
 	}
 }
 ```
