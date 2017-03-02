@@ -7,7 +7,8 @@ As you may noticed from the several parts of the examples, there is a fluent way
 .When(...)
 .WithInjectionParameters(...)
 .WithFactory(...)
-.Instance(...)
+.WithInstance(...)
+.WithAutoMemberInjection(...)
 .Register()
 .ReMap();
 ```
