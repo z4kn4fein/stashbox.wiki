@@ -9,7 +9,7 @@ var container = new Stashbox(config => config
 
 The reconfiguration of the container also supported by calling the `container.Configure(...)` method.
 
-##Options available
+Options available
  - **WithDisposableTransientTracking()** - Enables the tracking of disposable transient objects.
  - **WithParentContainerResolution()** - Enables the resolution through the parent container.
  - **WithCircularDependencyTracking()** - Enables the circular dependency tracking.
