@@ -1,5 +1,5 @@
 If you'd like to extend the functionality of Stashbox by your own custom logic you can use the container extensions.
-##RegistrationExtension
+## RegistrationExtension
 With this type of extension you can inject your custom operations into the service registration flow.
 To create a `RegistrationExtension` you should implement the `IRegistrationExtension` interface:
 ```c#
@@ -26,7 +26,7 @@ public class ContainerExtension : IRegistrationExtension
 	}
 }
 ```
-##PostBuildExtension
+## PostBuildExtension
 With this type of extension you can write custom operations to extend an object produced by the container.
 To create a `PostBuildExtension` you should implement the `IPostBuildExtension` interface:
 ```c#
@@ -54,7 +54,7 @@ public class ContainerExtension : IPostBuildExtension
 	}
 }
 ```
-##Extension registration
+## Extension registration
 ```c#
 container.RegisterExtension(new ContainerExtension());
 ```
