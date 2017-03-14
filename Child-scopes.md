@@ -5,7 +5,7 @@ If you create a new child scope it will remain in a child-parent relationship wi
 If you register a service with scoped lifetime then the whole registration will copied into the child with a clean state. It means the scoped registrations will produce singleton instances between scopes, so every new scope will create a new singleton service and will use it during the whole lifetime of the scope. 
 
 The child scope will be destroyed when it's `Dispose()` method called. 
-##Using a child scope
+## Using a child scope
 ```c#
 class Drizzt : IDrow
 {
