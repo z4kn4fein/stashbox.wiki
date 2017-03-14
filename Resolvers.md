@@ -35,7 +35,7 @@ class MagicalWeaponResolver : Resolver
 	}
 }
 ```
-##Resolver registration
+## Resolver registration
 ```c#
 container.RegisterResolver(new MagicalWeaponResolver());
 ```
