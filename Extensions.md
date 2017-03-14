@@ -1,4 +1,4 @@
-If you'd like to extend the functionality of Stashbox by your own custom logic you can use the container extensions.
+If you'd like to extend the functionality of Stashbox by your own custom logic you can create an extension for it.
 ## RegistrationExtension
 With this type of extension you can inject your custom operations into the service registration flow.
 To create a `RegistrationExtension` you should implement the `IRegistrationExtension` interface:
