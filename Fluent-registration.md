@@ -9,6 +9,7 @@ As you may noticed from the several parts of the examples, there is a fluent way
 .WithFactory(...)
 .WithInstance(...)
 .WithAutoMemberInjection(...)
+.WithConstructorSelectionRule(...)
 .Register()
 .ReMap();
 ```
