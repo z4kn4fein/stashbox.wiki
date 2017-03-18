@@ -37,7 +37,7 @@ public class Piwafwi : ICloak
 ## Lifetime
 The decorator service inherits the lifetime configuration of the original service.
 
-## Order of nested decorators
+### Order of nested decorators
 The decoration order is the same as the registration order of the decorators:
 ```c#
 container.RegisterType<ICloak, Cloak>();
