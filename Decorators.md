@@ -1,4 +1,4 @@
-Stashbox supports the decoration of all the built-in service types by injecting the decorator service into the resolution graph. With this, you can use the decorated services like the original ones.
+Stashbox supports the decoration of all the built-in service types (including wrappers, open generics, etc.) by injecting the decorator service into the resolution graph. With this, you can use the decorated services like the original ones.
 
 ## Example
 ```c#
