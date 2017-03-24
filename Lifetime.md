@@ -16,8 +16,9 @@ Then if you open a new scope:
 ```c#
 using(var scope = container.BeginScope())
     var scopedService = scope.Resolve<IScoped>();
-> The scoped service will be the same instance (singleton) for the entire lifetime of the scope.
 ```
+> The scoped service will be the same instance (singleton) for the entire lifetime of the scope.
+
 ## Custom lifetime
 If you'd like to use a custom lifetime then you can create your own by implementing the `LifetimeBase` base class and pass it to the `WithLifetime()` method.
 ```c#
