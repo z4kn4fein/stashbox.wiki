@@ -1,10 +1,6 @@
 Stashbox supports the lifetime management of the service registrations, which means you can customize the way how Stashbox will manage the lifetime of your services.
 ## Transient lifetime
-If you register your service with transient lifetime, Stashbox will always create a new instance of it.
-```c#
-container.PrepareType<IDrow, Drizzt>().WithLifetime(new TransientLifetime()).Register();
-```
-> If you don't specify any lifetime manager, Stashbox will use TransientLifetime by default.
+If you don't specify an explicit lifetime manager or pass a null value, the container will use the default `TransientLifetime`.
 
 ## Singleton lifetime
 If you register your service with singleton lifetime, Stashbox will create an instance from the requested service at the first resolution and stores it for the further requests.
