@@ -26,3 +26,9 @@ var factory = container.ResolveFactory(typeof(IHuman), name: null, parameterType
 var catti = factory.DynamicInvoke(new Taulmaril());
 ```
 > Any number of parameter type arguments supported.
+
+You can also use the generic version of the `ResolveFactory()`, in this case it will produce `Func<>` delegates:
+```c#
+var factory = container.ResolveFactory<IWeapon, IHuman>();
+var catti = factory(new Taulmaril());
+```
