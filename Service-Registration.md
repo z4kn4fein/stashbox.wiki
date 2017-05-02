@@ -87,7 +87,7 @@ container.Resolve<IDrow>(); //the container will use the given factory to instan
 ```
 
 ## Factory registration
-You can register `Func<>` delegates with custom parameters as your service factory:
+You can register `Func<>` delegates as your service factories:
 ```c#
 container.RegisterFunc<IDrow>(resolver => new Drizzt(resolver.Resolve<IWeapon>()));
 ```
@@ -97,7 +97,7 @@ var factory = container.Resolve<Func<IDrow>>();
 var drizzt = factory();
 ```
 
-#### Custom parameters
+### Custom parameters
 You can also register factory delegates with custom parameters:
 ```c#
 container.RegisterFunc<IWeapon, IWeapon, IDrow>((leftHand, rightHand, resolver) => new Drizzt(leftHand, rightHand));
@@ -106,3 +106,41 @@ container.RegisterFunc<IWeapon, IWeapon, IDrow>((leftHand, rightHand, resolver) 
 var factory = container.Resolve<Func<IWeapon, IWeapon, IDrow>>();
 var drizzt = factory(new Icingdeath(), new Twinkle());
 ```
+
+## Multiple registration
+You can register a service collection with several options:
+```c#
+class Bruenor : IDwarf, ICreature { /*...*/ }
+class Drizzt : IDrow, ICreature { /*...*/ }
+
+container.RegisterTypes(new[] { new Drizzt(), new Bruenor() });
+```
+The example above will register the services mapped to their impemented interfaces, so the mapping will look like:
+* ICreature -> Drizzt
+* ICreature -> Bruenor
+* IDrow -> Drizzt 
+* IDwarf -> Bruenor
+
+### Filters
+You can specify which types you want to register:
+#### Single type filter
+```c#
+container.RegisterTypesAs<IDrow>(new[] { new Drizzt(), new Bruenor() });
+```
+> In this case only `Drizzt` will be registered into the container.
+#### Filter predicate
+```c#
+container.RegisterTypes<IDrow>(new[] { new Drizzt(), new Bruenor() }, type => type == typeof(Bruenor));
+```
+> In this case only `Bruenor` will be registered into the container.
+
+### Configuration
+You can specify a configurator lambda expression for the elements of the service collection:
+```c#
+container.RegisterTypes<IDrow>(new[] { new Drizzt(), new Bruenor() }, configurator: context => 
+{
+    if(context.ImplementationType == typeof(Drizzt))
+        context.WithScopedLifetime();
+});
+```
+> The example above will register `Drizzt` with a scoped lifetime and every other service with the default configuration.
