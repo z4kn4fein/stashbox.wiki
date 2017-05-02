@@ -143,4 +143,4 @@ container.RegisterTypes<IDrow>(new[] { new Drizzt(), new Bruenor() }, configurat
         context.WithScopedLifetime();
 });
 ```
-> The example above will register `Drizzt` with a scoped lifetime and every other service with the default configuration.
+> The example above will register `Drizzt` with scoped lifetime and leaves the other services with the default configuration.
