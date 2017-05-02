@@ -1,3 +1,4 @@
+
 ## Standard
 The following example shows how you can bind your service to an interface or abstract base class.
 ```c#
@@ -95,7 +96,8 @@ Then when you can access the passed factory by requesting a `Func<>` delegate:
 var factory = container.Resolve<Func<IDrow>>();
 var drizzt = factory();
 ```
-### Custom parameters
+
+#### Custom parameters
 You can also register factory delegates with custom parameters:
 ```c#
 container.RegisterFunc<IWeapon, IWeapon, IDrow>((leftHand, rightHand, resolver) => new Drizzt(leftHand, rightHand));
