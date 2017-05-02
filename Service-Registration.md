@@ -34,7 +34,7 @@ container.RegisterType<ICreature, Drow>("Drizzt");
 //resolution
 var creature = container.Resolve<ICreature>("Bruenor");
 ```
-> **Every registration can be named.**
+> As the name is an `object` type it can be anything.
 
 ## Instance
 In some cases, you may want to use already instantiated services as dependencies:
@@ -73,12 +73,34 @@ class Drizzt : IDrow
 	}
 }
 container.RegisterType<IWeapon, Twinkle>();
-container.PrepareType<IDrow, Drizzt>().WithInjectionParameters(new InjectionParameter { Value = new Icingdeath(), Name = "rightHand" }).Register();
+container.RegisterType<IDrow, Drizzt>(context => context.WithInjectionParameters(new InjectionParameter { Value = new Icingdeath(), Name = "rightHand" });
 ```
 > The configuration above indicates that Stashbox will inject the pre-evaluated *Icingdeath* object as Drizzt's right-hand weapon and the other one will be resolved through the standard registration.
 
 ## Container factory
 You can also register a service with a factory delegate which gets the container itself as an argument.
 ```c#
-container.PrepareType<IDrow, Drizzt>().WithFactory(container => new Drizzt(container.Resolve<IWeapon>("Twinkle"), container.Resolve<IWeapon>("Icingdeath"))).Register();
+container.RegisterType<IDrow, Drizzt>(context => context.WithFactory(container => new Drizzt(container.Resolve<IWeapon>("Twinkle"), container.Resolve<IWeapon>("Icingdeath")));
+
+container.Resolve<IDrow>(); //the container will use the given factory to instantiate Drizzt.
+```
+
+## Factory registration
+You can register `Func<>` delegates with custom parameters as your service factory:
+```c#
+container.RegisterFunc<IDrow>(resolver => new Drizzt(resolver.Resolve<IWeapon>()));
+```
+Then when you can access the passed factory by requesting a `Func<>` delegate: 
+```c#
+var factory = container.Resolve<Func<IDrow>>();
+var drizzt = factory();
+```
+### Custom parameters
+You can also register factory delegates with custom parameters:
+```c#
+container.RegisterFunc<IWeapon, IWeapon, IDrow>((leftHand, rightHand, resolver) => new Drizzt(leftHand, rightHand));
+
+//then request the factory
+var factory = container.Resolve<Func<IWeapon, IWeapon, IDrow>>();
+var drizzt = factory(new Icingdeath(), new Twinkle());
 ```
