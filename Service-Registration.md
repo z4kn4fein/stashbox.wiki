@@ -137,10 +137,21 @@ container.RegisterTypes<IDrow>(new[] { new Drizzt(), new Bruenor() }, type => ty
 ### Configuration
 You can specify a configurator lambda expression for the elements of the service collection:
 ```c#
-container.RegisterTypes<IDrow>(new[] { new Drizzt(), new Bruenor() }, configurator: context => 
+container.RegisterTypes(new[] { new Drizzt(), new Bruenor() }, configurator: context => 
 {
     if(context.ImplementationType == typeof(Drizzt))
         context.WithScopedLifetime();
 });
 ```
 > The example above will register `Drizzt` with scoped lifetime and leaves the other services with the default configuration.
+
+### Register services to themselves
+You have the option to map the services to themselves instead of their implemented interfaces:
+```c#
+container.RegisterTypesAsSelf(new[] { new Drizzt(), new Bruenor() });
+```
+In this case the mapping will look like:
+* Drizzt -> Drizzt
+* Bruenor -> Bruenor
+
+## Assembly registration
