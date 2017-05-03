@@ -116,11 +116,13 @@ class Drizzt : IDrow, ICreature { /*...*/ }
 
 container.RegisterTypes(new[] { new Drizzt(), new Bruenor() });
 ```
-The example above will register the services mapped to their impemented interfaces, so the mapping will look like:
+The example above will register the services mapped to their impemented interfaces and also themselves, so the mapping will look like:
 * ICreature -> Drizzt
 * ICreature -> Bruenor
 * IDrow -> Drizzt 
 * IDwarf -> Bruenor
+* Drizzt -> Drizzt
+* Bruenor -> Bruenor
 
 ### Filters
 You can specify which types you want to register:
@@ -146,21 +148,12 @@ container.RegisterTypes(new[] { new Drizzt(), new Bruenor() }, configurator: con
 ```
 > The example above will register `Drizzt` with scoped lifetime and leaves the other services with the default configuration.
 
-### Register services to themselves
-You have the option to map the services to themselves instead of to their implemented interfaces:
-```c#
-container.RegisterTypesAsSelf(new[] { new Drizzt(), new Bruenor() });
-```
-In this case the mapping will look like:
-* Drizzt -> Drizzt
-* Bruenor -> Bruenor
-
 ## Assembly registration
 You can register services defined within a given assembly:
 ```c#
 container.RegisterAssembly(assembly);
 ```
-> In this case all those services which are publicly visible in the given assembly will be registered by their implemented interfaces.
+> In this case all those services which are publicly visible in the given assembly will be registered by their implemented interfaces and also by themselves.
 
 You can also use a type to tell the container that register the assembly it's defined within:
 ```c#
@@ -170,15 +163,6 @@ container.RegisterAssemblyContaining<Drizzt>();
 You can pass an assembly collection also:
 ```c#
 container.RegisterAssemblies(new[] { assembly1, assembly2 });
-```
-
-You can register the exported services to themselves instead of to their implemented interfaces:
-```c#
-container.RegisterAssemblyAsSelf(assembly);
-//or
-container.RegisterAssemblyAsSelfContaining<Drizzt>();
-//or 
-container.RegisterAssembliesAsSelf(new[] { assembly1, assembly2 });
 ```
 
 ### Filter
