@@ -3,7 +3,7 @@ When you are creating a new instance of Stashbox you can use an action delegate 
 var container = new Stashbox(config => config
 	.WithCircularDependencyTracking()
 	.WithCircularDependencyWithLazy()
-	.WithEnumerableOrderRule(Rules.EnumerableOrder.PreserveOrder)
+	.WithConstructorSelectionRule(Rules.ConstructorSelection.PreferLeastParameters)
 	//etc...);
 ```
 
