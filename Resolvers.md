@@ -28,11 +28,11 @@ class MagicalWeaponResolver : Resolver
     	//If the SupportsMany property is true, the EnumerableResolver will call this method to collect the expressions of the enumerable items.
     }
 	
-	public override bool CanUseForResolution(IContainerContext containerContext, TypeInformation typeInfo)
-	{
-		//Returns the predicate which indicates the resolver can be used to activate the requested service or not.
+    public override bool CanUseForResolution(IContainerContext containerContext, TypeInformation typeInfo)
+    {
+	//Returns the predicate which indicates the resolver can be used to activate the requested service or not.
         return Gauntlgrym.CanProduce(typeInfo);
-	}
+    }
 }
 ```
 ## Resolver registration
@@ -46,6 +46,6 @@ Stashbox will choose from the resolvers to accomplish the current resolution req
 2. `LazyResolver`
 3. `FuncResolver`
 4. `DefaultValueResolver`
-5. `UnknownTypeResolver`
+5. **Custom, external resolvers**
 6. `ParentContainerResolver`
-7. Custom, external resolvers
+7. `UnknownTypeResolver`
