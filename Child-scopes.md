@@ -27,10 +27,10 @@ using(var scope = container.BeginScope())
     scope.RegisterType<IDrow, Drizzt>();
 
     var drizzt = scope.Resolve<IDrow>(); // A new 'Twinkle' instance will be injected into Drizzt's left hand,
-					 // cause it was registered as a scoped service, it will remain the same
+					 // cause it was registered as a scoped service and it will remain the same
 					 // during the lifetime of the child scope.
 
-					 // 'Icingdeath' will remain the same from the root scope, 
+					 // 'Icingdeath' will be resolved from the root scope, 
 					 // cause it was registered as a singleton 
 }
 ```
