@@ -5,12 +5,12 @@ If you don't specify an explicit lifetime manager or pass a null value, the cont
 ## Singleton lifetime
 If you register your service with singleton lifetime, Stashbox will create an instance from the requested service at the first resolution and stores it for the further requests.
 ```c#
-container.PrepareType<IDrow, Drizzt>().WithLifetime(new SingletonLifetime()).Register();
+container.RegisterSingleton<IDrow, Drizzt>();
 ```
 ## Scoped lifetime
 If you register your service with scoped lifetime, Stashbox will create a singleton instance for every child scope opened from the container itself.
 ```c#
-container.PrepareType<IDrow, Drizzt>().WithLifetime(new ScopedLifetime()).Register();
+container.RegisterScoped<IDrow, Drizzt>();
 ```
 Then if you open a new scope: 
 ```c#
@@ -27,6 +27,6 @@ class DwarvenLifetime : LifetimeBase
 	//...
 }
 
-container.PrepareType<IDwarf, Bruenor>().WithLifetime(new DwarvenLifetime()).Register();
+container.RegisterType<IDwarf, Bruenor>(context => context.WithLifetime(new DwarvenLifetime());
 ```
 > You can check the already implemented lifetime managers as an example for a custom lifetime.
