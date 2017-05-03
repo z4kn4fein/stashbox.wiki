@@ -24,14 +24,14 @@ var twinkle = container.Resolve<IWeapon>("Icingdeath"); // Creates the singleton
 
 using(var scope = container.BeginScope())
 {
-	scope.RegisterType<IDrow, Drizzt>();
+    scope.RegisterType<IDrow, Drizzt>();
 
-	var drizzt = scope.Resolve<IDrow>(); // A new 'Twinkle' instance will be injected into Drizzt's left hand,
-										 // cause it was registered as a scoped service, it will remain the same
-										 // during the lifetime of the child scope.
+    var drizzt = scope.Resolve<IDrow>(); // A new 'Twinkle' instance will be injected into Drizzt's left hand,
+					 // cause it was registered as a scoped service, it will remain the same
+					 // during the lifetime of the child scope.
 
-										 // 'Icingdeath' will remain the same from the root scope, 
-										 // cause it was registered as a singleton 
+					 // 'Icingdeath' will remain the same from the root scope, 
+					 // cause it was registered as a singleton 
 }
 ```
 
