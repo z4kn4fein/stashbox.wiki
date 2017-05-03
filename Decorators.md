@@ -51,11 +51,10 @@ var piwafwi = container.Resolve<ICloak>(); // new PiwafwiDestroyedBySun(new Piwa
 ## Available customizations
 You can customize your decorator registration in the similar way as the fluent registration api:
 ```c#
-container.PrepareDecorator<IDrow, Drizzt>
+container.RegisterDecorator<IDrow, Drizzt>(context => context
     .WithInjectionParameters(...)
     .WithConstructorSelectionRule(...)
-    .WithAutoMemberInjection(...)
-    .Register();
+    .WithAutoMemberInjection(...));
 ```
 
 ## Interception
@@ -75,7 +74,6 @@ var barbarianProxy = proxyBuilder.CreateInterfaceProxyTypeWithTargetInterface(ty
 
 container.RegisterType<IInterceptor, BarbarianAttackInterceptor>();
 container.RegisterType<IBarbarian, Wulfgar>();
-container.PrepareDecorator<IBarbarian>(barbarianProxy)
-    .WithConstructorSelectionRule(Rules.ConstructorSelection.PreferMostParameters)
-    .Register();
+container.RegisterDecorator<IBarbarian>(barbarianProxy, context => context
+    .WithConstructorSelectionRule(Rules.ConstructorSelection.PreferMostParameters));
 ```
