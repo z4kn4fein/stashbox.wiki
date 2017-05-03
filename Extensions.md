@@ -10,7 +10,7 @@ public class ContainerExtension : IRegistrationExtension
 		//will be called when the extension is being registered into Stashbox.
 	}
 	
-	void OnRegistration(IContainerContext containerContext, RegistrationInfo registrationInfo, InjectionParameter[] injectionParameters = null)
+	void OnRegistration(IContainerContext containerContext, Type typeTo, Type typeFrom, InjectionParameter[] injectionParameters = null)
 	{
 		//will be called when a service is being registered into Stashbox.
 	}
