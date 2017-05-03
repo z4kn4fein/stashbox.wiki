@@ -24,7 +24,6 @@ var elf = container.Resolve<Elf>();
 //or without generic parameters
 var elf = container.Resolve(typeof(Elf));
 ```
-> **Every function on the container is available with generic parameters and with simple type arguments as well.**
 
 ## Named
 If you want to bind more implementations to a single service type then you can name your registration in the following way:
