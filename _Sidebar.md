@@ -4,7 +4,7 @@
 4. [[Attributes]]
 5. [[Generics]]
 6. [[Conditional resolution]]
-7. [[Fluent registration]]
+7. [[Fluent configuration]]
 8. [[Multi resolution]]
 9. [[Generic wrappers]]
 10. [[Decorators]]
