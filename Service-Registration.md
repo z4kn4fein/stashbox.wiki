@@ -51,6 +51,8 @@ Stashbox supports the remapping of already registered services:
 container.RegisterType<IDwarf, Bruenor>();
 container.ReMap<IDwarf, Pwent>();
 ```
+> If there are multiple services mapped to an interface *ReMap* will replace all of them with the current on, if you want to replace only one specified service, use the **ReplaceExisting()** configuration e.g. `container.RegisterType<IDwarf, Bruenor>(context => context.ReplaceExisting());`
+
 ## WireUp
 Similar to the *Instance* registration except that with this type of registration the container will execute further operations (member injection, container extensions, etc.) on the registered instance.
 ```c#
