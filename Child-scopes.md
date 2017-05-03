@@ -9,11 +9,11 @@ The child scope will be destroyed when it's `Dispose()` method called.
 ```c#
 class Drizzt : IDrow
 {
-	[Dependency("Icingdeath")]
-	public IWeapon RightHand { get; set; }
+    [Dependency("Icingdeath")]
+    public IWeapon RightHand { get; set; }
 	
-	[Dependency("Twinkle")]
-	public IWeapon LeftHand { get; set; }
+    [Dependency("Twinkle")]
+    public IWeapon LeftHand { get; set; }
 }
 
 container.RegisterScoped<IWeapon, Twinkle>("Twinkle");
