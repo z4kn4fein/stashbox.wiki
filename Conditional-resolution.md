@@ -7,7 +7,7 @@ class Wulfgar : IBarbarian
 	public IWeapon Weapon { get; set; }
 }
 
-container.PrepareType<IWeapon, AegisFang>().WhenDependantIs<Wulfgar>().Register();
+container.RegisterType<IWeapon, AegisFang>(context => context.WhenDependantIs<Wulfgar>());
 ```
 > The constraint above indicates that Stashbox will choose the `AegisFang` implementation of the `IWeapon` interface when `Wulfgar` is being resolved.
 
@@ -29,8 +29,8 @@ class Yvonnel : IDrow
 	public IPatron Patron { get; set; }
 }
 
-container.PrepareType<IPatron, Mielikki>().WhenHas<NeutralGood>().Register();
-container.PrepareType<IPatron, Lolth>().WhenHas<ChaoticEvil>().Register();
+container.RegisterType<IPatron, Mielikki>(context => context.WhenHas<NeutralGood>());
+container.RegisterType<IPatron, Lolth>(context => context.WhenHas<ChaoticEvil>());
 ```
 ## Custom user-defined filter
 You can specify custom filters yourself if you decorate your registration with `When(...)` calls e.g.:
@@ -45,6 +45,6 @@ class Yvonnel : IDrow
 	public IPatron Patron { get; set; }
 }
 
-container.PrepareType<IPatron, Mielikki>().When(t => t.ParentType.Equals(typeof(Drizzt))).Register();
-container.PrepareType<IPatron, Lolth>().When(t => t.ParentType.Equals(typeof(Yvonnel))).Register();
+container.RegisterType<IPatron, Mielikki>(context => context.When(t => t.ParentType.Equals(typeof(Drizzt))));
+container.RegisterType<IPatron, Lolth>(context => context.When(t => t.ParentType.Equals(typeof(Yvonnel))));
 ```
