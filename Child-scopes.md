@@ -34,5 +34,3 @@ using(var scope = container.BeginScope())
 					 // cause it was registered as a singleton 
 }
 ```
-
-All the extensions and resolvers are being copied to the child from the parent during child creation.
