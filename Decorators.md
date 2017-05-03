@@ -54,7 +54,9 @@ You can customize your decorator registration in the similar way as the fluent r
 container.RegisterDecorator<IDrow, Drizzt>(context => context
     .WithInjectionParameters(...)
     .WithConstructorSelectionRule(...)
-    .WithAutoMemberInjection(...));
+    .WithAutoMemberInjection(...)
+    .WithoutDisposalTracking()
+    .ReplaceExisting());
 ```
 
 ## Interception
