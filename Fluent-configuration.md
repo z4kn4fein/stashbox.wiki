@@ -11,5 +11,17 @@ As you may noticed from the several parts of the examples, there is a fluent way
 - **WithInstance** - sets an existing instance for the registration.
 - **WithAutoMemberInjection** - enables auto member injection and sets the rule for it.
 - **WithConstructorSelectionRule** - sets the constructor selection rule for the registration.
+- **WithConstructorByArgumentTypes** - selects a constructor for resolution by it's argument types.
+- **WithConstructorByArguments** - selects a constructor for resolution by it's arguments, those arguments will be used to invoke the selected constructor.
 - **WithoutDisposalTracking** - force disables the disposal tracking on the registration.
 - **ReplaceExisting** - tells the container that it should replace an existing registration with the current one if there is any.
+
+### Example:
+```c#
+container.RegisterType<Drizzt>(context => context
+.WithConstructorByArgumentTypes(typeof(Twinkle), typeof(Icingdeath))
+.WithName("Drizzt")
+.WithoutDisposalTracking()
+.WhenHas<InfravisionNeeded>()
+.WithLifetime(new DrowLifetime()));
+```
