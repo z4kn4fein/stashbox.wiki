@@ -9,6 +9,6 @@
 9. [[Generic wrappers]]
 10. [[Decorators]]
 11. [[Resolvers]]
-12. [[Child scopes]]
+12. [[Scopes]]
 13. [[Extensions]]
 14. [[Container configuration]]
