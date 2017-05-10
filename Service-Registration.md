@@ -79,10 +79,10 @@ container.RegisterType<IDrow, Drizzt>(context => context.WithInjectionParameters
 ```
 > The configuration above indicates that Stashbox will inject the pre-evaluated *Icingdeath* object as Drizzt's right-hand weapon and the other one will be resolved through the standard registration.
 
-## Container factory
-You can also register a service with a factory delegate which gets the container itself as an argument.
+## Resolver factory
+You can also register a service with a factory delegate which gets the current lifetime scope as an argument.
 ```c#
-container.RegisterType<IDrow, Drizzt>(context => context.WithFactory(container => new Drizzt(container.Resolve<IWeapon>("Twinkle"), container.Resolve<IWeapon>("Icingdeath")));
+container.RegisterType<IDrow, Drizzt>(context => context.WithFactory(resolver => new Drizzt(resolver.Resolve<IWeapon>("Twinkle"), resolver.Resolve<IWeapon>("Icingdeath")));
 
 container.Resolve<IDrow>(); //the container will use the given factory to instantiate Drizzt.
 ```
