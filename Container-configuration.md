@@ -7,7 +7,7 @@ var container = new Stashbox(config => config
 	//etc...);
 ```
 
-The reconfiguration of the container also supported by calling the `container.Configure(...)` method.
+The **re-configuration** of the container also supported by calling the `container.Configure(...)` method.
 
 ### Options available
  - **WithDisposableTransientTracking()** - Enables the tracking of disposable transient objects.
