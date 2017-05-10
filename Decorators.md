@@ -48,13 +48,16 @@ container.RegisterDecorator<ICloak, PiwafwiDestroyedBySun>();
 var piwafwi = container.Resolve<ICloak>(); // new PiwafwiDestroyedBySun(new PiwafwiOfFireResistance(new Piwafwi(new Cloak())));
 ```
 
-## Available customizations
-You can customize your decorator registration in the similar way as the fluent registration api:
+## Customizations
+You can customize your decorator registration with the [fluent configuration api](https://github.com/z4kn4fein/stashbox/wiki/Fluent-configuration).
+Available options:
 ```c#
 container.RegisterDecorator<IDrow, Drizzt>(context => context
     .WithInjectionParameters(...)
     .WithConstructorSelectionRule(...)
     .WithAutoMemberInjection(...)
+    .WithConstructorByArgumentTypes(...)
+    .WithConstructorByArguments(...)
     .WithoutDisposalTracking()
     .ReplaceExisting());
 ```
