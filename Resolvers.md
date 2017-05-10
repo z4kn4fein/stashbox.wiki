@@ -46,9 +46,9 @@ Stashbox will choose from the resolvers to accomplish the current resolution req
 1. `EnumerableResolver`
 2. `LazyResolver`
 3. `FuncResolver`
-4. `DefaultValueResolver`
-5. `TupleResolver`
-6. `ScopedInstanceResolver`
+4. `TupleResolver`
+5. `ScopedInstanceResolver`
+6. `DefaultValueResolver`
 7. **Custom, external resolvers**
 8. `ParentContainerResolver`
 9. `UnknownTypeResolver`
