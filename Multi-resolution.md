@@ -1,4 +1,5 @@
-Stashbox allows you to resolve all the available services bound to an interface or base class.
+## Mapping to the same type
+When you want to register multiple implementations of a service, you can differentiate them with a given **name**:
 ```c#
 container.RegisterType<ICreature, Dwarf>("Bruenor");
 container.RegisterType<ICreature, Drow>("Drizzt");
@@ -6,38 +7,42 @@ container.RegisterType<ICreature, Human>("Catti-brie");
 container.RegisterType<ICreature, Barbarian>("Wulfgar");
 container.RegisterType<ICreature, Halfling>("Regis");
 ```
-Then you can get all of your services by calling the `ResolveAll()` method.
+Then you can get all of your services by calling the `ResolveAll()` method:
 ```c#
 var companionsOfTheHall = container.ResolveAll<ICreature>();
 ```
-Or you can just let Stashbox to do the work for you.
+## Injecting multiple services
+You can also get all implementations of a service as constructor/member/method injected:
 ```c#
 class CompanionsOfTheHall
 {
-	public CompanionsOfTheHall(IEnumerable<ICreature> members)
-	{
-		//...
-	}
+    [Dependency]
+    public IReadOnlyCollection<ICreature> Members { get; set; }
+
+    public CompanionsOfTheHall(IEnumerable<ICreature> members)
+    { }
 	
-	//or
+    //or
 	
-	public CompanionsOfTheHall(ICreature[] members)
-	{
-		//...
-	}
+    public CompanionsOfTheHall(ICreature[] members)
+    { }
 
     //or
 	
-	public CompanionsOfTheHall(ICollection<ICreature> members)
-	{
-		//...
-	}
+    public CompanionsOfTheHall(ICollection<ICreature> members)
+    { }
 
-	//etc...
+    //etc...
 }
-
-//or
-
+```
+## Result type
+You can also specify the result type when you requesting from the container directly:
+```c#
 var companions = container.Resolve<IEnumerable<ICreature>>();
+//or
+var companions = container.Resolve<ICreature[]>();
+//or
+var companions = container.Resolve<IReadOnlyCollection<ICreature>>();
+
 //etc...
 ```
