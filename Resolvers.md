@@ -7,6 +7,7 @@ Stashbox contains pre-defined Resolvers:
 * `LazyResolver`: It can resolve services wrapped by a `Lazy<>`.
 * `FuncResolver`: It can resolve services wrapped into a `Func<>` delegate.
 * `TupleResolver`: It can resolve services wrapped into a `Tuple<>`.
+* `ScopedInstanceResolver`: It can resolve services stored with the `PutInstanceInScope()` call.
 * `DefaultValueResolver`: It can resolve optional and default values.
 * `UnknownTypeResolver`: It can resolve services which are not registered into the container.
 * `ParentContainerResolver`: It can resolve services which are not registered into the container but they can be found in the parent.
@@ -28,7 +29,7 @@ class MagicalWeaponResolver : Resolver
     	//If the SupportsMany property is true, the EnumerableResolver will call this method to collect the expressions of the enumerable items.
     }
 	
-    public override bool CanUseForResolution(IContainerContext containerContext, TypeInformation typeInfo)
+    public override bool CanUseForResolution(IContainerContext containerContext, TypeInformation typeInfo, ResolutionInfo resolutionInfo)
     {
 	//Returns the predicate which indicates the resolver can be used to activate the requested service or not.
         return Gauntlgrym.CanProduce(typeInfo);
@@ -46,6 +47,8 @@ Stashbox will choose from the resolvers to accomplish the current resolution req
 2. `LazyResolver`
 3. `FuncResolver`
 4. `DefaultValueResolver`
-5. **Custom, external resolvers**
-6. `ParentContainerResolver`
-7. `UnknownTypeResolver`
+5. `TupleResolver`
+6. `ScopedInstanceResolver`
+7. **Custom, external resolvers**
+8. `ParentContainerResolver`
+9. `UnknownTypeResolver`
