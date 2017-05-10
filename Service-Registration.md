@@ -40,7 +40,7 @@ var creature = container.Resolve<ICreature>("Bruenor");
 In some cases, you may want to use already instantiated services as dependencies:
 ```c#
 var elf = new Elf();
-container.RegisterInstance<ICreature>(elf);
+container.RegisterInstanceAs<ICreature>(elf);
 ```
 > The container will return with the prepared instance every time when an ICreature is being resolved.
 
