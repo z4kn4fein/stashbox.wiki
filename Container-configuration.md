@@ -1,4 +1,4 @@
-When you are creating a new instance of Stashbox you can use an action delegate to customize it's configuration e.g.:
+When you are creating a new instance of Stashbox you can use an action delegate to customize it e.g.:
 ```c#
 var container = new Stashbox(config => config
 	.WithCircularDependencyTracking()
@@ -11,12 +11,11 @@ The reconfiguration of the container also supported by calling the `container.Co
 
 ### Options available
  - **WithDisposableTransientTracking()** - Enables the tracking of disposable transient objects.
- - **WithParentContainerResolution()** - Enables the resolution through the parent container.
  - **WithCircularDependencyTracking()** - Enables the circular dependency tracking.
  - **WithCircularDependencyWithLazy()** - Allows circular dependencies through `Lazy<>` objects.
  - **WithOptionalAndDefaultValueInjection()** - Enables the optional and default value injection.
  - **WithUnknownTypeResolution()** -  Enables the unknown type resolution.
- - **WithMemberInjectionWithoutAnnotation(...)** - Enables the member injection without annotation.
+ - **WithMemberInjectionWithoutAnnotation(...)** - Enables the auto member injection without attributes.
      - *PropertiesWithPublicSetter* - With this flag the container will perform auto injection on properties which has a public setter.
      - *PropertiesWithLimitedAccess* - With this flag the container will perform auto injection on properties which has a non public setter as well.
      - *PrivateFields* - With this flag the container will perform auto injection on private fields too.
