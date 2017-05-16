@@ -55,7 +55,7 @@ var container = new StashboxContainer(config => config.WithDisposableTransientTr
 container.RegisterType<IDrow, Drizzt>(context => context.WithoutDisposalTracking());
 ```
 ### Cleanup delegate
-You can also specify a custom action delegate which should being invoked when a scope closes:
+You can also specify a custom action delegate which will be invoked when a scope closes:
 ```c#
 //The given delegate will be called when the scope is being disposed, before the registered service's disposal
 container.RegisterType<IDrow, Drizzt>(context => context.WithFinalizer(t => t.CallGuenhwyvarBack()));
