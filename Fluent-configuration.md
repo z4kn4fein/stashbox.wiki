@@ -15,6 +15,7 @@ As you may noticed from the several parts of the examples, there is a fluent way
 - **WithConstructorByArguments** - selects a constructor for resolution by it's arguments, those arguments will be used to invoke the selected constructor.
 - **WithoutDisposalTracking** - force disables the disposal tracking on the registration.
 - **ReplaceExisting** - tells the container that it should replace an existing registration with the current one if there is any.
+- **AsImplementedTypes** - the service will be mapped to all of it's implemented interfaces and base types.
 
 ### Example:
 ```c#
@@ -23,5 +24,6 @@ container.RegisterType<Drizzt>(context => context
 .WithName("Drizzt")
 .WithoutDisposalTracking()
 .WhenHas<InfravisionNeeded>()
-.WithLifetime(new DrowLifetime()));
+.WithLifetime(new DrowLifetime())
+.AsImplementedTypes());
 ```
