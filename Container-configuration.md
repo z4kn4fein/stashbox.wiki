@@ -14,7 +14,7 @@ The **re-configuration** of the container also supported by calling the `contain
  - **WithCircularDependencyTracking()** - Enables the circular dependency tracking.
  - **WithCircularDependencyWithLazy()** - Allows circular dependencies through `Lazy<>` objects.
  - **WithOptionalAndDefaultValueInjection()** - Enables the optional and default value injection.
- - **WithUnknownTypeResolution()** -  Enables the unknown type resolution.
+ - **WithUnknownTypeResolution()** -  Enables the unknown type resolution. You can also use a configurator delegate to controll how the unknown type registrations should behave e.g: `config.WithUnknownTypeResolution(context => context.AsImplementedTypes())`
  - **WithMemberInjectionWithoutAnnotation(...)** - Enables the auto member injection without attributes.
      - *PropertiesWithPublicSetter* - With this flag the container will perform auto injection on properties which has a public setter.
      - *PropertiesWithLimitedAccess* - With this flag the container will perform auto injection on properties which has a non public setter as well.
