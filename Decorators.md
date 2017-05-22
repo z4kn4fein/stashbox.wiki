@@ -80,6 +80,5 @@ var barbarianProxy = proxyBuilder.CreateInterfaceProxyTypeWithTargetInterface(ty
 
 container.RegisterType<IInterceptor, BarbarianAttackInterceptor>();
 container.RegisterType<IBarbarian, Wulfgar>();
-container.RegisterDecorator<IBarbarian>(barbarianProxy, context => context
-    .WithConstructorSelectionRule(Rules.ConstructorSelection.PreferMostParameters));
+container.RegisterDecorator<IBarbarian>(barbarianProxy);
 ```
