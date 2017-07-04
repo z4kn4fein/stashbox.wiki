@@ -64,7 +64,7 @@ container.RegisterDecorator<IDrow, Drizzt>(context => context
 ```
 
 ## Interception
-With the decorator pattern support and with the proxy generator of the [Castle DynamicProxy](http://www.castleproject.org/projects/dynamicproxy/) we can take the advantage of the Aspect Oriented Programming's benefits.
+With the decorator pattern support and with the proxy generator of [Castle DynamicProxy](http://www.castleproject.org/projects/dynamicproxy/) we can take the advantage of the Aspect Oriented Programming's benefits.
 #### Example
 ```c#
 public class BarbarianAttackInterceptor : IInterceptor 
