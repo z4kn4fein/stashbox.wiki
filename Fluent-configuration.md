@@ -14,6 +14,7 @@ As you may noticed from the several parts of the examples, there is a fluent way
 - **WithConstructorByArgumentTypes** - selects a constructor for resolution by it's argument types.
 - **WithConstructorByArguments** - selects a constructor for resolution by it's arguments, those arguments will be used to invoke the selected constructor.
 - **WithoutDisposalTracking** - force disables the disposal tracking on the registration.
+- **WithFinalizer** - sets a custom cleanup delegate which will be invoked when the scope holding the instance is being disposed.
 - **ReplaceExisting** - tells the container that it should replace an existing registration with the current one if there is any.
 - **AsImplementedTypes** - the service will be mapped to all of it's implemented interfaces and base types.
 
