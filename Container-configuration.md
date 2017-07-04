@@ -21,4 +21,4 @@ The **re-configuration** of the container also supported by calling the `contain
      - *PrivateFields* - With this flag the container will perform auto injection on private fields too.
  - **WithConstructorSelectionRule(...)** - Sets the constructor selection rule.
      - *PreferMostParameters* - Prefers the constructor which has the longest parameter list.
-     - *PreferLessParameters* - Prefers the constructor which has the shortest parameter list.
+     - *PreferLeastParameters* - Prefers the constructor which has the shortest parameter list.
