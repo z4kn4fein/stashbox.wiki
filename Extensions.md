@@ -5,25 +5,25 @@ To create a `RegistrationExtension` you should implement the `IRegistrationExten
 ```c#
 public class ContainerExtension : IRegistrationExtension
 {
-	public void Initialize(IContainerContext containerContext)
-	{
-		//will be called when the extension is being registered into Stashbox.
-	}
+    public void Initialize(IContainerContext containerContext)
+    {
+        //will be called when the extension is being registered into Stashbox.
+    }
 	
-	void OnRegistration(IContainerContext containerContext, Type typeTo, Type typeFrom, InjectionParameter[] injectionParameters = null)
-	{
-		//will be called when a service is being registered into Stashbox.
-	}
+    void OnRegistration(IContainerContext containerContext, IServiceRegistration serviceRegistration)
+    {
+        //will be called when a service is being registered into Stashbox.
+    }
 	
-	public void CleanUp()
-	{
-		//will be called when Stashbox is going to be disposed.
-	}
+    public void CleanUp()
+    {
+        //will be called when Stashbox is going to be disposed.
+    }
 	
-	public IContainerExtension CreateCopy()
-	{
-		//will be called when a child container is being created from the container which holds the extension.
-	}
+    public IContainerExtension CreateCopy()
+    {
+        //will be called when a child container is being created from the container which holds the extension.
+    }
 }
 ```
 ## PostBuildExtension
@@ -32,26 +32,26 @@ To create a `PostBuildExtension` you should implement the `IPostBuildExtension` 
 ```c#
 public class ContainerExtension : IPostBuildExtension
 {
-	public void Initialize(IContainerContext containerContext)
-	{
-		//will be called when the extension is being registered into Stashbox.
-	}
+    public void Initialize(IContainerContext containerContext)
+    {
+        //will be called when the extension is being registered into Stashbox.
+    }
 	
-	object PostBuild(object instance, IContainerContext containerContext, ResolutionInfo resolutionInfo,
-            TypeInformation resolveType, InjectionParameter[] injectionParameters = null);
-	{
-		//will be called when a service is constructed by the container.
-	}
+    object PostBuild(object instance, IContainerContext containerContext, ResolutionInfo resolutionInfo,
+            IServiceRegistration serviceRegistration, Type requestedType);
+    {
+        //will be called when a service is constructed by the container.
+    }
 	
-	public void CleanUp()
-	{
-		//will be called when Stashbox is going to be disposed.
-	}
+    public void CleanUp()
+    {
+        //will be called when Stashbox is going to be disposed.
+    }
 	
-	public IContainerExtension CreateCopy()
-	{
-		//will be called when a child container is being created from the container which holds the extension.
-	}
+    public IContainerExtension CreateCopy()
+    {
+        //will be called when a child container is being created from the container which holds the extension.
+    }
 }
 ```
 ## Extension registration
