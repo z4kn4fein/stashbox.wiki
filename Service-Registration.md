@@ -69,10 +69,10 @@ If you have some special parameters in your service's constructor which you'd li
 ```c#
 class Drizzt : IDrow
 {
-	public Drizzt(IWeapon leftHand, IWeapon rightHand)
-	{
-		//...
-	}
+    public Drizzt(IWeapon leftHand, IWeapon rightHand)
+    {
+        //...
+    }
 }
 container.RegisterType<IWeapon, Twinkle>();
 container.RegisterType<IDrow, Drizzt>(context => context.WithInjectionParameters(new InjectionParameter { Value = new Icingdeath(), Name = "rightHand" });
