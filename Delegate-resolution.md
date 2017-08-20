@@ -4,10 +4,10 @@ You can use `Func<>` to get factory delegates to create your services, and if yo
 ```c#
 class Catti : IHuman
 {
-	public Catti(IWeapon weapon)
-	{
-		//...
-	}
+    public Catti(IWeapon weapon)
+    {
+        //...
+    }
 }
 
 container.RegisterType<IWeapon, Khazidhea>();
