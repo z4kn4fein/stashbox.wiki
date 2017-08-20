@@ -58,4 +58,4 @@ public class ContainerExtension : IPostBuildExtension
 ```c#
 container.RegisterExtension(new ContainerExtension());
 ```
-> For a complete example you can check the [decorator extension](https://github.com/z4kn4fein/stashbox-decoratorextension) for Stashbox.
+> For a complete example you can check the [decorator extension](https://github.com/z4kn4fein/stashbox-decoratorextension) or the [auto configuration extension](https://github.com/z4kn4fein/stashbox-configuration-extension) for Stashbox.
