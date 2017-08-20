@@ -3,8 +3,8 @@ If you want to specify in which cases you want to inject some special dependenci
 ```c#
 class Wulfgar : IBarbarian
 {
-	[Dependency]
-	public IWeapon Weapon { get; set; }
+    [Dependency]
+    public IWeapon Weapon { get; set; }
 }
 
 container.RegisterType<IWeapon, AegisFang>(context => context.WhenDependantIs<Wulfgar>());
@@ -19,14 +19,14 @@ class ChaoticEvilAttribute : Attribute { }
 
 class Drizzt : IDrow
 {
-	[Dependency, NeutralGood]
-	public IPatron Patron { get; set; }
+    [Dependency, NeutralGood]
+    public IPatron Patron { get; set; }
 }
 
 class Yvonnel : IDrow
 {
-	[Dependency, ChaoticEvil]
-	public IPatron Patron { get; set; }
+    [Dependency, ChaoticEvil]
+    public IPatron Patron { get; set; }
 }
 
 container.RegisterType<IPatron, Mielikki>(context => context.WhenHas<NeutralGood>());
