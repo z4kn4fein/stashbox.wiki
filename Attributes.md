@@ -4,10 +4,10 @@ If you have multiple registrations for a service, you can use the `Dependency` a
 ```c#
 class Drizzt : IDrow
 {
-	public Drizzt([Dependency("Twinkle")]IWeapon leftHand, [Dependency("Icingdeath")]IWeapon rightHand)
-	{
-		//...
-	}
+    public Drizzt([Dependency("Twinkle")]IWeapon leftHand, [Dependency("Icingdeath")]IWeapon rightHand)
+    {
+        //...
+    }
 }
 
 container.RegisterType<IWeapon, Twinkle>("Twinkle");
@@ -18,11 +18,11 @@ Stashbox supports property and field injection, again with the `Dependency` attr
 ```c#
 class Drizzt : IDrow
 {
-	[Dependency("Icingdeath")]
-	public IWeapon RightHand { get; set; }
+    [Dependency("Icingdeath")]
+    public IWeapon RightHand { get; set; }
 	
-	[Dependency("Twinkle")]
-	private IWeapon leftHand;
+    [Dependency("Twinkle")]
+    private IWeapon leftHand;
 }
 
 container.RegisterType<IWeapon, Twinkle>("Twinkle");
@@ -33,10 +33,10 @@ Stashbox supports the invocation of methods at resolve time if you decorate them
 ```c#
 class Drizzt : IDrow
 {
-	[InjectionMethod]
-	public void CallGuenhwyvar([Dependency("orcs")]IEnumerable<ICreature> targets)
-	{
-		//...
-	}
+    [InjectionMethod]
+    public void CallGuenhwyvar([Dependency("orcs")]IEnumerable<ICreature> targets)
+    {
+        //...
+    }
 }
 ```
