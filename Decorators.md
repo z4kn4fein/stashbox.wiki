@@ -71,7 +71,7 @@ public class BarbarianAttackInterceptor : IInterceptor
 {
     public void Intercept(IInvocation invocation)
     {
-        Shout("TEMPUS!")
+        Shout("TEMPUS!");
         invocation.Proceed();
     }
 }
