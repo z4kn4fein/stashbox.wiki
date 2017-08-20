@@ -24,7 +24,7 @@ If you'd like to use a custom lifetime then you can create your own by implement
 ```c#
 class DwarvenLifetime : LifetimeBase
 {
-	//...
+    //...
 }
 
 container.RegisterType<IDwarf, Bruenor>(context => context.WithLifetime(new DwarvenLifetime());
