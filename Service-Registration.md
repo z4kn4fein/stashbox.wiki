@@ -59,7 +59,7 @@ var elf = new Elf();
 container.WireUp<ICreature>(elf);
 ```
 ## BuildUp
-Similar to the *WireUp* except that the given instance will not being registered into the container.
+Similar to the *WireUp* except that the given instance will not be registered into the container.
 ```c#
 var elf = new Elf();
 var builtElf = container.BuildUp<ICreature>(elf);
