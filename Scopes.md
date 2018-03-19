@@ -43,9 +43,18 @@ using(var scope1 = container.BeginScope())
     }
 }
 ```
+You have the option to attach a given scope to it's parent lifetime, so when the parent is being disposed, the child will be disposed along with it.
+```c#
+using(var scope1 = container.BeginScope())
+{
+    var scope2 = scope1.BeginScope(attachToParent: true);
+    //...
+
+} // scope2 will be disposed as well
+```
 
 ### Disposal
-The lifetime scope tracks the resolved disposable objects and disposes them when the scope is being disposed.
+The lifetime scope tracks the resolved objects and disposes them (only if they are implements the `IDisposable` interface) when the scope is being disposed.
 You can control this behavior with some configuration:
 ```c#
 //This will include transient objects into the disposal tracking
@@ -54,14 +63,39 @@ var container = new StashboxContainer(config => config.WithDisposableTransientTr
 //This will exclude the given registration from the disposal tracking
 container.RegisterType<IDrow, Drizzt>(context => context.WithoutDisposalTracking());
 ```
+
 ### Cleanup delegate
-You can also specify a custom action delegate which will be invoked when a scope closes:
+During the registration of a service, you can set a custom finalizer delegate, which will be called when the scope used to instantiate your registered type is being disposed:
 ```c#
-//The given delegate will be called when the scope is being disposed, before the registered service's disposal
+//The given delegate will be called when the scope is being disposed, before the actual service's disposal
 container.RegisterType<IDrow, Drizzt>(context => context.WithFinalizer(t => t.CallGuenhwyvarBack()));
 ```
 
-### Injecting into a lifetime scope
+### Named lifetime scopes
+When you are registering a service, you have the option to set it's lifetime to a `NamedScopeLifetime` by doing the following:
+```c#
+container.RegisterType<IDrow, Drizzt>(context => context.InNamedScope("DefendMithralHall"));
+container.RegisterType<IDrow, Berginyon>(context => context.InNamedScope("AttackMithralHall"));
+```
+Then when you are opening a new scope you can define by it's name that which types you'd like to use:
+```c#
+using(var root = container.BeginScope("DefendMithralHall"))
+{
+    var drow = root.Resolve<IDrow>(); // Drizzt will be resolved
+    
+    using(var scope2 = root.BeginScope())
+    {
+        var drow2 = scope2.Resolve<IDrow>(); // Drizzt will be resolved because of the named parent scope
+    }
+
+    using(var scope3 = root.BeginScope("AttackMithralHall"))
+    {
+        var drow3 = scope3.Resolve<IDrow>(); // Berginyon will be resolved
+    }
+}
+```
+
+### Injecting objects into a lifetime scope
 You also have the ability to put additional services into a given lifetime scope by calling the `PutInstanceInScope()` method:
 ```c#
 using(var scope = container.BeginScope())
@@ -69,7 +103,7 @@ using(var scope = container.BeginScope())
     scope.PutInstanceInScope<IDrow>(drizzt);
 }
 ```
-Services injected in this way will also being disposed by the scope, except if you set the `withoutDisposalTracking` parameter to `true`:
+Services injected in this way will be disposed by the scope, except if you set the `withoutDisposalTracking` parameter to `true`:
 ```c#
 using(var scope = container.BeginScope())
 {
