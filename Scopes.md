@@ -74,12 +74,12 @@ container.RegisterType<IDrow, Drizzt>(context => context.WithFinalizer(t => t.Ca
 ### Named lifetime scopes
 When you are registering a service, you have the option to set it's lifetime to a `NamedScopeLifetime` by doing the following:
 ```c#
-container.RegisterType<IDrow, Drizzt>(context => context.InNamedScope("DefendMithralHall"));
-container.RegisterType<IDrow, Berginyon>(context => context.InNamedScope("AttackMithralHall"));
+container.RegisterType<IDrow, Drizzt>(context => context.InNamedScope("DefendOfMithralHall"));
+container.RegisterType<IDrow, Berginyon>(context => context.InNamedScope("AttackOfMithralHall"));
 ```
-Then when you are opening a new scope you can define by it's name that which types you'd like to use:
+Then when you are opening a new scope, you can define by it's name that which types you'd like to use:
 ```c#
-using(var root = container.BeginScope("DefendMithralHall"))
+using(var root = container.BeginScope("DefendOfMithralHall"))
 {
     var drow = root.Resolve<IDrow>(); // Drizzt will be resolved
     
@@ -88,12 +88,20 @@ using(var root = container.BeginScope("DefendMithralHall"))
         var drow2 = scope2.Resolve<IDrow>(); // Drizzt will be resolved because of the named parent scope
     }
 
-    using(var scope3 = root.BeginScope("AttackMithralHall"))
+    using(var scope3 = root.BeginScope("AttackOfMithralHall"))
     {
         var drow3 = scope3.Resolve<IDrow>(); // Berginyon will be resolved
     }
 }
 ```
+
+### SAS - Service As Scope
+You can configure a service to behave like a named scope, which means that upon it's resolution a new dedicated named scope will be opened for managing it's dependencies.
+```c#
+container.RegisterType<IEvent, AttackOfMithralHall>(context => context.DefinesScope("AttackMithralHall"));
+container.RegisterType<IEvent, DefendOfMithralHall>(context => context.DefinesScope("DefendOfMithralHall"));
+```
+> The lifetime of the internal named scope will be attached to that one's lifetime, which was used to create the service.
 
 ### Injecting objects into a lifetime scope
 You also have the ability to put additional services into a given lifetime scope by calling the `PutInstanceInScope()` method:
