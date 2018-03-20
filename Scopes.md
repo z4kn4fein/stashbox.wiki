@@ -95,7 +95,7 @@ using(var root = container.BeginScope("DefendOfMithralHall"))
 }
 ```
 
-### SAS - Service As Scope
+### Service as scope
 You can configure a service to behave like a named scope, which means that upon it's resolution a new dedicated named scope will be opened for managing it's dependencies.
 ```c#
 container.RegisterType<IEvent, AttackOfMithralHall>(context => context.DefinesScope("AttackMithralHall"));
