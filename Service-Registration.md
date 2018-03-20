@@ -34,7 +34,7 @@ container.RegisterType<ICreature, Drow>("Drizzt");
 //resolution
 var creature = container.Resolve<ICreature>("Bruenor");
 ```
-> As the name is an `object` type it can be anything.
+> As the name is an `object` it can be anything.
 
 ## Instance
 In some cases, you may want to use already instantiated services as dependencies:
