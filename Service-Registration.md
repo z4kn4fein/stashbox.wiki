@@ -42,7 +42,7 @@ In some cases, you may want to use already instantiated services as dependencies
 var elf = new Elf();
 container.RegisterInstanceAs<ICreature>(elf);
 ```
-> The container will return with the prepared instance every time when an ICreature is being resolved.
+> The container will always return with the prepared instance, when an ICreature is requested.
 
 ## ReMap
 Stashbox supports the remapping of already registered services:
