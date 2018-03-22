@@ -1,4 +1,4 @@
-Stashbox supports the lifetime management of the service registrations, which means you can customize the way how Stashbox will manage the lifetime of your services.
+With lifetime managers you can customize the way how Stashbox will manage the lifecycle of your services.
 ## Transient lifetime
 With this lifetime configuration, for every resolution request, a new instance will be created from the registered service.
 If you don't specify an explicit lifetime manager, the container will use the default `TransientLifetime`.
