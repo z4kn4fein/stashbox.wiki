@@ -1,4 +1,4 @@
-As you may noticed from the several parts of the examples, there is a fluent way for configuring a service registration. The fluent API allows the following operations:
+The fluent API allows the following operations:
 - **WithName** - sets the name of the registration.
 - **WithLifetime** - sets a custom lifetime for the registration.
 - **WithSingletonLifetime** - sets a singleton lifetime for the registration.
