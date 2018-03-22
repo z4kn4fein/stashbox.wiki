@@ -50,10 +50,10 @@ Stashbox supports the remapping of already registered services:
 container.RegisterType<IDwarf, Bruenor>();
 container.ReMap<IDwarf, Pwent>();
 ```
-> If there are multiple services mapped to an interface, *ReMap* will replace all of them with the current one, if you want to replace only one specified service, use the **ReplaceExisting()** configuration e.g. `container.RegisterType<IDwarf, Bruenor>(context => context.ReplaceExisting());`
+> If there are multiple services mapped to an interface, *ReMap* will replace all of them with the given one, if you want to replace only one specified service, use the **ReplaceExisting()** configuration e.g. `container.RegisterType<IDwarf, Bruenor>(context => context.ReplaceExisting());`
 
 ## WireUp
-Similar to the *Instance* registration except that with this type of registration the container will execute further operations (member injection, container extensions, etc.) on the registered instance.
+Similar to the *Instance* registration except that this type of registration will tell the container, that it should execute further operations (member injection, container extensions, etc.) on the registered instance.
 ```c#
 var elf = new Elf();
 container.WireUp<ICreature>(elf);
@@ -88,11 +88,11 @@ container.Resolve<IDrow>(); //the container will use the given factory to instan
 ```
 
 ## Factory registration
-You can register `Func<>` delegates as your service factories:
+You can register a `Func<>` delegate as a service factory:
 ```c#
 container.RegisterFunc<IDrow>(resolver => new Drizzt(resolver.Resolve<IWeapon>()));
 ```
-Then when you can access the passed factory by requesting a `Func<>` delegate: 
+Then you can access the registered factory by requesting a `Func<>` type: 
 ```c#
 var factory = container.Resolve<Func<IDrow>>();
 var drizzt = factory();
@@ -125,7 +125,7 @@ The example above will register the services mapped to their impemented interfac
 * Bruenor -> Bruenor
 
 ### Filters
-You can specify which types you want to register:
+You can specify a filter which can be used to determine which types you want to register:
 #### Single type filter
 ```c#
 container.RegisterTypesAs<IDrow>(new[] { new Drizzt(), new Bruenor() });
@@ -138,7 +138,7 @@ container.RegisterTypes<IDrow>(new[] { new Drizzt(), new Bruenor() }, type => ty
 > In this case only `Bruenor` will be registered into the container.
 
 ### Configuration
-You can use a configurator lambda expression to configure the registration of the elements:
+You can also pass a lambda expression which can be used to customize the registration of each type:
 ```c#
 container.RegisterTypes(new[] { new Drizzt(), new Bruenor() }, configurator: context => 
 {
@@ -153,9 +153,9 @@ You can register services defined within a given assembly:
 ```c#
 container.RegisterAssembly(assembly);
 ```
-> In this case all those services which are publicly visible in the given assembly will be registered by their implemented interfaces and also by themselves.
+> In this case all those services which are defined in the given assembly will be registered by their implemented interfaces and base types, and also by themselves.
 
-You can also use a type to tell the container that register the assembly it's defined within:
+You can also register an assembly by using just a type defined in it:
 ```c#
 container.RegisterAssemblyContaining<Drizzt>();
 ```
@@ -166,7 +166,7 @@ container.RegisterAssemblies(new[] { assembly1, assembly2 });
 ```
 
 ### Filter
-You can use a filter predicate to specify which services you want to register from an assembly:
+You can specify which services you want to register from an assembly with a filter predicate:
 ```c#
 container.RegisterAssembly(assembly, type => type == typeof(Drizzt));
 //or
@@ -206,4 +206,4 @@ container.ComposeAssembly(assembly);
 //or
 container.ComposeAssemblies(new[] { assembly1, assembly2 });
 ```
-> The container will find and instantiate every composition root and will execute their `Compose()` method passing itself as a parameter, so **ONLY** the services that are registered in them will be wired into the container, any other services inside the assembly/assemblies will be excluded.
+> The container will search for *ICompositionRoot* implementations inside the given assemblies and will execute their `Compose()` method passing itself as a parameter, so **ONLY** the services that are registered in them will be wired into the container, any other services inside the assembly/assemblies will be excluded.
