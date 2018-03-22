@@ -12,7 +12,7 @@ Then you can get all of your services by calling the `ResolveAll()` method:
 var companionsOfTheHall = container.ResolveAll<ICreature>();
 ```
 ## Injecting multiple services
-You can also get all implementations of a service as constructor/member/method injected:
+You can also get all implementations injected into constructor/member/method:
 ```c#
 class CompanionsOfTheHall
 {
@@ -36,7 +36,7 @@ class CompanionsOfTheHall
 }
 ```
 ## Result type
-You can also specify the result type when you requesting from the container directly:
+You can also specify in which form you want to get the requested collection:
 ```c#
 var companions = container.Resolve<IEnumerable<ICreature>>();
 //or
