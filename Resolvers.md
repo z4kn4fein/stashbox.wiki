@@ -1,8 +1,6 @@
-Stashbox internally maintains a resolution graph between the registered services with a `Resolver` instance assigned to each of them. 
+Stasbox is using custom Resolver implementations to activate the registered services. These Resolvers are holding the rules how different types should be instantiated like `IEnumerable`, `Func<>` or even a type which is completely unknown for the container.
 
-For faster resolution it also maintains an internal **Expression tree** through all the dependencies.
-
-Stashbox contains pre-defined Resolvers:
+## Pre-defined Resolvers
 * `EnumerableResolver`: It resolves every registered type of a service as a collection type.
 * `LazyResolver`: It can resolve services wrapped by a `Lazy<>`.
 * `FuncResolver`: It can resolve services wrapped into a `Func<>` delegate.
@@ -12,7 +10,8 @@ Stashbox contains pre-defined Resolvers:
 * `UnknownTypeResolver`: It can resolve services which are not registered into the container.
 * `ParentContainerResolver`: It can resolve services which are not registered into the container but they can be found in the parent.
 
-You can also specify a special rule to resolve services and extend the functionality of Stashbox by registering a custom `Resolver` implementation into it:
+## User-defined Resolvers
+You can also specify a special rule to resolve services and extend the functionality of Stashbox with it.
 ```c#
 class MagicalWeaponResolver : Resolver
 {
@@ -36,12 +35,13 @@ class MagicalWeaponResolver : Resolver
     }
 }
 ```
-## Resolver registration
+Then you can register your custom resolver like:
 ```c#
 container.RegisterResolver(new MagicalWeaponResolver());
 ```
 
-Stashbox will choose from the resolvers to accomplish the current resolution request in the following order:
+## Visiting order
+Stashbox will visit the resolvers in the following order to accomplish the current resolution request:
 
 1. `EnumerableResolver`
 2. `LazyResolver`
