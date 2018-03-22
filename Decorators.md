@@ -22,7 +22,7 @@ var piwafwi = container.Resolve<ICloak>();
 ```
 
 ## Wrappers
-The wrapped service will be the decorator holding the original one, this `var piwafwi = container.Resolve<Lazy<ICloak>>();` will return the decorator wrapped by the `Lazy<>`. 
+The wrapped service will be the decorator which holds the original one, the expression `var piwafwi = container.Resolve<Lazy<ICloak>>();` will return the decorator wrapped by the `Lazy<>`. 
 The decorator also can depend on the original service as a wrapper:
 ```c#
 public class Piwafwi : ICloak
@@ -35,7 +35,7 @@ public class Piwafwi : ICloak
 ```
 
 ## Lifetime
-The decorator service inherits the lifetime configuration of the original service.
+The decorator service gets the lifetime configuration directly from the original service.
 
 ### Order of nested decorators
 The decoration order is the same as the registration order of the decorators:
