@@ -47,7 +47,7 @@ var enemiesOfDrizztAgain = container.ResolveAll<IEnemyOfDrizzt>();
 ```
 
 ## Custom lifetime
-If you'd like to use a custom lifetime then you can create your own by implementing the `LifetimeBase` base class and pass it to the `WithLifetime()` method.
+If you'd like to use a custom lifetime then you can create your own implementation by inheriting from the `LifetimeBase` base class and you can pass it to the `WithLifetime()` configuration method.
 ```c#
 class DwarvenLifetime : LifetimeBase
 {
