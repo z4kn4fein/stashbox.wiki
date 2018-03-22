@@ -1,6 +1,6 @@
 For a deeper customization you can use the following built-in attributes to get more control on the dependency resolution.
 ## Constructor injection
-If you have multiple registrations for a service, you can use the `Dependency` attribute to specify which one you want to being injected.
+If you have multiple registrations for a service type, you can specify which one should be chosed by the container with the `Dependency` attribute.
 ```c#
 class Drizzt : IDrow
 {
@@ -14,7 +14,7 @@ container.RegisterType<IWeapon, Twinkle>("Twinkle");
 container.RegisterType<IWeapon, Icingdeath>("Icingdeath");
 ```
 ## Member injection
-Stashbox supports property and field injection, again with the `Dependency` attribute.
+The `Dependency` attribute also can be used for property and field injection.
 ```c#
 class Drizzt : IDrow
 {
@@ -29,7 +29,7 @@ container.RegisterType<IWeapon, Twinkle>("Twinkle");
 container.RegisterType<IWeapon, Icingdeath>("Icingdeath");
 ```
 ## Injection method
-Stashbox supports the invocation of methods at resolve time if you decorate them with the `InjectionMethod` attribute.
+The `InjectionMethod` attribute can used to specify which methods you want to get called when the container resolves the service.
 ```c#
 class Drizzt : IDrow
 {
