@@ -1,4 +1,4 @@
-For a deeper customization you can use the following built-in attributes to get more control on the dependency resolution.
+You have the option to use some pre-defined attributes to get more control on the dependency resolution.
 ## Constructor injection
 If you have multiple registrations for a service type, you can specify which one should be chosed by the container with the `Dependency` attribute.
 ```c#
