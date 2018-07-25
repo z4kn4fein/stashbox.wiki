@@ -65,7 +65,7 @@ var elf = new Elf();
 var builtElf = container.BuildUp<ICreature>(elf);
 ```
 ## Injection parameters
-If you have some special parameters in your service's constructor which you'd like to set manually (primitive types for example, or some pre-evaluated values) you can use injection parameters.
+If you have some special parameters in your services constructor which you'd like to set manually (primitive types for example, or some pre-evaluated values) you can use injection parameters.
 ```c#
 class Drizzt : IDrow
 {
@@ -77,7 +77,7 @@ class Drizzt : IDrow
 container.RegisterType<IWeapon, Twinkle>();
 container.RegisterType<IDrow, Drizzt>(context => context.WithInjectionParameters(new InjectionParameter { Value = new Icingdeath(), Name = "rightHand" });
 ```
-> The configuration above indicates that Stashbox will inject the pre-evaluated *Icingdeath* object as Drizzt's right-hand weapon and the other one will be resolved through the standard registration.
+> The configuration above indicates that Stashbox will inject the pre-evaluated *Icingdeath* object as Drizzts right-hand weapon and the other one will be resolved through the standard registration.
 
 ## Resolver factory
 You can also register a service with a factory delegate which gets the current lifetime scope as an argument.
