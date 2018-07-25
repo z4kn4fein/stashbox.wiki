@@ -17,7 +17,7 @@ container.RegisterType<IHuman, Catti>();
 var factory = container.Resolve<Func<IWeapon, IHuman>>();
 var catti = factory(new Taulmaril());
 ```
-> The factory will create Catti and instead of the registered `Khazidhea`, Stashbox will inject `Taulmaril` as Catti's weapon through the delegate argument.
+> The factory will create Catti and instead of the registered `Khazidhea`, Stashbox will inject `Taulmaril` as Cattis weapon through the delegate argument.
 
 ## Using the `ResolveFactory(...)` method
 Stashbox supports the creation of factory delegates without generic parameters as well:
