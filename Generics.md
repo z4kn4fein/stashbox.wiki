@@ -13,9 +13,9 @@ class Drow<TLeftHand, TRightHand> : IDrow<TLeftHand, TRightHand>
     }
 }
 
-container.RegisterType(typeof(IDrow<,>), typeof(Drow<,>));
-container.RegisterType<Twinkle>();
-container.RegisterType<Icingdeath>();
+container.Register(typeof(IDrow<,>), typeof(Drow<,>));
+container.Register<Twinkle>();
+container.Register<Icingdeath>();
 
 //resolution
 var drizzt = container.Resolve<IDrow<Twinkle, Icingdeath>>();
@@ -40,9 +40,9 @@ public class ConstraintTest3
 
 using (var container = new StashboxContainer())
 {
-    container.RegisterType(typeof(IConstraintTest<>), typeof(ConstraintTest<>));
-    container.RegisterType(typeof(IConstraintTest<>), typeof(ConstraintTest2<>));
-    container.RegisterType<ConstraintTest3>();
+    container.Register(typeof(IConstraintTest<>), typeof(ConstraintTest<>));
+    container.Register(typeof(IConstraintTest<>), typeof(ConstraintTest2<>));
+    container.Register<ConstraintTest3>();
     var inst = container.Resolve<ConstraintTest3>();
 
     Assert.IsInstanceOfType(inst.Test, typeof(ConstraintTest<ConstraintArgument>));
@@ -54,8 +54,8 @@ using (var container = new StashboxContainer())
 ```c#
 using (var container = new StashboxContainer())
 {
-    container.RegisterType(typeof(IConstraintTest<>), typeof(ConstraintTest<>));
-    container.RegisterType(typeof(IConstraintTest<>), typeof(ConstraintTest2<>));
+    container.Register(typeof(IConstraintTest<>), typeof(ConstraintTest<>));
+    container.Register(typeof(IConstraintTest<>), typeof(ConstraintTest2<>));
 
     var inst = container.ResolveAll<IConstraintTest<ConstraintArgument>>().ToArray();
     Assert.AreEqual(1, inst.Length);
