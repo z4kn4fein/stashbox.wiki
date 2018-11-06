@@ -1,11 +1,11 @@
 ## Mapping to the same type
 When you want to register multiple implementations of a service, you can differentiate them with a given **name**:
 ```c#
-container.RegisterType<ICreature, Dwarf>("Bruenor");
-container.RegisterType<ICreature, Drow>("Drizzt");
-container.RegisterType<ICreature, Human>("Catti-brie");
-container.RegisterType<ICreature, Barbarian>("Wulfgar");
-container.RegisterType<ICreature, Halfling>("Regis");
+container.Register<ICreature, Dwarf>("Bruenor");
+container.Register<ICreature, Drow>("Drizzt");
+container.Register<ICreature, Human>("Catti-brie");
+container.Register<ICreature, Barbarian>("Wulfgar");
+container.Register<ICreature, Halfling>("Regis");
 ```
 Then you can get all of your services by calling the `ResolveAll()` method:
 ```c#
