@@ -2,9 +2,9 @@
 ## Standard
 The following example shows how you can bind your service to an interface or abstract base class.
 ```c#
-container.RegisterType<ICreature, Elf>();
+container.Register<ICreature, Elf>();
 //or without generic parameters
-container.RegisterType(typeof(ICreature), typeof(Elf));
+container.Register(typeof(ICreature), typeof(Elf));
 
 //resolution
 var creature = container.Resolve<ICreature>();
@@ -15,9 +15,9 @@ var creature = container.Resolve(typeof(ICreature));
 
 You can also register a service to itself, without specifying a base.
 ```c#
-container.RegisterType<Elf>();
+container.Register<Elf>();
 //or without generic parameters
-container.RegisterType(typeof(Elf));
+container.Register(typeof(Elf));
 
 //resolution
 var elf = container.Resolve<Elf>();
@@ -28,8 +28,8 @@ var elf = container.Resolve(typeof(Elf));
 ## Named
 If you want to bind more implementations to a single service type then you can name your registration in the following way:
 ```c#
-container.RegisterType<ICreature, Dwarf>("Bruenor");
-container.RegisterType<ICreature, Drow>("Drizzt");
+container.Register<ICreature, Dwarf>("Bruenor");
+container.Register<ICreature, Drow>("Drizzt");
 
 //resolution
 var creature = container.Resolve<ICreature>("Bruenor");
@@ -47,10 +47,10 @@ container.RegisterInstanceAs<ICreature>(elf);
 ## ReMap
 Stashbox supports the remapping of already registered services:
 ```c#
-container.RegisterType<IDwarf, Bruenor>();
+container.Register<IDwarf, Bruenor>();
 container.ReMap<IDwarf, Pwent>();
 ```
-> If there are multiple services mapped to an interface, *ReMap* will replace all of them with the given one, if you want to replace only one specified service, use the **ReplaceExisting()** configuration e.g. `container.RegisterType<IDwarf, Bruenor>(context => context.ReplaceExisting());`
+> If there are multiple services mapped to an interface, *ReMap* will replace all of them with the given one, if you want to replace only one specified service, use the **ReplaceExisting()** configuration e.g. `container.Register<IDwarf, Bruenor>(context => context.ReplaceExisting());`
 
 ## WireUp
 Similar to the *Instance* registration except that this type of registration will tell the container, that it should execute further operations (member injection, container extensions, etc.) on the registered instance.
@@ -74,15 +74,15 @@ class Drizzt : IDrow
         //...
     }
 }
-container.RegisterType<IWeapon, Twinkle>();
-container.RegisterType<IDrow, Drizzt>(context => context.WithInjectionParameters(new InjectionParameter { Value = new Icingdeath(), Name = "rightHand" });
+container.Register<IWeapon, Twinkle>();
+container.Register<IDrow, Drizzt>(context => context.WithInjectionParameters(new InjectionParameter { Value = new Icingdeath(), Name = "rightHand" });
 ```
 > The configuration above indicates that Stashbox will inject the pre-evaluated *Icingdeath* object as Drizzts right-hand weapon and the other one will be resolved through the standard registration.
 
 ## Resolver factory
 You can also register a service with a factory delegate which gets the current lifetime scope as an argument.
 ```c#
-container.RegisterType<IDrow, Drizzt>(context => context.WithFactory(resolver => new Drizzt(resolver.Resolve<IWeapon>("Twinkle"), resolver.Resolve<IWeapon>("Icingdeath")));
+container.Register<IDrow, Drizzt>(context => context.WithFactory(resolver => new Drizzt(resolver.Resolve<IWeapon>("Twinkle"), resolver.Resolve<IWeapon>("Icingdeath")));
 
 container.Resolve<IDrow>(); //the container will use the given factory to instantiate Drizzt.
 ```
@@ -188,8 +188,8 @@ class DwarfCompositionRoot : ICompositionRoot
 {
     public void Compose(IStashboxContainer container)
     {
-       container.RegisterType<IDwarf, Bruenor>();
-       container.RegisterType<IDwarf, Pwent>();
+       container.Register<IDwarf, Bruenor>();
+       container.Register<IDwarf, Pwent>();
     }
 }
 ```
