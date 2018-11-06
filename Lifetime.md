@@ -23,7 +23,7 @@ using(var scope = container.BeginScope())
 ## Named scope lifetime
 Same as the scoped lifetime except that the service will only be selected by the container, when the resolution request is coming from a scope with the same name.
 ```c#
-container.RegisterType<IDrow, Drizzt>(config => config.InNamedScope("CompanionsOfTheHall"));
+container.Register<IDrow, Drizzt>(config => config.InNamedScope("CompanionsOfTheHall"));
 ```
 Then if you open a new named scope: 
 ```c#
@@ -34,7 +34,7 @@ using(var scope = container.BeginScope("CompanionsOfTheHall"))
 ## Per resolution request lifetime
 With this lifetime the requested service will behave like a singleton, but only within the dependency graph of a resolution request.
 ```c#
-container.RegisterType<IDrow, Drizzt>(config => config.WithPerResolutionRequestLifetime());
+container.Register<IDrow, Drizzt>(config => config.WithPerResolutionRequestLifetime());
 
 class Entreri : IEnemyOfDrizzt { // has a dependency on Drizzt }
 class Errtu : IEnemyOfDrizzt { // has a dependency on Drizzt }
@@ -54,6 +54,6 @@ class DwarvenLifetime : LifetimeBase
     //...
 }
 
-container.RegisterType<IDwarf, Bruenor>(context => context.WithLifetime(new DwarvenLifetime());
+container.Register<IDwarf, Bruenor>(context => context.WithLifetime(new DwarvenLifetime());
 ```
 > You can check the already implemented lifetime managers as an example for a custom lifetime.
