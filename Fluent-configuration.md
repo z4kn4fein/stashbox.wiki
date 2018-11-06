@@ -25,7 +25,7 @@ The fluent API allows the following operations:
 
 ### Example:
 ```c#
-container.RegisterType<Drizzt>(context => context
+container.Register<Drizzt>(context => context
 .WithConstructorByArgumentTypes(typeof(Twinkle), typeof(Icingdeath))
 .WithName("Drizzt")
 .WithoutDisposalTracking()
