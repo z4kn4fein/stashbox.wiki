@@ -17,7 +17,7 @@ container.RegisterScoped<IWeapon, Twinkle>("Twinkle");
 container.RegisterSingleton<IWeapon, Icingdeath>("Icingdeath");
 
 //Register Drizzt as a transient service
-container.RegisterType<IDrow, Drizzt>();
+container.Register<IDrow, Drizzt>();
 
 //This will create a scoped instance within the root scope, so it can be interpreted as a singleton
 var twinkle = container.Resolve<IWeapon>("Twinkle");
@@ -61,21 +61,21 @@ You can control this behavior with some configuration:
 var container = new StashboxContainer(config => config.WithDisposableTransientTracking());
 
 //This will exclude the given registration from the disposal tracking
-container.RegisterType<IDrow, Drizzt>(context => context.WithoutDisposalTracking());
+container.Register<IDrow, Drizzt>(context => context.WithoutDisposalTracking());
 ```
 
 ### Cleanup delegate
 During the registration of a service, you can set a custom finalizer delegate, which will be called when the scope used to instantiate your registered type is being disposed:
 ```c#
 //The given delegate will be called when the scope is being disposed, before its actual disposal
-container.RegisterType<IDrow, Drizzt>(context => context.WithFinalizer(t => t.CallGuenhwyvarBack()));
+container.Register<IDrow, Drizzt>(context => context.WithFinalizer(t => t.CallGuenhwyvarBack()));
 ```
 
 ### Named lifetime scopes
 When you are registering a service, you have the option to set its lifetime to a `NamedScopeLifetime` by doing the following:
 ```c#
-container.RegisterType<IDrow, Drizzt>(context => context.InNamedScope("DefendOfMithralHall"));
-container.RegisterType<IDrow, Berginyon>(context => context.InNamedScope("AttackOfMithralHall"));
+container.Register<IDrow, Drizzt>(context => context.InNamedScope("DefendOfMithralHall"));
+container.Register<IDrow, Berginyon>(context => context.InNamedScope("AttackOfMithralHall"));
 ```
 Then when you are opening a new scope, you can define by its name that which types you'd like to use:
 ```c#
@@ -98,8 +98,8 @@ using(var root = container.BeginScope("DefendOfMithralHall"))
 ### Service as scope
 You can configure a service to behave like a named scope, which means that upon its resolution a new dedicated named scope will be opened for managing its dependencies.
 ```c#
-container.RegisterType<IEvent, AttackOfMithralHall>(context => context.DefinesScope("AttackMithralHall"));
-container.RegisterType<IEvent, DefendOfMithralHall>(context => context.DefinesScope("DefendOfMithralHall"));
+container.Register<IEvent, AttackOfMithralHall>(context => context.DefinesScope("AttackMithralHall"));
+container.Register<IEvent, DefendOfMithralHall>(context => context.DefinesScope("DefendOfMithralHall"));
 ```
 > The lifetime of the internal named scope will be attached to that ones lifetime, which was used to create the service.
 
@@ -132,7 +132,7 @@ The child container maintains the lifetime of those services **only** which were
 using(var container = new StashboxContainer(config => config.WithDisposableTransientTracking()))
 {
     //Register to the parent container
-    container.RegisterType<IDrow, Drizzt>();
+    container.Register<IDrow, Drizzt>();
     
     IDrow drizzt;
     IBarbarian wulfgar;
@@ -141,7 +141,7 @@ using(var container = new StashboxContainer(config => config.WithDisposableTrans
     using(var child = container.CreateChildContainer())
     {
         //Register to the child container
-        child.RegisterType<IBarbarian, Wulfgar>();
+        child.Register<IBarbarian, Wulfgar>();
         
         drizzt = child.Resolve<IDrow>();
         wulfgar = child.Resolve<IBarbarian>();
