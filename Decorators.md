@@ -15,7 +15,7 @@ public class Piwafwi : ICloak
     }
 }
 
-container.RegisterType<ICloak, Cloak>();
+container.Register<ICloak, Cloak>();
 container.RegisterDecorator<ICloak, Piwafwi>();
 
 var piwafwi = container.Resolve<ICloak>();
@@ -40,7 +40,7 @@ The decorator service gets the lifetime configuration directly from the original
 ### Order of nested decorators
 The decoration order is the same as the registration order of the decorators:
 ```c#
-container.RegisterType<ICloak, Cloak>();
+container.Register<ICloak, Cloak>();
 container.RegisterDecorator<ICloak, Piwafwi>();
 container.RegisterDecorator<ICloak, PiwafwiOfFireResistance>();
 container.RegisterDecorator<ICloak, PiwafwiDestroyedBySun>();
@@ -78,7 +78,7 @@ public class BarbarianAttackInterceptor : IInterceptor
 
 var barbarianProxy = proxyBuilder.CreateInterfaceProxyTypeWithTargetInterface(typeof(IBarbarian), new Type[0], ProxyGenerationOptions.Default);
 
-container.RegisterType<IInterceptor, BarbarianAttackInterceptor>();
-container.RegisterType<IBarbarian, Wulfgar>();
+container.Register<IInterceptor, BarbarianAttackInterceptor>();
+container.Register<IBarbarian, Wulfgar>();
 container.RegisterDecorator<IBarbarian>(barbarianProxy);
 ```
