@@ -3,8 +3,8 @@ You have to option to specify what conditions must be met in order for a service
 ```c#
 class Wulfgar : IBarbarian
 {
-    [Dependency]
-    public IWeapon Weapon { get; set; }
+    public Wulfgar(IWeapon weapon)
+    { }
 }
 
 container.Register<IWeapon, AegisFang>(context => context.WhenDependantIs<Wulfgar>());
