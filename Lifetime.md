@@ -39,7 +39,7 @@ container.Register<IDrow, Drizzt>(config => config.WithPerResolutionRequestLifet
 class Entreri : IEnemyOfDrizzt { // has a dependency on Drizzt }
 class Errtu : IEnemyOfDrizzt { // has a dependency on Drizzt }
 
-// all the enemies will get the same instance from Drizzt
+// all the enemies will get the same instance of Drizzt
 var enemiesOfDrizzt = container.ResolveAll<IEnemyOfDrizzt>();
 
 // they will also get the same instance but a new one, because this is a new request
