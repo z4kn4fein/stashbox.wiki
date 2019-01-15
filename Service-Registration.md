@@ -98,7 +98,7 @@ var factory = container.Resolve<Func<IDrow>>();
 var drizzt = factory();
 ```
 
-### Custom parameters
+#### Custom parameters
 You can also register factory delegates with custom parameters:
 ```c#
 container.RegisterFunc<IWeapon, IWeapon, IDrow>((leftHand, rightHand, resolver) => new Drizzt(leftHand, rightHand));
