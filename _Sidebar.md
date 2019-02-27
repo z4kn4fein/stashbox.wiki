@@ -1,5 +1,5 @@
-1. [[Service Registration]]
-2. [[Fluent Registration Api]]
+1. [[Service registration]]
+2. [[Fluent registration api]]
 3. [[Lifetime]]
 4. [[Delegate resolution]]
 5. [[Attributes]]
