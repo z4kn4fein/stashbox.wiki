@@ -19,6 +19,7 @@ The fluent API allows the following operations:
 - **InjectMember** - marks a member (property / field) as a dependency, which should be filled by the container.
 - **ReplaceExisting** - tells the container that it should replace an existing registration if there is any with the given one.
 - **AsImplementedTypes** - the service will be mapped to all of its implemented interfaces and base types.
+- **AsServiceAlso** - binds the currently configured registration to an additional service type.
 - **InNamedScope** - sets a scope name condition for the registration, it will be used only when a scope with the same name requests it.
 - **DefinesScope** - this registration would be used as a logical scope for its dependencies, the dependencies registered with the `InNamedScope` setting with the same name will be preferred during the resolution.
 - **WithPerResolutionRequestLifetime** - sets the lifetime to `ResolutionRequestLifetime`. The container will inject this registration in a singleton per resolution request manner.
