@@ -1,4 +1,3 @@
-## Assembly registration
 You can register services defined within a given assembly:
 ```c#
 container.RegisterAssembly(assembly);
