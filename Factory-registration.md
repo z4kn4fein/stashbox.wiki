@@ -1,0 +1,19 @@
+You can register a `Func<>` delegate as a service factory:
+```c#
+container.RegisterFunc<IDrow>(resolver => new Drizzt(resolver.Resolve<IWeapon>()));
+```
+Then you can access the registered factory by requesting a `Func<>` type: 
+```c#
+var factory = container.Resolve<Func<IDrow>>();
+var drizzt = factory();
+```
+
+#### Custom parameters
+You can also register factory delegates with custom parameters:
+```c#
+container.RegisterFunc<IWeapon, IWeapon, IDrow>((leftHand, rightHand, resolver) => new Drizzt(leftHand, rightHand));
+
+//then request the factory
+var factory = container.Resolve<Func<IWeapon, IWeapon, IDrow>>();
+var drizzt = factory(new Icingdeath(), new Twinkle());
+```
