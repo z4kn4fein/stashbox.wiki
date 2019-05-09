@@ -1,3 +1,11 @@
+#### Resolver factory
+You can also register a service with a factory delegate which gets the current lifetime scope as an argument.
+```c#
+container.Register<IDrow, Drizzt>(context => context.WithFactory(resolver => new Drizzt(resolver.Resolve<IWeapon>("Twinkle"), resolver.Resolve<IWeapon>("Icingdeath")));
+
+container.Resolve<IDrow>(); //the container will use the given factory to instantiate Drizzt.
+```
+
 You can register a `Func<>` delegate as a service factory:
 ```c#
 container.RegisterFunc<IDrow>(resolver => new Drizzt(resolver.Resolve<IWeapon>()));
