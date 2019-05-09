@@ -1,15 +1,68 @@
 The fluent API allows the following operations:
-- **WithName** - sets the name of the registration.
-- **WithLifetime** - sets a custom lifetime for the registration.
-- **WithSingletonLifetime** - sets a singleton lifetime for the registration.
-- **WithScopedLifetime** - sets a scoped lifetime for the registration.
-- **WhenHas** - sets an attribute condition for the registration.
-- **WhenDependantIs** - sets a dependant target condition for the registration.
-- **When** - sets a custom user-defined condition for the registration.
-- **WithInjectionParameters** - sets injection parameters for the registration.
-- **WithFactory** - sets a delegate factory for the registration.
-- **WithInstance** - sets an existing instance for the registration.
+- **WithName** - Sets the name of the registration. 
+  ```c#
+  container.Register<IDrow, Drizzt>(config => config.WithName("Drizzt"));
+  ```
+  > Allows to resolve a service by it's name like: `container.Resolve<Drow>("Drizzt")`
+
+- **WithLifetime** - Sets a custom lifetime for the registration.
+  ```c#
+  container.Register<IDrow, Drizzt>(config => config.WithLifetime(new DrowLifeTime()));
+  ```
+
+- **WithSingletonLifetime** - Sets a singleton lifetime for the registration.
+  ```c#
+  container.Register<IDrow, Drizzt>(config => config.WithSingletonLifetime());
+  ```
+
+- **WithScopedLifetime** - Sets a scoped lifetime for the registration.
+  ```c#
+  container.Register<IDrow, Drizzt>(config => config.WithScopedLifetime());
+  ```
+
+- **WhenHas** - Sets an attribute condition for the registration.
+  ```c#
+  container.Register<IDrow, Drizzt>(config => config.WhenHas<NeutralGoodAttribute>());
+  ```
+
+- **WhenDependantIs** - Sets a parent target condition for the registration.
+  ```c#
+  container.Register<IWeapon, Twinkle>(config => config.WhenDependantIs<Drizzt>());
+  ```
+
+- **When** - sets a custom user-defined condition for the registration.  
+  ```c#
+  container.Register<IWeapon, Twinkle>(config => config.When(typeInfo => typeInfo.ParentType == typeof(Drizzt)));
+  ```
+
+- **WithInjectionParameters** - Sets injection parameters for the registration.
+  ```c#
+  container.Register<IDrow, Drizzt>(context => 
+    context.WithInjectionParameters(new InjectionParameter { Value = new Icingdeath(), Name = "rightHand" });
+  ```
+
+- **WithInjectionParameters** - Sets an injection parameter for the registration.
+  ```c#
+  container.Register<IDrow, Drizzt>(context => context.WithInjectionParameter(rightHand, new Icingdeath());
+  ```
+
+- **WithFactory** - Sets a delegate factory for the registration.
+  ```c#
+  container.Register<IDrow>(context => context.WithFactory(resolver => new Drizzt(resolver.Resolve<IWeapon>()));
+  ```
+
+- **WithInstance** - Sets an existing instance for the registration.
+  ```c#
+  container.Register<IDrow>(context => context.WithInstance(new Drizzt()));
+  ```
+  > By passing true for the `wireUp` the container will perform member and method injection on the registered instance.
+    `context.WithInstance(new Drizzt(), wireUp: true)`
+
 - **WithAutoMemberInjection** - enables the auto member injection and sets the rule for it.
+  ```c#
+  container.Register<IDrow>(context => context.WithAutoMemberInjection());
+  ```
+
 - **WithConstructorSelectionRule** - sets the constructor selection rule for the registration.
 - **WithConstructorByArgumentTypes** - selects a constructor by its argument types, which will be used during the resolution.
 - **WithConstructorByArguments** - selects a constructor by its arguments for resolution, those arguments will be used to invoke the selected constructor.
