@@ -58,12 +58,49 @@ The fluent API allows the following operations:
   > By passing true for the `wireUp` the container will perform member and method injection on the registered instance.
     `context.WithInstance(new Drizzt(), wireUp: true)`
 
-- **WithAutoMemberInjection** - enables the auto member injection and sets the rule for it.
+- **WithAutoMemberInjection** - Enables the auto member injection and sets the rule for it.
   ```c#
-  container.Register<IDrow>(context => context.WithAutoMemberInjection());
+  container.Register<IDrow, Drizzt>(context => context.WithAutoMemberInjection());
   ```
+  Custom auto member injection rules:
+  - *PropertiesWithPublicSetter* - With this flag the container will perform auto injection on properties which has a public setter.
+    ```c#
+    context.WithAutoMemberInjection(Rules.AutoMemberInjectionRules.PropertiesWithPublicSetter)
+    ```
+  - *PropertiesWithLimitedAccess* - With this flag the container will perform auto injection on properties which has a non public setter as well.
+    ```c#
+    context.WithAutoMemberInjection(Rules.AutoMemberInjectionRules.PropertiesWithLimitedAccess)
+    ```
+  - *PrivateFields* - With this flag the container will perform auto injection on private fields too.
+    ```c#
+    context.WithAutoMemberInjection(Rules.AutoMemberInjectionRules.PrivateFields)
+    ```
+  Member selection filter:
+    ```c#
+    container.Register<IDrow, Drizzt>(context => context.WithAutoMemberInjection(filter: member => member.Type != typeof(IDrow)));
+    ```
+    > With the filter above, the container will exclude all the class members with the type `IDrow` from auto injection.
+    
 
-- **WithConstructorSelectionRule** - sets the constructor selection rule for the registration.
+- **WithConstructorSelectionRule** - Sets the constructor selection rule for the registration.
+  ```c#
+  container.Register<IDrow, Drizzt>(context => context.WithConstructorSelectionRule());
+  ```
+  Custom constructor selection rules:
+  - *PreferMostParameters* - Prefers the constructor which has the longest parameter list.
+    ```c#
+    context.WithConstructorSelectionRule(Rules.ConstructorSelection.PreferMostParameters)
+    ```
+  - *PreferLeastParameters* - Prefers the constructor which has the shortest parameter list.
+    ```c#
+    context.WithConstructorSelectionRule(Rules.ConstructorSelection.PreferLeastParameters)
+    ```
+  - *Custom*
+    ```c#
+    context.WithConstructorSelectionRule(constructors => { /* custom constructor sorting logic */ })
+    ```
+
+
 - **WithConstructorByArgumentTypes** - selects a constructor by its argument types, which will be used during the resolution.
 - **WithConstructorByArguments** - selects a constructor by its arguments for resolution, those arguments will be used to invoke the selected constructor.
 - **WithoutDisposalTracking** - force disables the disposal tracking on the registration.
