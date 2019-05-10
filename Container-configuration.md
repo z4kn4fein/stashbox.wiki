@@ -21,6 +21,8 @@ The **re-configuration** of the container also supported by calling the `contain
      - *PropertiesWithPublicSetter* - With this flag the container will perform auto injection on properties with public setters.
      - *PropertiesWithLimitedAccess* - With this flag the container will perform auto injection on properties even when they don't have a public setter.
      - *PrivateFields* - With this flag the container will perform auto injection on private fields too.
+
+     Member selection filter: `config.WithMemberInjectionWithoutAnnotation(filter: member => member.Type != typeof(IDrow))`
  - **WithConstructorSelectionRule(...)** - Sets the constructor selection rule.
      - *PreferMostParameters* - Prefers the constructor which has the longest parameter list.
      - *PreferLeastParameters* - Prefers the constructor which has the shortest parameter list.
