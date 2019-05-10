@@ -4,7 +4,8 @@ var container = new Stashbox(config => config
 	.WithCircularDependencyTracking()
 	.WithCircularDependencyWithLazy()
 	.WithConstructorSelectionRule(Rules.ConstructorSelection.PreferLeastParameters)
-	//etc...);
+	//etc...
+);
 ```
 
 The **re-configuration** of the container also supported by calling the `container.Configure(...)` method.
