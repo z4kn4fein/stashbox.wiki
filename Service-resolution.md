@@ -47,8 +47,8 @@ container.Activate<IDrow>();
 container.Activate<IDrow>(new Twinkle());
 ```
 ## BuildUp
-Similar to [WireUp](https://github.com/z4kn4fein/stashbox/wiki/Service-registration#wireup) except that the instance will be not registered into the container.
+You have the option to request an *on the fly* post-processing (member/method injection, execute container extensions etc.) on an already instantiated service with the `BuildUp()` method.
 ```c#
 var drizzt = new Drizzt();
-var builtDrizzt = container.BuildUp<IDrow>(drizzt);
+var builtDrizzt = container.BuildUp(drizzt);
 ```
