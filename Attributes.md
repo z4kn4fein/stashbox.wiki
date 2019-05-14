@@ -1,6 +1,6 @@
-You have the option to use some pre-defined attributes to get more control on the dependency resolution.
+You have the option to use some pre-defined attributes to get more control over the dependency resolution.
 ## Constructor injection
-If you have multiple registrations for a service type, you can specify which one should be chosed by the container with the `Dependency` attribute.
+If you have multiple registrations for a service type, you can specify which one should be chosen by the container with the `Dependency` attribute.
 ```c#
 class Drizzt : IDrow
 {
@@ -29,7 +29,7 @@ container.Register<IWeapon, Twinkle>("Twinkle");
 container.Register<IWeapon, Icingdeath>("Icingdeath");
 ```
 ## Injection method
-The `InjectionMethod` attribute can used to specify which methods you want to get called when the container resolves the service.
+The `InjectionMethod` attribute can be used to specify which methods you want to get called when the container resolves the service.
 ```c#
 class Drizzt : IDrow
 {
