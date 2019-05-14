@@ -1,5 +1,5 @@
 ## Mapping to the same type
-When you want to register multiple implementations of a service, you can differentiate them with a given **name**:
+When you want to register multiple implementations for a service, you can request a collection of them:
 ```c#
 container.Register<ICreature, Dwarf>("Bruenor");
 container.Register<ICreature, Drow>("Drizzt");
@@ -7,7 +7,7 @@ container.Register<ICreature, Human>("Catti-brie");
 container.Register<ICreature, Barbarian>("Wulfgar");
 container.Register<ICreature, Halfling>("Regis");
 ```
-Then you can get all of your services by calling the `ResolveAll()` method:
+Then you can get all of them by calling the `ResolveAll()` method:
 ```c#
 var companionsOfTheHall = container.ResolveAll<ICreature>();
 ```
@@ -39,10 +39,10 @@ class CompanionsOfTheHall
 You can also specify in which form you want to get the requested collection:
 ```c#
 var companions = container.Resolve<IEnumerable<ICreature>>();
-//or
-var companions = container.Resolve<ICreature[]>();
-//or
-var companions = container.Resolve<IReadOnlyCollection<ICreature>>();
+// or
+companions = container.Resolve<ICreature[]>();
+// or
+companions = container.Resolve<IReadOnlyCollection<ICreature>>();
 
-//etc...
+// or else
 ```
