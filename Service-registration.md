@@ -45,12 +45,6 @@ Similar to the *Instance* registration except that this type of registration wil
 var elf = new Elf();
 container.WireUp<ICreature>(elf);
 ```
-## BuildUp
-Similar to *WireUp* except one thing, that the given instance will not be registered into the container.
-```c#
-var elf = new Elf();
-var builtElf = container.BuildUp<ICreature>(elf);
-```
 ## Injection parameters
 If you have some special parameters in your services constructor which you'd like to set manually (primitive types for example, or some pre-evaluated values) you can use injection parameters.
 ```c#
