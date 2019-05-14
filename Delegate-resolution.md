@@ -16,7 +16,7 @@ container.Register<IHuman, Catti>();
 var factory = container.Resolve<Func<IHuman>>();
 var catti = factory();
 ```
-You can also perform dependency override with delegate arguments.
+You can also perform dependency overriding with delegate arguments.
 ```c#
 var factory = container.Resolve<Func<IWeapon, IHuman>>();
 var catti = factory(new Taulmaril());
