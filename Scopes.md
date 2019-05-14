@@ -95,7 +95,7 @@ using(var root = container.BeginScope("DefendOfMithralHall"))
 }
 ```
 
-### Service as scope
+### Service as a scope
 You can configure a service to behave like a named scope, which means that upon its resolution a new dedicated named scope will be opened for managing its dependencies.
 ```c#
 container.Register<IEvent, AttackOfMithralHall>(context => context.DefinesScope("AttackMithralHall"));
@@ -103,15 +103,15 @@ container.Register<IEvent, DefendOfMithralHall>(context => context.DefinesScope(
 ```
 > The lifetime of the internal named scope will be attached to that ones lifetime, which was used to create the service.
 
-### Injecting objects into a lifetime scope
-You also have the option to put additional services into a lifetime scope by calling the `PutInstanceInScope()` method:
+### Binding an instance to a lifetime scope
+You have the option to bind an already instantiated service to a lifetime scope. which means that the service's lifetime will be tracked by the scope and will be disposed when the scope is being disposed.
 ```c#
 using(var scope = container.BeginScope())
 {
     scope.PutInstanceInScope<IDrow>(drizzt);
 }
 ```
-Services injected in this way will be disposed by the scope, except if you set the `withoutDisposalTracking` parameter to `true`:
+You can disable the lifetime tracking by passing `true` for the `withoutDisposalTracking` parameter, then only the strong reference to the instance will be dropped when the scope is being disposed.
 ```c#
 using(var scope = container.BeginScope())
 {
