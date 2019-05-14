@@ -34,7 +34,7 @@ container.Resolve<IDrow>(dependencyOverrides: new object[] { new Twinkle() });
 ```
 
 ## Failing resolution handling
-When the resolution of a service fails, the container throws a `ResolutionFailedException` with details about the failure in its `Message` property, however, you can override this behavior by setting the `nullResultAllowed` parameter of the `Resolve()` method to `true`. With this, instead of throwing the `ResolutionFailedException` just a null result will be returned by the container.
+When the resolution of a service fails, by default the container throws a `ResolutionFailedException` with details about the failure in its `Message` property, however, you can override this behavior by setting the `nullResultAllowed` parameter of the `Resolve()` method to `true`. With this, instead of throwing the `ResolutionFailedException` just a null result will be returned by the container.
 ```c#
 container.Resolve<IDrow>(nullResultAllowed: true);
 ```
