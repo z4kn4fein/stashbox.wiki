@@ -104,7 +104,7 @@ container.Register<IEvent, DefendOfMithralHall>(context => context.DefinesScope(
 > The lifetime of the internal named scope will be attached to that ones lifetime, which was used to create the service.
 
 ### Injecting objects into a lifetime scope
-You also have the ability to put additional services into a given lifetime scope by calling the `PutInstanceInScope()` method:
+You also have the option to put additional services into a lifetime scope by calling the `PutInstanceInScope()` method:
 ```c#
 using(var scope = container.BeginScope())
 {
