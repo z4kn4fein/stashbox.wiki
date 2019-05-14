@@ -46,3 +46,9 @@ container.Activate<IDrow>();
 // or with dependency override
 container.Activate<IDrow>(new Twinkle());
 ```
+## BuildUp
+Similar to [WireUp](https://github.com/z4kn4fein/stashbox/wiki/Service-registration#wireup) except that the passed instance will be not registered into the container.
+```c#
+var elf = new Elf();
+var builtElf = container.BuildUp<ICreature>(elf);
+```
