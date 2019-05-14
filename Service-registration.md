@@ -5,11 +5,6 @@ The following example shows how you can bind your service to an interface or abs
 container.Register<ICreature, Elf>();
 //or without generic parameters
 container.Register(typeof(ICreature), typeof(Elf));
-
-//resolution
-var creature = container.Resolve<ICreature>();
-//or without generic parameters
-var creature = container.Resolve(typeof(ICreature));
 ```
 > The container will resolve the *Elf* type as an *ICreature*.
 
@@ -18,11 +13,6 @@ You can also register a service to itself, without specifying a base.
 container.Register<Elf>();
 //or without generic parameters
 container.Register(typeof(Elf));
-
-//resolution
-var elf = container.Resolve<Elf>();
-//or without generic parameters
-var elf = container.Resolve(typeof(Elf));
 ```
 
 ## Named
@@ -30,11 +20,8 @@ If you want to bind more implementations to a single service type then you can n
 ```c#
 container.Register<ICreature, Dwarf>("Bruenor");
 container.Register<ICreature, Drow>("Drizzt");
-
-//resolution
-var creature = container.Resolve<ICreature>("Bruenor");
 ```
-> As the name is an `object` it can be anything.
+> The name parameter is an `object` so it can be anything else, not just `string`.
 
 ## Instance
 In some cases, you may want to use already instantiated services as dependencies:
@@ -42,7 +29,7 @@ In some cases, you may want to use already instantiated services as dependencies
 var elf = new Elf();
 container.RegisterInstanceAs<ICreature>(elf);
 ```
-> The container will always return with the prepared instance, when an ICreature is requested.
+> The container will always return with the prepared instance when an `ICreature` is requested.
 
 ## ReMap
 Stashbox supports the remapping of already registered services:
@@ -59,7 +46,7 @@ var elf = new Elf();
 container.WireUp<ICreature>(elf);
 ```
 ## BuildUp
-Similar to the *WireUp* except that the given instance will not be registered into the container.
+Similar to *WireUp* except one thing, that the given instance will not be registered into the container.
 ```c#
 var elf = new Elf();
 var builtElf = container.BuildUp<ICreature>(elf);
