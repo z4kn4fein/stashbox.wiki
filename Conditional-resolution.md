@@ -1,4 +1,4 @@
-You have to option to specify what conditions must be met in order for a service to be selected during the resolution.
+You have the option to specify what conditions must be met for a service to be selected during the resolution.
 ## Parent type filter
 ```c#
 class Wulfgar : IBarbarian
@@ -9,10 +9,10 @@ class Wulfgar : IBarbarian
 
 container.Register<IWeapon, AegisFang>(context => context.WhenDependantIs<Wulfgar>());
 ```
-> The constraint above indicates that Stashbox must choose the `AegisFang` implementation of the `IWeapon` interface when `Wulfgar` is being resolved.
+> The constraint above indicates that Stashbox must choose `AegisFang` when `Wulfgar` is being resolved.
 
 ## Attribute filter
-If you set an attribute filter for your registration, Stashbox will inject it only, if the dependency is decorated with that attribute:
+If you set an attribute filter for your registration, Stashbox will use it only, when a dependency is decorated with the given attribute:
 ```c#
 class NeutralGoodAttribute : Attribute { }
 class ChaoticEvilAttribute : Attribute { }
@@ -33,7 +33,7 @@ container.Register<IPatron, Mielikki>(context => context.WhenHas<NeutralGood>())
 container.Register<IPatron, Lolth>(context => context.WhenHas<ChaoticEvil>());
 ```
 ## Custom user-defined filter
-You can specify custom filters with the `When(...)` configuration expression e.g.:
+You can specify custom filters with the `When()` configuration expression e.g.:
 ```c#
 class Drizzt : IDrow
 {
