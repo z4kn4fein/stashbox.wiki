@@ -16,7 +16,7 @@ container.Register(typeof(Elf));
 ```
 
 ## Named
-If you want to bind more implementations to a single service type then you can name your registration in the following way:
+If you want to bind more implementations to a service type you have the option to differentiate them by names:
 ```c#
 container.Register<ICreature, Dwarf>("Bruenor");
 container.Register<ICreature, Drow>("Drizzt");
