@@ -1,4 +1,4 @@
-In some cases, you may want to use factory delegates to activate your services and use pre-evaluated values to override their dependencies. You can achieve this with the following ways.
+In some cases, you may want to use factory delegates to activate your services and use pre-evaluated values to override their dependencies. You can achieve this in the following ways:
 ## Requesting `Func<>`
 You can request a factory delegate, which you can use later for creating your service by wrapping its type with `Func<>`.
 ```c#
