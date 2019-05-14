@@ -52,14 +52,3 @@ You have the option to request an *on the fly* post-processing (member/method in
 var drizzt = new Drizzt();
 var builtDrizzt = container.BuildUp(drizzt);
 ```
-## Binding an instance to a `ResolutionScope`
-You have the option to bind an already instantiated service to a `ResolutionScope`. This means that the service's lifetime will be tracked by the given scope and will be disposed when the scope is being disposed.
-```c#
-var drizzt = new Drizzt();
-var builtDrizzt = scope.PutInstanceInScope(drizzt);
-```
-You can also disable the lifetime tracking by passing `true` for the `withoutDisposalTracking` parameter, then only the strong reference to the instance will be dropped when the scope is being disposed.
-```c#
-var drizzt = new Drizzt();
-var builtDrizzt = scope.PutInstanceInScope(drizzt, true);
-```
