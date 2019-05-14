@@ -52,3 +52,4 @@ You have the option to request an *on the fly* post-processing (member/method in
 var drizzt = new Drizzt();
 var builtDrizzt = container.BuildUp(drizzt);
 ```
+> With using the `BuildUp()` method, the given instance won't be registered into the container.
