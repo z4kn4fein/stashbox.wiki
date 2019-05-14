@@ -1,6 +1,6 @@
-In some cases, you may want to use factory delegates to activate your services, and use pre-evaluated values to override their dependencies. You can achieve this with the following ways.
-## Using `Func<>`
-You can use `Func<>` to get factory delegates to create your services, and if you want, you can also override their dependencies with the delegate arguments.
+In some cases, you may want to use factory delegates to activate your services and use pre-evaluated values to override their dependencies. You can achieve this with the following ways.
+## Requesting `Func<>`
+You can request a factory delegate, which you can use later for creating your service by wrapping its type with `Func<>`.
 ```c#
 class Catti : IHuman
 {
@@ -13,22 +13,25 @@ class Catti : IHuman
 container.Register<IWeapon, Khazidhea>();
 container.Register<IHuman, Catti>();
 
-//resolution
+var factory = container.Resolve<Func<IHuman>>();
+var catti = factory();
+```
+You can also perform dependency override with delegate arguments.
+```c#
 var factory = container.Resolve<Func<IWeapon, IHuman>>();
 var catti = factory(new Taulmaril());
 ```
-> The factory will create Catti and instead of the registered `Khazidhea`, Stashbox will inject `Taulmaril` as Cattis weapon through the delegate argument.
+> The container will choose the `Taulmaril` object we passed as a delegate argument as Catti's main weapon over the registered `Khazidhea`.
 
-## Using the `ResolveFactory(...)` method
-Stashbox supports the creation of factory delegates without generic parameters as well:
+## Using the `ResolveFactory()`
+You can request `Func<>` delegates also with the `ResolveFactory()` method.
+```c#
+var factory = container.ResolveFactory<IWeapon, IHuman>();
+var catti = factory(new Taulmaril());
+```
+The main difference between this method and requesting `Func<>` directly from the container is that with `ResolveFactory()` you can create delegates without specifying the argument types with generic parameters.
 ```c#
 var factory = container.ResolveFactory(typeof(IHuman), name: null, parameterTypes: typeof(IWeapon));
 var catti = factory.DynamicInvoke(new Taulmaril());
 ```
 > Any number of type arguments are supported.
-
-You can also use the generic version of the `ResolveFactory()`, in this case it will produce `Func<>` delegates:
-```c#
-var factory = container.ResolveFactory<IWeapon, IHuman>();
-var catti = factory(new Taulmaril());
-```
