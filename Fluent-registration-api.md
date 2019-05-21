@@ -41,7 +41,7 @@ The fluent API allows the following operations:
     context.WithInjectionParameters(new InjectionParameter { Value = new Icingdeath(), Name = "rightHand" });
   ```
 
-- **WithInjectionParameters** - Sets an injection parameter for the registration.
+- **WithInjectionParameter** - Sets an injection parameter for the registration.
   ```c#
   container.Register<IDrow, Drizzt>(context => context.WithInjectionParameter(rightHand, new Icingdeath());
   ```
