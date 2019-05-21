@@ -21,4 +21,4 @@ container.ComposeAssembly(assembly);
 //or
 container.ComposeAssemblies(new[] { assembly1, assembly2 });
 ```
-> The container will search for *ICompositionRoot* implementations inside the given assemblies and will execute their `Compose()` method passing itself as a parameter.
+> The container will search for `ICompositionRoot` implementations inside the given assemblies and will execute their `Compose()` method passing itself as a parameter.
