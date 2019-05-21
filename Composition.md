@@ -10,16 +10,15 @@ class DwarfCompositionRoot : ICompositionRoot
 }
 ```
 
-You can wire up your *ICompositionRoot* implementation by setting it explicitly during the registration:
+You can wire up your `ICompositionRoot` implementation during the registration:
 ```c#
 container.ComposeBy<DwarfCompositionRoot>();
-//... other composition root registrations
 ```
 
-You can also let the container find and execute the available *ICompositionRoot* implementations inside an assembly or assemblies:
+You can also let the container find and execute all available `ICompositionRoot` implementations inside an assembly:
 ```c#
 container.ComposeAssembly(assembly);
 //or
 container.ComposeAssemblies(new[] { assembly1, assembly2 });
 ```
-> The container will search for *ICompositionRoot* implementations inside the given assemblies and will execute their `Compose()` method passing itself as a parameter, so **ONLY** the services that are registered in them will be wired into the container, any other services inside the assembly/assemblies will be excluded.
+> The container will search for *ICompositionRoot* implementations inside the given assemblies and will execute their `Compose()` method passing itself as a parameter.
