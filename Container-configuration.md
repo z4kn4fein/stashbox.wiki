@@ -1,6 +1,6 @@
 When you are creating a new instance of Stashbox you can use an action delegate to customize it e.g.:
 ```c#
-var container = new Stashbox(config => config
+var container = new StashboxContainer(config => config
 	.WithCircularDependencyTracking()
 	.WithCircularDependencyWithLazy()
 	.WithConstructorSelectionRule(Rules.ConstructorSelection.PreferLeastParameters)
