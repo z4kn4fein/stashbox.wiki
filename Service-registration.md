@@ -46,7 +46,7 @@ var elf = new Elf();
 container.WireUp<ICreature>(elf);
 ```
 ## Injection parameters
-If you already have some pre-evaluated dependencies which you'd want to use at resolution time, then you can set them as injection parameters for your service.
+If you already have some pre-evaluated dependencies which you'd liek to use at resolution time, then you can set them as injection parameters for your service.
 ```c#
 class Drizzt : IDrow
 {
