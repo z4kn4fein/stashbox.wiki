@@ -32,21 +32,21 @@ container.RegisterInstanceAs<ICreature>(elf);
 > The container will always return with the prepared instance when an `ICreature` is requested.
 
 ## ReMap
-Stashbox supports the remapping of already registered services:
+Stashbox supports the remapping of already registered services. If there are multiple services mapped to an interface, *ReMap()* will replace them with the current one.
 ```c#
 container.Register<IDwarf, Bruenor>();
 container.ReMap<IDwarf, Pwent>();
 ```
-> If there are multiple services mapped to an interface, *ReMap* will replace all of them with the given one, if you want to replace only one specified service, use the **ReplaceExisting()** configuration e.g. `container.Register<IDwarf, Bruenor>(context => context.ReplaceExisting());`
+> If you want to replace only one specified service, use the **ReplaceExisting()** configuration e.g. `container.Register<IDwarf, Bruenor>(context => context.ReplaceExisting());`
 
 ## WireUp
-Similar to the [Instance registration](https://github.com/z4kn4fein/stashbox/wiki/Service-registration#instance) except that this type of registration will tell the container, that it should execute further operations (member injection, container extensions, etc.) on the registered instance.
+Similar to the [Instance registration](https://github.com/z4kn4fein/stashbox/wiki/Service-registration#instance) except that this will tell the container, that it should execute further operations (member injection, container extensions, etc.) on the registered instance.
 ```c#
 var elf = new Elf();
 container.WireUp<ICreature>(elf);
 ```
 ## Injection parameters
-If you have some special parameters in your services constructor which you'd like to set manually (primitive types for example, or some pre-evaluated values) you can use injection parameters.
+If you already have some pre-evaluated dependencies which you'd want to use at resolution time, then you can set them as injection parameters for your service.
 ```c#
 class Drizzt : IDrow
 {
@@ -55,7 +55,8 @@ class Drizzt : IDrow
         //...
     }
 }
-container.Register<IWeapon, Twinkle>();
-container.Register<IDrow, Drizzt>(context => context.WithInjectionParameters(new InjectionParameter { Value = new Icingdeath(), Name = "rightHand" });
+
+container.Register<IDrow, Drizzt>(context => context
+    .WithInjectionParameter("rightHand", new Icingdeath()
+    .WithInjectionParameter("leftHand", new Twinkle());
 ```
-> The configuration above indicates that Stashbox will inject the pre-evaluated *Icingdeath* object as Drizzts right-hand weapon and the other one will be resolved through the standard registration.
