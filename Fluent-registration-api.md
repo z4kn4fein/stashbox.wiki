@@ -43,7 +43,7 @@ The fluent API allows the following operations:
 
 - **WithInjectionParameter** - Sets an injection parameter for the registration.
   ```c#
-  container.Register<IDrow, Drizzt>(context => context.WithInjectionParameter(rightHand, new Icingdeath());
+  container.Register<IDrow, Drizzt>(context => context.WithInjectionParameter("rightHand", new Icingdeath());
   ```
 
 - **WithFactory** - Sets a delegate factory for the registration.
