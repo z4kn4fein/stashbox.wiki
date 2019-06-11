@@ -1,4 +1,4 @@
-Stashbox supports the registration of open generic types:
+With stashbox you have the option to register open generic types, which gives you the flexibility of choosing the closed generic parameter later at resolution time. 
 ```c#
 interface IDrow<TLeftHand, TRightHand> 
 {
@@ -23,31 +23,25 @@ var drizzt = container.Resolve<IDrow<Twinkle, Icingdeath>>();
 > The registered concrete generic types always has a priority over the open generic types.
 
 ## Dependency selection by contraints
-The dependency selection for generic types is driven by the generic argument constraint matching.
+The dependencies of the generic services are choosed by matching to their generic argument constraints.
 ```c#
-public interface Constraint { }
-public interface IConstraintTest<T> { }
-public class ConstraintTest<T> : IConstraintTest<T> { }
-public class ConstraintTest2<T> : IConstraintTest<T> where T : Constraint { }
-public class ConstraintArgument { }
-
-public class ConstraintTest3
-{
-    public IConstraintTest<ConstraintArgument> Test { get; set; }
-    public ConstraintTest3(IConstraintTest<ConstraintArgument> test) { this.Test = test; }
-}
+interface IConstraint { }
+interface IConstraint1 { }
+interface IConstraintTest<T> { }
+class ConstraintTest<T> : IConstraintTest<T> where T : IConstraint { }
+class ConstraintTest1<T> : IConstraintTest<T> where T : IConstraint1 { }
+class ConstraintArgument : IConstraint1 { }
 
 using (var container = new StashboxContainer())
 {
-    container.Register(typeof(IConstraintTest<>), typeof(ConstraintTest<>));
-    container.Register(typeof(IConstraintTest<>), typeof(ConstraintTest2<>));
-    container.Register<ConstraintTest3>();
-    var inst = container.Resolve<ConstraintTest3>();
+     container.Register(typeof(IConstraintTest<>), typeof(ConstraintTest<>));
+     container.Register(typeof(IConstraintTest<>), typeof(ConstraintTest1<>));
 
-    Assert.IsInstanceOfType(inst.Test, typeof(ConstraintTest<ConstraintArgument>));
+     var inst = container.Resolve<IConstraintTest<ConstraintArgument>>();
+     Assert.IsInstanceOfType(inst, typeof(ConstraintTest1<ConstraintArgument>));
 }
 ```
-> The example above shows that the container will choose the service whichs constraint allows the resolution of the given closed generic type.
+> The example above shows that the container chooses `ConstraintTest1` because its generic argument constraint matches to the interface implemented by the requested `ConstraintArgument`.
 
 ## Collection filters by constraints
 ```c#
