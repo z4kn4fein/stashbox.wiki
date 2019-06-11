@@ -2,14 +2,12 @@ With stashbox you have the option to register open generic types, which gives yo
 ```c#
 interface IDrow<TLeftHand, TRightHand> 
 {
-    //...
 }
 
 class Drow<TLeftHand, TRightHand> : IDrow<TLeftHand, TRightHand> 
 {
     public Drow(TLeftHand leftHand, TRightHand rightHand)
     {
-        //...
     }
 }
 
@@ -17,7 +15,6 @@ container.Register(typeof(IDrow<,>), typeof(Drow<,>));
 container.Register<Twinkle>();
 container.Register<Icingdeath>();
 
-//resolution
 var drizzt = container.Resolve<IDrow<Twinkle, Icingdeath>>();
 ```
 > The registered concrete generic types always has a priority over the open generic types.
