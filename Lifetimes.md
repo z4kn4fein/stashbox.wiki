@@ -56,4 +56,4 @@ class DwarvenLifetime : LifetimeBase
 
 container.Register<IDwarf, Bruenor>(context => context.WithLifetime(new DwarvenLifetime());
 ```
-> You can check the already implemented lifetime managers as an example for a custom lifetime.
+> You can check the already implemented [lifetime managers](https://github.com/z4kn4fein/stashbox/tree/master/src/Lifetime) as an example for a custom lifetime.
