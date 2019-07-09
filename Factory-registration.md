@@ -20,7 +20,7 @@ var drizzt = factory(new Icingdeath(), new Twinkle());
 ```
 
 ### Resolver factory
-You have the option to register a factory delegate which will be used to instantiate your service. This delegate gets the current resolution scope as an argument.
+You have the option to bind a factory delegate to a registration, which will be invoked by the container directly to instantiate your service. This delegate gets the current resolution scope as an argument, so you can use it inside the body of your function.
 ```c#
 container.Register<IDrow, Drizzt>(context => context.
     WithFactory(resolver => 
