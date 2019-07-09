@@ -1,4 +1,5 @@
-You can register a `Func<>` delegate as a service factory:
+### `Func<>` delegate as service factory:
+When you want to control the time when your service should be instantiated, you can register a delegate to use it as a service factory.
 ```c#
 container.RegisterFunc<IDrow>(resolver => new Drizzt(resolver.Resolve<IWeapon>()));
 ```
