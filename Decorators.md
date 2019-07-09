@@ -22,8 +22,11 @@ var piwafwi = container.Resolve<ICloak>(); // new Piwafwi(new Cloak()));
 ```
 
 ## Wrappers
-The wrapped service will be the decorator which holds the original one, the expression `var piwafwi = container.Resolve<Lazy<ICloak>>();` will return the decorator wrapped by the `Lazy<>`. 
-The decorator also can depend on the original service as a wrapper:
+The wrapped service will be the decorator which holds the original one:
+```c#
+container.Resolve<Lazy<ICloak>>(); // new Lazy<ICloak>(new Piwafwi(new Cloak())));
+```
+The decorator can depend on the original service as a wrapper:
 ```c#
 public class Piwafwi : ICloak
 {
