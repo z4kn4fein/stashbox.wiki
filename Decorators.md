@@ -18,7 +18,7 @@ public class Piwafwi : ICloak
 container.Register<ICloak, Cloak>();
 container.RegisterDecorator<ICloak, Piwafwi>();
 
-var piwafwi = container.Resolve<ICloak>();
+var piwafwi = container.Resolve<ICloak>(); // new Piwafwi(new Cloak));
 ```
 
 ## Wrappers
