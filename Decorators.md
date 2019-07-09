@@ -52,7 +52,7 @@ var piwafwi = container.Resolve<ICloak>(); // new PiwafwiDestroyedBySun(new Piwa
 ```
 
 ## Customizations
-You can customize your decorator registration with the [fluent configuration api](https://github.com/z4kn4fein/stashbox/wiki/Fluent-registration-api).
+You can customize your decorator registrations with the subset of the [fluent configuration api](https://github.com/z4kn4fein/stashbox/wiki/Fluent-registration-api).
 
 Available options:
 ```c#
