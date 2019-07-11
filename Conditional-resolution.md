@@ -29,8 +29,8 @@ class Yvonnel : IDrow
     public IPatron Patron { get; set; }
 }
 
-container.Register<IPatron, Mielikki>(context => context.WhenHas<NeutralGood>());
-container.Register<IPatron, Lolth>(context => context.WhenHas<ChaoticEvil>());
+container.Register<IPatron, Mielikki>(context => context.WhenHas<NeutralGood>())
+         .Register<IPatron, Lolth>(context => context.WhenHas<ChaoticEvil>());
 ```
 ## Custom user-defined filter
 You can specify custom filters with the `When()` configuration expression e.g.:
@@ -45,6 +45,9 @@ class Yvonnel : IDrow
 	public IPatron Patron { get; set; }
 }
 
-container.Register<IPatron, Mielikki>(context => context.When(t => t.ParentType.Equals(typeof(Drizzt))));
-container.Register<IPatron, Lolth>(context => context.When(t => t.ParentType.Equals(typeof(Yvonnel))));
+container.Register<IPatron, Mielikki>(context => context
+    .When(t => t.ParentType.Equals(typeof(Drizzt))))
+
+container.Register<IPatron, Lolth>(context => context
+    .When(t => t.ParentType.Equals(typeof(Yvonnel))));
 ```
