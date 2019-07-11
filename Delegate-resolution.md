@@ -10,8 +10,8 @@ class Catti : IHuman
     }
 }
 
-container.Register<IWeapon, Khazidhea>();
-container.Register<IHuman, Catti>();
+container.Register<IWeapon, Khazidhea>()
+         .Register<IHuman, Catti>();
 
 var factory = container.Resolve<Func<IHuman>>();
 var catti = factory();
