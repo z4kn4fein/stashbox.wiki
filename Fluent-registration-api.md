@@ -32,23 +32,31 @@ The fluent API allows the following operations:
 
 - **When** - sets a custom user-defined condition for the registration.  
   ```c#
-  container.Register<IWeapon, Twinkle>(config => config.When(typeInfo => typeInfo.ParentType == typeof(Drizzt)));
+  container.Register<IWeapon, Twinkle>(config => config
+      .When(typeInfo => typeInfo.ParentType == typeof(Drizzt)));
   ```
 
 - **WithInjectionParameters** - Sets injection parameters for the registration.
   ```c#
   container.Register<IDrow, Drizzt>(context => 
-    context.WithInjectionParameters(new InjectionParameter { Value = new Icingdeath(), Name = "rightHand" });
+      context.WithInjectionParameters(
+          new InjectionParameter 
+          { 
+              Value = new Icingdeath(), 
+              Name = "rightHand" 
+          });
   ```
 
 - **WithInjectionParameter** - Sets an injection parameter for the registration.
   ```c#
-  container.Register<IDrow, Drizzt>(context => context.WithInjectionParameter("rightHand", new Icingdeath());
+  container.Register<IDrow, Drizzt>(context => context
+      .WithInjectionParameter("rightHand", new Icingdeath());
   ```
 
 - **WithFactory** - Sets a delegate factory for the registration.
   ```c#
-  container.Register<IDrow>(context => context.WithFactory(resolver => new Drizzt(resolver.Resolve<IWeapon>()));
+  container.Register<IDrow>(context => context
+      .WithFactory(resolver => new Drizzt(resolver.Resolve<IWeapon>()));
   ```
 
 - **WithInstance** - Sets an existing instance for the registration.
@@ -77,7 +85,8 @@ The fluent API allows the following operations:
     ```
   Member selection filter:
     ```c#
-    container.Register<IDrow, Drizzt>(context => context.WithAutoMemberInjection(filter: member => member.Type != typeof(IDrow)));
+    container.Register<IDrow, Drizzt>(context => context
+        .WithAutoMemberInjection(filter: member => member.Type != typeof(IDrow)));
     ```
     > With the filter above, the container will exclude all the class members with the type `IDrow` from auto injection.
     
@@ -103,12 +112,14 @@ The fluent API allows the following operations:
 
 - **WithConstructorByArgumentTypes** - Selects a constructor by its argument types, which will be used during the resolution.
   ```c#
-  container.Register<IDrow, Drizzt>(context => context.WithConstructorByArgumentTypes(typeof(IWeapon)));
+  container.Register<IDrow, Drizzt>(context => context
+      .WithConstructorByArgumentTypes(typeof(IWeapon)));
   ```
 
 - **WithConstructorByArguments** - Selects a constructor by its arguments for resolution, those arguments will be used to invoke the selected constructor.
   ```c#
-  container.Register<IDrow, Drizzt>(context => context.WithConstructorByArguments(new Twinkle()));
+  container.Register<IDrow, Drizzt>(context => context
+      .WithConstructorByArguments(new Twinkle()));
   ```
 
 - **WithoutDisposalTracking** - Force disables the disposal tracking on the registration.
@@ -118,17 +129,20 @@ The fluent API allows the following operations:
 
 - **WithFinalizer** - Sets a custom cleanup delegate which will be invoked when the scope holding the instance is being disposed.
   ```c#
-  container.Register<IDrow, Drizzt>(context => context.WithFinalizer(drizzt => drizzt.CallGuenhwyvarBack()));
+  container.Register<IDrow, Drizzt>(context => context
+      .WithFinalizer(drizzt => drizzt.CallGuenhwyvarBack()));
   ```
 
 - **WithInitializer** - Sets a custom initializer delegate which will be invoked when the given service is being resolved.
   ```c#
-  container.Register<IDrow, Drizzt>(context => context.WithInitializer(drizzt => drizzt.SummonGuenhwyvar()));
+  container.Register<IDrow, Drizzt>(context => context
+      .WithInitializer(drizzt => drizzt.SummonGuenhwyvar()));
   ```
 
 - **InjectMember** - marks a member (property / field) as a dependency, which should be filled by the container.
   ```c#
-  container.Register<IDrow, Drizzt>(context => context.InjectMember(drizzt => drizzt.RightHand, "Twinkle"));
+  container.Register<IDrow, Drizzt>(context => context
+      .InjectMember(drizzt => drizzt.RightHand, "Twinkle"));
   ```
   > The second parameter used to set the name of the dependency. 
 
