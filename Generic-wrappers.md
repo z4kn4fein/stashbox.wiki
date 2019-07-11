@@ -1,11 +1,11 @@
 ## `Lazy<>`
 If you need something lazy loaded, just ask Stashbox and it'll wrap your service into a `Lazy<>` type.
 ```c#
-container.Register<ICreature, Dwarf>("Bruenor");
-container.Register<ICreature, Drow>("Drizzt");
-container.Register<ICreature, Human>("Catti-brie");
-container.Register<ICreature, Barbarian>("Wulfgar");
-container.Register<ICreature, Halfling>("Regis");
+container.Register<ICreature, Dwarf>("Bruenor")
+         .Register<ICreature, Drow>("Drizzt")
+         .Register<ICreature, Human>("Catti-brie")
+         .Register<ICreature, Barbarian>("Wulfgar")
+         .Register<ICreature, Halfling>("Regis");
 ```
 Then you can get your service lazy loaded in the following way:
 ```c#
