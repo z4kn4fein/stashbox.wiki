@@ -4,8 +4,8 @@ class DwarfCompositionRoot : ICompositionRoot
 {
     public void Compose(IStashboxContainer container)
     {
-       container.Register<IDwarf, Bruenor>();
-       container.Register<IDwarf, Pwent>();
+       container.Register<IDwarf, Bruenor>()
+                .Register<IDwarf, Pwent>();
     }
 }
 ```
