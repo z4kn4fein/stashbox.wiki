@@ -10,8 +10,8 @@ class Drizzt : IDrow
     }
 }
 
-container.Register<IWeapon, Twinkle>("Twinkle");
-container.Register<IWeapon, Icingdeath>("Icingdeath");
+container.Register<IWeapon, Twinkle>("Twinkle")
+         .Register<IWeapon, Icingdeath>("Icingdeath");
 ```
 ## Member injection
 The `Dependency` attribute also can be used for property and field injection.
@@ -25,8 +25,8 @@ class Drizzt : IDrow
     private IWeapon leftHand;
 }
 
-container.Register<IWeapon, Twinkle>("Twinkle");
-container.Register<IWeapon, Icingdeath>("Icingdeath");
+container.Register<IWeapon, Twinkle>("Twinkle")
+         .Register<IWeapon, Icingdeath>("Icingdeath");
 ```
 ## Injection method
 The `InjectionMethod` attribute can be used to specify which methods you want to get called when the container resolves the service.
