@@ -18,8 +18,8 @@ container.Register(typeof(Elf));
 ## Named
 If you want to bind more implementations to a service type you have the option to differentiate them by names:
 ```c#
-container.Register<ICreature, Dwarf>("Bruenor");
-container.Register<ICreature, Drow>("Drizzt");
+container.Register<ICreature, Dwarf>("Bruenor")
+         .Register<ICreature, Drow>("Drizzt");
 ```
 > The name parameter is an `object` so it can be anything else, not just `string`.
 
@@ -36,8 +36,8 @@ Stashbox supports the remapping of already registered services.
 
 **Important:** If there are multiple services mapped to an interface, *ReMap()* will replace all of them with the current one.
 ```c#
-container.Register<IDwarf, Bruenor>();
-container.ReMap<IDwarf, Pwent>();
+container.Register<IDwarf, Bruenor>()
+         .ReMap<IDwarf, Pwent>();
 ```
 > If you want to replace only one specified service, use the **ReplaceExisting()** configuration e.g. `container.Register<IDwarf, Bruenor>(context => context.ReplaceExisting());`
 
