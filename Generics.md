@@ -17,7 +17,7 @@ container.Register(typeof(IDrow<,>), typeof(Drow<,>))
 
 var drizzt = container.Resolve<IDrow<Twinkle, Icingdeath>>();
 ```
-> The registered concrete generic types always has a priority over the open generic types.
+> A registered concrete generic type has always priority over an open generic type.
 
 ## Dependency selection by contraints
 The dependencies of the generic services are choosed by matching to their generic argument constraints.
