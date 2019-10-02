@@ -22,3 +22,28 @@ container.ComposeAssembly(assembly);
 container.ComposeAssemblies(new[] { assembly1, assembly2 });
 ```
 > The container will search for `ICompositionRoot` implementations inside the given assemblies and will execute their `Compose()` method passing itself as a parameter.
+## Dependencies inside
+Your `ICompositionRoot` implementations also can contain dependencies:
+```c#
+class DwarfCompositionRoot : ICompositionRoot
+{
+    private readonly IForge forge;
+
+    public DwarfCompositionRoot(IForge forge)
+    {
+        this.forge = forge;
+    }
+
+    public void Compose(IStashboxContainer container)
+    {
+       container.Register<IDwarf, Bruenor>(context => context
+                    .WithInitializer(bruenor => burenor
+                        .Prepare(this.forge.ForgeWeapon())))
+                .Register<IDwarf, Pwent>();
+    }
+}
+```
+You can also override it's dependencies at composition time:
+```c#
+container.ComposeBy<DwarfCompositionRoot>(new Gauntlgrym());
+```
