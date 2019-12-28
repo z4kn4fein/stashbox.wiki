@@ -33,7 +33,7 @@ container.Register<IPatron, Mielikki>(context => context.WhenHas<NeutralGood>())
          .Register<IPatron, Lolth>(context => context.WhenHas<ChaoticEvil>());
 ```
 ## Custom user-defined filter
-You can specify custom filters with the `When()` configuration expression e.g.:
+You can specify custom filters with the `When(TypeInformation)` configuration expression e.g.:
 ```c#
 class Drizzt : IDrow
 {
