@@ -1,4 +1,4 @@
-When you enable the conventional resolution with the `TreatParameterAndMemberNameAsDependencyName()` configuration option, the container will treat the member and method parameter names as their dependency identifier.
+When you enable the conventional resolution with the `TreatParameterAndMemberNameAsDependencyName` configuration option, the container will treat the member and method parameter names as their dependency identifier.
 ## Usage
 First, you have to enable the conditional resolution:
 
