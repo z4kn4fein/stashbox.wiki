@@ -27,8 +27,7 @@ container.Resolve(typeof(IDrow), Names.Drizzt);
 At resolution time you have the option to override the dependencies of your resolved service by passing them as an `object[]` to the `Resolve()` method.
 ```c#
 class Twinkle : IWeapon
-{
-}
+{ }
 
 container.Resolve<IDrow>(dependencyOverrides: new object[] { new Twinkle() });
 ```
