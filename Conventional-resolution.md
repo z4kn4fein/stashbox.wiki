@@ -1,4 +1,4 @@
-When you enable the conventional resolution with the `TreatParameterAndMemberNameAsDependencyName` configuration option, the container will treat the member and method parameter names as their dependency identifier.
+When you enable the conventional resolution with the `TreatParameterAndMemberNameAsDependencyName` container configuration option, the container will treat the member and method parameter names as their dependency identifier. Just like with the [Dependency attribute](https://github.com/z4kn4fein/stashbox/wiki/Resolution-by-attributes), but without using the attribute itself.
 ## Usage
 First, you have to enable the conditional resolution:
 
