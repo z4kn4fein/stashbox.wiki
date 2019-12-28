@@ -23,7 +23,7 @@ container.ComposeAssemblies(new[] { assembly1, assembly2 });
 ```
 > The container will search for `ICompositionRoot` implementations inside the given assemblies and will execute their `Compose()` method passing itself as a parameter.
 ## Dependencies inside
-Your `ICompositionRoot` implementations also can contain dependencies:
+Your `ICompositionRoot` implementation also can depend on services registered into the container:
 ```c#
 class DwarfCompositionRoot : ICompositionRoot
 {
