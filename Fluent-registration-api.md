@@ -58,7 +58,7 @@ The fluent API allows the following operations:
   container.Register<IDrow>(context => context
       .WithFactory(resolver => new Drizzt(resolver.Resolve<IWeapon>()));
   ```
-> You can use a parameterless delegate as well: `.WithFactory(() => new Drizzt());`
+  > You can use a parameterless delegate as well: `.WithFactory(() => new Drizzt());`
 
 - **WithInstance(object instance, bool wireUp = false)** - Sets an existing instance for the registration.
   ```c#
@@ -176,3 +176,6 @@ The fluent API allows the following operations:
   ```c#
   container.Register<IDrow, Drizzt>(context => context.WithPerResolutionRequestLifetime());
   ```
+- **WithDependencyBinding(Type dependencyType, object dependencyName)** - Binds a constructor or method parameter to a named registration, so the container will perform a named resolution on the bound dependency.
+  > There is also a method which gets the parameter name instead of its type: `WithDependencyBinding(string parameterName, object dependencyName)`
+- **WithoutFactoryCache()** - Tells the container that it shouldn't cache the built expression delegate for this registration. This could be useful when the built expression should be re-evaluated for each resolution.
