@@ -28,22 +28,25 @@ Your `ICompositionRoot` implementation also can depend on services registered in
 class DwarfCompositionRoot : ICompositionRoot
 {
     private readonly IForge forge;
+    private readonly IMaterial material;
 
-    public DwarfCompositionRoot(IForge forge)
+    public DwarfCompositionRoot(IForge forge, IMaterial material)
     {
         this.forge = forge;
+        this.material = material;
     }
 
     public void Compose(IStashboxContainer container)
     {
        container.Register<IDwarf, Bruenor>(context => context
                     .WithInitializer(bruenor => burenor
-                        .Prepare(this.forge.ForgeWeapon())))
+                        .Prepare(this.forge.ForgeWeapon(this.material))))
                 .Register<IDwarf, Pwent>();
     }
 }
 ```
+### Dependency override
 You can also override it's dependencies at composition time:
 ```c#
-container.ComposeBy<DwarfCompositionRoot>(new Gauntlgrym());
+container.ComposeBy<DwarfCompositionRoot>(new Gauntlgrym(), new Mithril());
 ```
