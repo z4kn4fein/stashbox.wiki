@@ -29,5 +29,5 @@ The **re-configuration** of the container also supported by calling the `contain
      - *PreferLeastParameters* - Prefers the constructor which has the shortest parameter list.
 - **TreatParameterAndMemberNameAsDependencyName()** - Enables conventional resolution, which means the container treats the constructor/method parameter or member names as dependency names used by named resolution.
 - **WithNamedDependencyResolutionForUnNamedRequests()** - Enables the resolution of a named registration when a request ha been made without dependency name but with the same type.
-- **WithMicrosoftExpressionCompiler()** - Forces the usage of Microsoft expression compiler to compile expression trees.
+- **WithMicrosoftExpressionCompiler()** - Forces the usage of Microsoft expression compiler to compile expression trees. This can be useful on platforms where the IL generator modules are not available, therefore the expression compiler in Stashbox couldn't work.
 - **WithDefaultLifetime(lifetime)** - Sets the default lifetime, used when a service doesn't have a configured one. e.g: `new StashboxContainer(c => c.WithDefaultLifetime(new ScopedLifetime()))`.
