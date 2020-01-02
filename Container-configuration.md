@@ -27,3 +27,7 @@ The **re-configuration** of the container also supported by calling the `contain
  - **WithConstructorSelectionRule(selectionRule)** - Sets the constructor selection rule.
      - *PreferMostParameters* - Prefers the constructor which has the longest parameter list.
      - *PreferLeastParameters* - Prefers the constructor which has the shortest parameter list.
+- **TreatParameterAndMemberNameAsDependencyName()** - Enables conventional resolution, which means the container treats the constructor/method parameter or member names as dependency names used by named resolution.
+- **WithNamedDependencyResolutionForUnNamedRequests()** - Enables the resolution of a named registration when a request ha been made without dependency name but with the same type.
+- **WithMicrosoftExpressionCompiler()** - Forces the usage of Microsoft expression compiler to compile expression trees.
+- **WithDefaultLifetime(lifetime)** - Sets the default lifetime, used when a service doesn't have a configured one. e.g: `new StashboxContainer(c => c.WithDefaultLifetime(new ScopedLifetime()))`.
