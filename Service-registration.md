@@ -31,6 +31,13 @@ container.RegisterInstanceAs<ICreature>(elf);
 ```
 > The container will always return with the prepared instance when an `ICreature` is requested.
 
+You can also register multiple instances at the same time:
+```c#
+var dizzt = new Drizzt();
+var bruenor = new Bruenor();
+container.RegisterInstancesAs<ICreature>(dizzt, bruenor);
+```
+
 ## ReMap
 Stashbox supports the remapping of already registered services. 
 
