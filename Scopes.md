@@ -118,6 +118,13 @@ using(var scope = container.BeginScope())
     scope.PutInstanceInScope<IDrow>(drizzt, true);
 }
 ```
+You can also give your instance a name to use the [named resolution](https://github.com/z4kn4fein/stashbox/wiki/Service-resolution#named):
+```c#
+using(var scope = container.BeginScope())
+{
+    scope.PutInstanceInScope<IDrow>(drizzt, false, "Drizzt");
+}
+```
 
 ## Child scopes
 With a child scope you can build up a parent-child relationship between containers. This means you can have a different subset of services present in child and parent containers, if something is missing from a child the parent will be asked to resolve the service:
