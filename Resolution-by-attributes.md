@@ -4,10 +4,9 @@ If you have multiple registrations for a service type, you can specify which one
 ```c#
 class Drizzt : IDrow
 {
-    public Drizzt([Dependency("Twinkle")]IWeapon leftHand, [Dependency("Icingdeath")]IWeapon rightHand)
-    {
-        //...
-    }
+    public Drizzt([Dependency("Twinkle")]IWeapon leftHand, 
+                  [Dependency("Icingdeath")]IWeapon rightHand)
+    { }
 }
 
 container.Register<IWeapon, Twinkle>("Twinkle")
@@ -35,8 +34,6 @@ class Drizzt : IDrow
 {
     [InjectionMethod]
     public void CallGuenhwyvar([Dependency("orcs")]IEnumerable<ICreature> targets)
-    {
-        //...
-    }
+    { }
 }
 ```
