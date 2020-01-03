@@ -4,9 +4,7 @@ The following example shows how you can request a service instance from the cont
 class Drizzt : IDrow
 {
     public Drizzt(IWeapon weapon)
-    {
-        //... 
-    }
+    { }
 }
 
 container.Resolve<IDrow>();
