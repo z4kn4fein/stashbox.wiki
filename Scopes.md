@@ -39,7 +39,6 @@ using(var scope1 = container.BeginScope())
 {
     using(var scope2 = scope1.BeginScope())
     {
-        //etc...
     }
 }
 ```
@@ -48,9 +47,8 @@ You have the option to attach a given scope to its parents lifetime, so when the
 using(var scope1 = container.BeginScope())
 {
     var scope2 = scope1.BeginScope(attachToParent: true);
-    //...
 
-} // scope2 will be disposed as well
+} // scope2 will be disposed along with scope1
 ```
 
 ### Disposal
@@ -163,7 +161,6 @@ using(var child1 = container.CreateChildContainer())
 {
     using(var child2 = child1.CreateChildContainer())
     {
-        //etc...
     }
 }
 ```
