@@ -5,9 +5,7 @@ You can request a factory delegate, which you can use later for creating your se
 class Catti : IHuman
 {
     public Catti(IWeapon weapon)
-    {
-        //...
-    }
+    { }
 }
 
 container.Register<IWeapon, Khazidhea>()
