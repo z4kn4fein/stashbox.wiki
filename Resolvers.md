@@ -26,7 +26,8 @@ class MagicalWeaponResolver : IResolver
                                              TypeInformation typeInfo, 
                                              ResolutionContext resolutionContext)
     {
-	//Returns the predicate which determines that the resolver is can be used to activate the requested service or not.
+	//Executes the predicate which determines that the resolver 
+        //is able to activate the requested service or not.
         return Gauntlgrym.CanProduce(typeInfo);
     }
 }
