@@ -4,15 +4,12 @@ Stashbox supports the decoration of all the built-in service types (including wr
 ```c#
 public class Cloak: ICloak
 {
-    //...
 }
 
 public class Piwafwi : ICloak
 {
     public Piwafwi(ICloak cloak)
-    {
-	//...
-    }
+    { }
 }
 
 container.Register<ICloak, Cloak>()
@@ -31,9 +28,7 @@ The decorator can depend on the original service as a wrapper:
 public class Piwafwi : ICloak
 {
     public Piwafwi(Func<ICloak> cloak)
-    {
-	//...
-    }
+    { }
 }
 ```
 
