@@ -5,7 +5,6 @@ Stasbox is using custom Resolver implementations to activate the registered serv
 * `LazyResolver`: It can resolve services wrapped by a `Lazy<>`.
 * `FuncResolver`: It can resolve services wrapped into a `Func<>` delegate.
 * `TupleResolver`: It can resolve services wrapped into a `Tuple<>`.
-* `ScopedInstanceResolver`: It can resolve services stored with the `PutInstanceInScope()` call.
 * `DefaultValueResolver`: It can resolve optional and default values.
 * `UnknownTypeResolver`: It can resolve services which are not registered into the container.
 * `ParentContainerResolver`: It can resolve services which are only registered in one of the parent containers.
@@ -15,12 +14,17 @@ You can also implement your own resolver to define custom rules how your service
 ```c#
 class MagicalWeaponResolver : IResolver
 {
-    public override Expression GetExpression(IContainerContext containerContext, TypeInformation typeInfo, ResolutionContext resolutionContext)
+    public override Expression GetExpression(IContainerContext containerContext, 
+                                             IResolutionStrategy resolutionStrategy,
+                                             TypeInformation typeInfo, 
+                                             ResolutionContext resolutionContext)
     {
         //Resolution expression generation
     }
 
-    public override bool CanUseForResolution(IContainerContext containerContext, TypeInformation typeInfo, ResolutionContext resolutionContext)
+    public override bool CanUseForResolution(IContainerContext containerContext, 
+                                             TypeInformation typeInfo, 
+                                             ResolutionContext resolutionContext)
     {
 	//Returns the predicate which determines that the resolver is can be used to activate the requested service or not.
         return Gauntlgrym.CanProduce(typeInfo);
@@ -39,8 +43,7 @@ Stashbox visits the resolvers in the following order to accomplish the current r
 2. `LazyResolver`
 3. `FuncResolver`
 4. `TupleResolver`
-5. `ScopedInstanceResolver`
-6. `DefaultValueResolver`
-7. **Custom, user-defined resolvers**
-8. `ParentContainerResolver`
-9. `UnknownTypeResolver`
+5. `DefaultValueResolver`
+6. **Custom, user-defined resolvers**
+7. `ParentContainerResolver`
+8. `UnknownTypeResolver`
