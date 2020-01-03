@@ -37,12 +37,12 @@ You can specify custom filters with the `When(TypeInformation)` configuration ex
 ```c#
 class Drizzt : IDrow
 {
-	public IPatron Patron { get; set; }
+    public IPatron Patron { get; set; }
 }
 
 class Yvonnel : IDrow
 {
-	public IPatron Patron { get; set; }
+    public IPatron Patron { get; set; }
 }
 
 container.Register<IPatron, Mielikki>(context => context
