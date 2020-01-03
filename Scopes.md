@@ -42,7 +42,7 @@ using(var scope1 = container.BeginScope())
     }
 }
 ```
-You have the option to attach a given scope to its parents lifetime, so when the parent is being disposed, the child will be disposed along with it.
+You have the option to attach a given scope to its parents lifetime, so when the parent is being disposed, the child will be disposed too.
 ```c#
 using(var scope1 = container.BeginScope())
 {
