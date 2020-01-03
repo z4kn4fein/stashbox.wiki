@@ -18,10 +18,11 @@ class CompanionsOfTheHall
     [Dependency("Regis")]
     public Lazy<ICreature> Regis { get; set; }
 
-    public CompanionsOfTheHall([Dependency("Bruenor")]ICreature bruenor, [Dependency("Drizzt")]ICreature drizzt, [Dependency("Catti-brie")]ICreature cattibrie, [Dependency("Wulfgar")]ICreature wulfgar)
-    {
-        //...
-    }
+    public CompanionsOfTheHall([Dependency("Bruenor")]ICreature bruenor, 
+                               [Dependency("Drizzt")]ICreature drizzt, 
+                               [Dependency("Catti-brie")]ICreature cattibrie, 
+                               [Dependency("Wulfgar")]ICreature wulfgar)
+    { }
 }
 ```
 ## `Func<>`
@@ -32,6 +33,8 @@ var regis = lazyMemberOfTheCompanionsOfTheHallFactory();
 ```
 ## `Tuple<>`
 ```c#
+container.Register<IWeapon, Twinkle>();
+
 var tuple = container.Resolve<Tuple<IDrow, IWeapon>>();
 var drizzt = tuple.Item1;
 var twinkle = tuple.Item2;
