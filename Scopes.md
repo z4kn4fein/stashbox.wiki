@@ -56,28 +56,33 @@ The lifetime scope tracks the resolved objects and disposes them (only if they a
 You can control this behavior with some configuration:
 ```c#
 //This will include transient objects into the disposal tracking
-var container = new StashboxContainer(config => config.WithDisposableTransientTracking());
+var container = new StashboxContainer(config => 
+              config.WithDisposableTransientTracking());
 
 //This will exclude the given registration from the disposal tracking
-container.Register<IDrow, Drizzt>(context => context.WithoutDisposalTracking());
+container.Register<IDrow, Drizzt>(context => 
+              context.WithoutDisposalTracking());
 ```
 
 ### Cleanup delegate
 During the registration of a service, you can set a custom finalizer delegate, which will be called when the scope used to instantiate your registered type is being disposed:
 ```c#
 //The given delegate will be called when the scope is being disposed, before its actual disposal
-container.Register<IDrow, Drizzt>(context => context.WithFinalizer(t => t.CallGuenhwyvarBack()));
+container.Register<IDrow, Drizzt>(context => 
+              context.WithFinalizer(t => t.CallGuenhwyvarBack()));
 ```
 
 ### Named lifetime scopes
 When you are registering a service, you have the option to set its lifetime to a `NamedScopeLifetime` by doing the following:
 ```c#
-container.Register<IDrow, Drizzt>(context => context.InNamedScope("DefendOfMithralHall"))
-         .Register<IDrow, Berginyon>(context => context.InNamedScope("AttackOfMithralHall"));
+container.Register<IDrow, Drizzt>(context => 
+              context.InNamedScope("DefenderOfMithralHall"))
+         .Register<IDrow, Berginyon>(context => 
+              context.InNamedScope("AttackerOfMithralHall"));
 ```
 Then when you are opening a new scope, you can define by its name that which types you'd like to use:
 ```c#
-using(var root = container.BeginScope("DefendOfMithralHall"))
+using(var root = container.BeginScope("DefenderOfMithralHall"))
 {
     var drow = root.Resolve<IDrow>(); // Drizzt will be resolved
     
@@ -86,7 +91,7 @@ using(var root = container.BeginScope("DefendOfMithralHall"))
         var drow2 = scope2.Resolve<IDrow>(); // Drizzt will be resolved because of the named parent scope
     }
 
-    using(var scope3 = root.BeginScope("AttackOfMithralHall"))
+    using(var scope3 = root.BeginScope("AttackerOfMithralHall"))
     {
         var drow3 = scope3.Resolve<IDrow>(); // Berginyon will be resolved
     }
@@ -96,8 +101,10 @@ using(var root = container.BeginScope("DefendOfMithralHall"))
 ### Service as a scope
 You can configure a service to behave like a named scope, which means that upon its resolution a new dedicated named scope will be opened for managing its dependencies.
 ```c#
-container.Register<IEvent, AttackOfMithralHall>(context => context.DefinesScope("AttackMithralHall"))
-         .Register<IEvent, DefendOfMithralHall>(context => context.DefinesScope("DefendOfMithralHall"));
+container.Register<IGroup, AttackerOfMithralHall>(context => 
+              context.DefinesScope("AttackerOfMithralHall"))
+         .Register<IGroup, DefenderOfMithralHall>(context => 
+              context.DefinesScope("DefenderOfMithralHall"));
 ```
 > The lifetime of the internal named scope will be attached to that ones lifetime, which was used to create the service.
 
@@ -150,7 +157,8 @@ using(var container = new StashboxContainer(config => config.WithDisposableTrans
         
         drizzt = child.Resolve<IDrow>();
         wulfgar = child.Resolve<IBarbarian>();
-    } //At the end of the scope only Wulfgar will be disposed because only him was maintained by the child container
+    } //At the end of the scope only Wulfgar will be disposed 
+      //because only him was maintained by the child container
 }
 ```
 
