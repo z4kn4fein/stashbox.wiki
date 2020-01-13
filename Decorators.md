@@ -43,7 +43,8 @@ container.Register<ICloak, Cloak>()
          .RegisterDecorator<ICloak, PiwafwiOfFireResistance>()
          .RegisterDecorator<ICloak, PiwafwiDestroyedBySun>();
 
-var piwafwi = container.Resolve<ICloak>(); // new PiwafwiDestroyedBySun(new PiwafwiOfFireResistance(new Piwafwi(new Cloak())));
+var piwafwi = container.Resolve<ICloak>(); 
+// new PiwafwiDestroyedBySun(new PiwafwiOfFireResistance(new Piwafwi(new Cloak())));
 ```
 
 ## Customizations
