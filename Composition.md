@@ -1,6 +1,6 @@
 Stashbox supports the service registration via `ICompositionRoot` implementations.
 ```c#
-class DwarfCompositionRoot : ICompositionRoot
+class MithralHall : ICompositionRoot
 {
     public void Compose(IStashboxContainer container)
     {
@@ -12,7 +12,7 @@ class DwarfCompositionRoot : ICompositionRoot
 
 You can wire up your `ICompositionRoot` implementation during the registration:
 ```c#
-container.ComposeBy<DwarfCompositionRoot>();
+container.ComposeBy<MithralHall>();
 ```
 
 You can also let the container find and execute all available `ICompositionRoot` implementations inside an assembly:
@@ -25,12 +25,12 @@ container.ComposeAssemblies(new[] { assembly1, assembly2 });
 ## Dependencies inside
 Your `ICompositionRoot` implementation also can depend on services registered into the container:
 ```c#
-class DwarfCompositionRoot : ICompositionRoot
+class MithralHall : ICompositionRoot
 {
     private readonly IForge forge;
     private readonly IMaterial material;
 
-    public DwarfCompositionRoot(IForge forge, IMaterial material)
+    public MithralHall(IForge forge, IMaterial material)
     {
         this.forge = forge;
         this.material = material;
@@ -48,5 +48,5 @@ class DwarfCompositionRoot : ICompositionRoot
 ### Dependency override
 You can also override it's dependencies at composition time:
 ```c#
-container.ComposeBy<DwarfCompositionRoot>(new Gauntlgrym(), new Mithril());
+container.ComposeBy<MithralHall>(new Undercity(), new Mithril());
 ```
