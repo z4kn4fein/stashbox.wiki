@@ -113,7 +113,7 @@ container.Register<IDrow, Drizzt>(context =>
          .Register<IWeapon, Twinkle>(context => 
               context.InScopeDefinedBy<Drizzt>());
 ```
-> The lifetime of the internal named scope will be attached to that ones lifetime, which was used to create the service.
+> The lifetime of the internal named scope will be attached to that one's lifetime, which was used to create the service.
 
 ### Binding an instance to a lifetime scope
 You have the option to bind an already instantiated service to a lifetime scope. which means that the service's lifetime will be tracked by the scope and will be disposed when the scope is being disposed.
@@ -139,7 +139,7 @@ using(var scope = container.BeginScope())
 ```
 
 ## Child scopes
-With a child scope you can build up a parent-child relationship between containers. This means you can have a different subset of services present in child and parent containers, if something is missing from a child the parent will be asked to resolve the service:
+With a child scope, you can build up a parent-child relationship between containers. This means you can have a different subset of services present in child and parent containers, if something is missing from a child the parent will be asked to resolve the service:
 ```c#
 var container = new StashboxContainer();
 
