@@ -101,10 +101,17 @@ using(var root = container.BeginScope("DefenderOfMithralHall"))
 ### Service as a scope
 You can configure a service to behave like a named scope, which means that upon its resolution a new dedicated named scope will be opened for managing its dependencies.
 ```c#
-container.Register<IGroup, AttackerOfMithralHall>(context => 
-              context.DefinesScope("AttackerOfMithralHall"))
-         .Register<IGroup, DefenderOfMithralHall>(context => 
-              context.DefinesScope("DefenderOfMithralHall"));
+container.Register<IDrow, Drizzt>(context => 
+              context.DefinesScope("Drizzt"))
+         .Register<IWeapon, Twinkle>(context => 
+              context.InNamedScope("Drizzt"));
+```
+You can also bind services to each other without naming them with the `InScopeDefinedBy()` registration option.
+```c#
+container.Register<IDrow, Drizzt>(context => 
+              context.DefinesScope())
+         .Register<IWeapon, Twinkle>(context => 
+              context.InScopeDefinedBy<Drizzt>());
 ```
 > The lifetime of the internal named scope will be attached to that ones lifetime, which was used to create the service.
 
