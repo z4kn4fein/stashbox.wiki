@@ -167,9 +167,20 @@ The fluent API allows the following operations:
   container.Register<IDrow, Drizzt>(context => context.InNamedScope("CompanionsOfTheHall"));
   ```
 
-- **DefinesScope(object scopeName)** - This registration would be used as a logical scope for its dependencies, the dependencies registered with the `InNamedScope` setting with the same name will be preferred during the resolution.
+- **DefinesScope(object scopeName)** - This registration would be used as a logical scope for its dependencies, the dependencies registered with the `InNamedScope()` setting with the same name are preferred during the resolution.
   ```c#
   container.Register<IDrow, Drizzt>(context => context.DefinesScope("DualWield"));
+  ```
+
+- **InScopeDefinedBy<IScopeDefiner>()** - Sets a condition for the registration that it will be used only within the scope defined by the given type.
+  ```c#
+  container.Register<IWeapon, Twinkle>(context => context.InScopeDefinedBy<Drizzt>());
+  container.Register<IDrow, Drizzt>(context => context.DefinesScope());
+  ```
+
+- **DefinesScope()** - This registration would be used as a logical scope for its dependencies, the dependencies bound to the current registration by the `InScopeDefinedBy()` are preferred during the resolution.
+  ```c#
+  container.Register<IDrow, Drizzt>(context => context.DefinesScope());
   ```
 
 - **WithPerResolutionRequestLifetime()** - Sets the lifetime to `ResolutionRequestLifetime`. That means this registration will behave like a singleton within every resolution request.
