@@ -15,5 +15,4 @@
 15. [[Decorators]]
 16. [[Resolvers]]
 17. [[Scopes]]
-18. [[Extensions]]
-19. [[Container configuration]]
+18. [[Container configuration]]
