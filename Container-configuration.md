@@ -14,7 +14,11 @@ The **re-configuration** of the container also supported by calling the `contain
  - **WithDisposableTransientTracking()** - Enables the tracking of disposable transient objects.
  - **WithCircularDependencyTracking(runtimeTrackingEnabled)** - Enables the circular dependency tracking.
    > By default the container checks for circular dependencies when it builds the expression graph, but this could not prevent stack overflows when factory delegates passed by the user are containing circular dependencies. If you pass a `true` for the `runtimeTrackingEnabled` parameter the container will generate checking nodes into the expression graph which allows the tracking of circular dependencies in user-defined factory delegates.
- - **WithUniqueRegistrationIdentifiers()** - Enables the unique registration identifier generation, it allows multiple services registered with the same implementation types without naming.
+ - **WithRegistrationBehavior(behavior)** - Represents the actual behavior used when a new service is going to be registered into the container. These options does not affect named registrations.
+    - *SkipDuplications* - The container will skip new registrations when the given implementation type is already registered.
+    - *ThrowException* - The container will throw a `ServiceAlreadyRegisteredException` when the given implementation type is already registered.
+    - *ReplaceExisting* - The container will replace the already registered service with the given one when they have the same implementation type.
+    - *PreserveDuplications* - The container will keep registering the new services with the same implementation type.
  - **WithCircularDependencyWithLazy()** - Allows circular dependencies through `Lazy<>` objects.
  - **WithOptionalAndDefaultValueInjection()** - Enables the optional and default value injection.
  - **WithUnknownTypeResolution(configurator)** -  When the container finds an unknown but a resolvable type (not an interface, abstract or sealed class), it'll try to register that type and then resolve it. You can also use a configurator delegate to control how the unknown type registrations should behave e.g: `config.WithUnknownTypeResolution(context => context.AsImplementedTypes())`
