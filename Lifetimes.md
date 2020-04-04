@@ -21,14 +21,12 @@ using(var scope = container.BeginScope())
 > The scoped service will be the same instance (singleton) for the entire lifetime of the scope.
 
 ## Named scope lifetime
-Same as the scoped lifetime except that the service will only be selected by the container, when the resolution request is coming from a scope with the same name.
+Same as the scoped lifetime except that the given service will only be selected by the container, when the resolution request is coming from a scope with the same name.
 ```c#
 container.Register<IDrow, Drizzt>(config => config.InNamedScope("CompanionsOfTheHall"));
-```
-Then if you open a new named scope: 
-```c#
+
 using(var scope = container.BeginScope("CompanionsOfTheHall"))
-    var drizzt = scope.Resolve<IDrow>();
+    var drow = scope.Resolve<IDrow>(); // Drizzt
 ```
 
 ## Per resolution request lifetime
