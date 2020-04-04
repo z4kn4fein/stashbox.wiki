@@ -1,7 +1,10 @@
 With lifetime managers you can customize the way how Stashbox will manage the lifecycle of your services.
 ## Transient lifetime
-With this lifetime configuration, for every resolution request, a new instance will be created from the registered service.
-If you don't specify an explicit lifetime manager, the container will use the default `TransientLifetime`.
+With this lifetime configuration, a new instance is created for every resolution request.
+If you don't specify an explicit lifetime manager during the service registration, the container will use this configuration to control the service lifetime.
+```c#
+container.Register<IDrow, Drizzt>();
+```
 
 ## Singleton lifetime
 If you register your service with a singleton lifetime, Stashbox will create an instance from the requested service at the first resolution, and will store it for further requests.
@@ -9,19 +12,17 @@ If you register your service with a singleton lifetime, Stashbox will create an 
 container.RegisterSingleton<IDrow, Drizzt>();
 ```
 ## Scoped lifetime
-If you register your service with scoped lifetime, Stashbox will create a singleton instance for every child scope opened from the container.
+If you register your service with scoped lifetime, Stashbox will create a singleton instance for every scope opened from the container.
 ```c#
 container.RegisterScoped<IDrow, Drizzt>();
-```
-Then if you open a new scope: 
-```c#
+
 using(var scope = container.BeginScope())
     var drizzt = scope.Resolve<IDrow>();
 ```
-> The scoped service will be the same instance (singleton) for the entire lifetime of the scope.
+> The scoped service will be resolved to the same instance (singleton) for the entire lifetime of the scope.
 
 ## Named scope lifetime
-Same as the scoped lifetime except that the given service will only be selected by the container, when the resolution request is coming from a scope with the same name.
+Same as the scoped lifetime except that the given service will only be selected by the container when the resolution request is coming from a scope with the same name.
 ```c#
 container.Register<IDrow, Drizzt>(config => config.InNamedScope("CompanionsOfTheHall"));
 
