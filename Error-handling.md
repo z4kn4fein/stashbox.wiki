@@ -82,7 +82,7 @@ The exception message is:
 *`Constructor not found for Namespace.Service with the given argument types: System.String, System.Int32.`*
 
 ## ServiceAlreadyRegisteredException
-When you are registering a service that's already registered and the `RegistrationBehavior` option of the container is set to `ThrowException` it'll throw a `ServiceAlreadyRegisteredException`.
+When you are registering a service that's already registered and the `RegistrationBehavior` [option of the container](https://github.com/z4kn4fein/stashbox/wiki/Container-configuration#options-available) is set to `ThrowException` it'll throw a `ServiceAlreadyRegisteredException`.
 ```c#
 var container = new StashboxContainer(c => c.WithRegistrationBehavior(Rules.RegistrationBehavior.ThrowException));
 container.Register<Service>().Register<Service>();
