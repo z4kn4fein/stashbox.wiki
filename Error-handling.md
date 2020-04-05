@@ -1,0 +1,91 @@
+When something goes wrong with the internal state of the container, it throws a specific exception to let you know where the issue lies.
+
+## ResolutionFailedException
+This exception could pop up:
+* **When a dependency is missing from the resolution graph**
+    ```c#
+    class Service
+    {
+        public Service(Dependency dep) { }
+
+        public Service(Dependency2 dep2) { }
+    }
+
+    container.Register<Service>().Resolve<Service>();
+    ```
+    This will result a `ResolutionFailedException` with the following message:
+
+    *`Could not resolve type Namespace.Service.`  
+    `Constructor Void .ctor(Dependency) found with unresolvable parameter: (Namespace.Dependency)dep.`  
+    `Constructor Void .ctor(Dependency2) found with unresolvable parameter: (Namespace.Dependency2)dep2.`*
+
+* **When the requested type is unresolvable**
+
+    When your top-level resolution request points to a service which is not resolvable, the following exception message shows:
+
+    *`Could not resolve type Namespace.Service.`  
+    `Service is not registered or unresolvable type requested.`*
+
+* **When a member is unresolvable**  
+    Let's see what happens when we are facing this issue with the following type:
+    ```c#
+    class Service
+    {
+        public Dependency Dep { get; set; }
+    }
+
+    container.Register<Service>(c => c.InjectMember(s => s.Dep)).Resolve<Service>();
+    ```
+    In this case we'll get the following message:
+
+    *`Could not resolve type Namespace.Service.`  
+    `Unresolvable property: (Namespace.Dependency)Dep.`*
+
+## CircularDependencyException
+When this exception occurs that means the container noticed an infinite dependency loop in the resolution graph.
+```c#
+class Service1
+{
+    public Service1(Service2 service2) { }
+}
+
+class Service2
+{
+    public Service2(Service1 service1) { }
+}
+
+container.Register<Service1>().Register<Service2>().Resolve<Service1>();
+```
+The exception message is:  
+*`Circular dependency detected during the resolution of Namespace.Service1.`*
+
+## CompositionRootNotFoundException
+This exception pops up when we try to compose an assembly but it doesn't contain an `ICompositionRoot` implementation.
+```c#
+container.ComposeAssembly(typeof(Service).Assembly);
+```
+The exception message is:  
+*`No ICompositionRoot found in the given assembly: {your-assembly-name}`*
+
+## ConstructorNotFoundException
+During the registration phase when you are using the `WithConstructorByArgumentTypes()` or `WithConstructorByArguments()` options, you can accidentally point to a non-existing constructor and in that case, the container throws a `ConstructorNotFoundException`.
+
+```c#
+class Service
+{
+    public Service(Dependency dep) { }
+}
+
+container.Register<Service>(c => c.WithConstructorByArgumentTypes(typeof(string), typeof(int)));
+```
+The exception message is:  
+*`Constructor not found for Namespace.Service with the given argument types: System.String, System.Int32.`*
+
+## ServiceAlreadyRegisteredException
+When you are registering a service that's already registered and the `RegistrationBehavior` option of the container is set to `ThrowException` it'll throw a `ServiceAlreadyRegisteredException`.
+```c#
+var container = new StashboxContainer(c => c.WithRegistrationBehavior(Rules.RegistrationBehavior.ThrowException));
+container.Register<Service>().Register<Service>();
+```
+The exception message is:  
+*`The type Namespace.Service is already registered.`*
