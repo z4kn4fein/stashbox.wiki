@@ -20,6 +20,11 @@ The fluent API allows the following operations:
   container.Register<IDrow, Drizzt>(config => config.WithScopedLifetime());
   ```
 
+- **WithPerScopedRequestLifetime()** - Sets the lifetime to `PerScopedRequestLifetime`. That means this registration will behave like a singleton within every scoped resolution request.
+  ```c#
+  container.Register<IDrow, Drizzt>(context => context.WithPerScopedRequestLifetime());
+  ```
+
 - **WhenHas(Type attributeType)** - Sets an attribute condition for the registration.
   ```c#
   container.Register<IDrow, Drizzt>(config => config.WhenHas<NeutralGoodAttribute>());
@@ -36,15 +41,11 @@ The fluent API allows the following operations:
       .When(typeInfo => typeInfo.ParentType == typeof(Drizzt)));
   ```
 
-- **WithInjectionParameters(params InjectionParameter[] injectionParameters)** - Sets injection parameters for the registration.
+- **WithInjectionParameters(params KeyValuePair<string, object>[] injectionParameters)** - Sets injection parameters for the registration.
   ```c#
   container.Register<IDrow, Drizzt>(context => 
       context.WithInjectionParameters(
-          new InjectionParameter 
-          { 
-              Value = new Icingdeath(), 
-              Name = "rightHand" 
-          });
+          new KeyValuePair<string, object>("rightHand", new Icingdeath()));
   ```
 
 - **WithInjectionParameter(string name, object value)** - Sets an injection parameter for the registration.
@@ -183,10 +184,5 @@ The fluent API allows the following operations:
   container.Register<IDrow, Drizzt>(context => context.DefinesScope());
   ```
 
-- **WithPerResolutionRequestLifetime()** - Sets the lifetime to `ResolutionRequestLifetime`. That means this registration will behave like a singleton within every resolution request.
-  ```c#
-  container.Register<IDrow, Drizzt>(context => context.WithPerResolutionRequestLifetime());
-  ```
 - **WithDependencyBinding(Type dependencyType, object dependencyName)** - Binds a constructor or method parameter to a named registration, so the container will perform a named resolution on the bound dependency.
   > There is also a method which gets the parameter name instead of its type: `WithDependencyBinding(string parameterName, object dependencyName)`
-- **WithoutFactoryCache()** - Tells the container that it shouldn't cache the built expression delegate for this registration. This could be useful when the built expression should be re-evaluated for each resolution.
