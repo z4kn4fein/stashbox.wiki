@@ -89,3 +89,14 @@ container.Register<Service>().Register<Service>();
 ```
 The exception message is:  
 *`The type Namespace.Service is already registered.`*
+
+## InvalidRegistrationException
+During the service registration the container executes some validation rules on the given service types, and if the validation fails, it throws an `InvalidRegistrationException`.
+The exceptions messages are the following:
+- When the implementation does not implement the service type like `Register(typeof(ICar), typeof(MotorCycle))`:
+
+  *`The type Namespace.MotorCycle does not implement the service type Namespace.ICar.`*
+
+- The given type is not resolvable like `Register<IService>()`:
+
+  *`The type Namespace.IService could not be resolved. It's probably an interface, abstract class or primitive type.`*
