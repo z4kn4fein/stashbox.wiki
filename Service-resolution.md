@@ -19,7 +19,7 @@ container.Resolve<IDrow>(Names.Drizzt);
 //or without generic parameters
 container.Resolve(typeof(IDrow), Names.Drizzt);
 ```
-> You can also use *named injection* with the `DependencyAttribute` described [here](https://github.com/z4kn4fein/stashbox/wiki/Attributes).
+> You can also use *named injection* with the `DependencyAttribute` described [here](https://github.com/z4kn4fein/stashbox/wiki/Resolution-by-attributes).
 
 ## Dependency override
 At resolution time you have the option to override the dependencies of your resolved service by passing them as an `object[]` to the `Resolve()` method.
