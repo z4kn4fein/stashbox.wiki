@@ -5,7 +5,8 @@ Stasbox is using custom Resolver implementations to activate the registered serv
 * `LazyResolver`: It can resolve services wrapped by a `Lazy<>`.
 * `FuncResolver`: It can resolve services wrapped into a `Func<>` delegate.
 * `TupleResolver`: It can resolve services wrapped into a `Tuple<>`.
-* `DefaultValueResolver`: It can resolve optional and default values.
+* `OptionalValueResolver`: It can resolve optional parameters as dependencies.
+* `DefaultValueResolver`: It can resolve default values.
 * `UnknownTypeResolver`: It can resolve services which are not registered into the container.
 * `ParentContainerResolver`: It can resolve services which are only registered in one of the parent containers.
 
@@ -44,6 +45,7 @@ Stashbox visits the resolvers in the following order to accomplish the current r
 2. `LazyResolver`
 3. `FuncResolver`
 4. `TupleResolver`
+5. `OptionalValueResolver`
 5. `DefaultValueResolver`
 6. **Custom, user-defined resolvers**
 7. `ParentContainerResolver`
