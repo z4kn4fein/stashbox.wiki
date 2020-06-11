@@ -27,7 +27,7 @@ You can request `Func<>` delegates also with the `ResolveFactory()` method.
 var factory = container.ResolveFactory<IWeapon, IHuman>();
 var catti = factory(new Taulmaril());
 ```
-The main difference between this method and requesting `Func<>` directly from the container is that with `ResolveFactory()` you can create delegates without specifying the argument types with generic parameters.
+You can also request a factory delegate with just type objects.
 ```c#
 var factory = container.ResolveFactory(typeof(IHuman), name: null, parameterTypes: typeof(IWeapon));
 var catti = factory.DynamicInvoke(new Taulmaril());
