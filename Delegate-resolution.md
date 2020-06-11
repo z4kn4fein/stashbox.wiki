@@ -32,4 +32,3 @@ You can also request a factory delegate with just type objects.
 var factory = container.ResolveFactory(typeof(IHuman), name: null, parameterTypes: typeof(IWeapon));
 var catti = factory.DynamicInvoke(new Taulmaril());
 ```
-> Any number of type arguments are supported.
