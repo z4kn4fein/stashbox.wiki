@@ -27,7 +27,7 @@ container.Register<ICreature, Dwarf>("Bruenor")
 In some cases, you may want to use already instantiated services as dependencies:
 ```c#
 var elf = new Elf();
-container.RegisterInstanceAs<ICreature>(elf);
+container.RegisterInstance<ICreature>(elf);
 ```
 > The container will always return with the prepared instance when an `ICreature` is requested.
 
@@ -35,7 +35,7 @@ You can also register multiple instances at the same time:
 ```c#
 var dizzt = new Drizzt();
 var bruenor = new Bruenor();
-container.RegisterInstancesAs<ICreature>(dizzt, bruenor);
+container.RegisterInstances<ICreature>(dizzt, bruenor);
 ```
 
 ## ReMap
@@ -66,6 +66,6 @@ class Drizzt : IDrow
 }
 
 container.Register<IDrow, Drizzt>(context => context
-    .WithInjectionParameter("rightHand", new Icingdeath()
+    .WithInjectionParameter("rightHand", new Icingdeath())
     .WithInjectionParameter("leftHand", new Twinkle());
 ```
