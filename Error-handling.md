@@ -2,7 +2,7 @@ When something goes wrong with the internal state of the container, it throws a 
 
 ## ResolutionFailedException
 This exception could pop up:
-* **When a dependency is missing from the resolution graph**
+* **When a dependency is missing from the resolution graph**:
     ```c#
     class Service
     {
@@ -19,14 +19,13 @@ This exception could pop up:
     `Constructor Void .ctor(Dependency) found with unresolvable parameter: (Namespace.Dependency)dep.`  
     `Constructor Void .ctor(Dependency2) found with unresolvable parameter: (Namespace.Dependency2)dep2.`*
 
-* **When the requested type is unresolvable**
-
+* **When the requested type is unresolvable**:  
     When your top-level resolution request points to a service which is not resolvable, the following exception message shows:
 
     *`Could not resolve type Namespace.Service.`  
     `Service is not registered or unresolvable type requested.`*
 
-* **When a member is unresolvable**  
+* **When a member is unresolvable**:  
     Let's see what happens when we are facing this issue with the following type:
     ```c#
     class Service
@@ -93,21 +92,17 @@ The exception message is:
 ## InvalidRegistrationException
 During the service registration, the container executes validation rules on the service types and if the validation fails, it throws an `InvalidRegistrationException`.
 It could show the following messages:
-- When the implementation does not implement the service type like `Register(typeof(ICar), typeof(MotorCycle))`:
-
+- When the implementation does not implement the service type like `Register(typeof(ICar), typeof(MotorCycle))`:  
   *`The type Namespace.MotorCycle does not implement the service type Namespace.ICar.`*
 
-- The given type is not resolvable like `Register<IService>()`:
-
+- The given type is not resolvable like `Register<IService>()`:  
   *`The type Namespace.IService could not be resolved. It's probably an interface, abstract class or primitive type.`*
 
 ## LifetimeValidationFailedException
 This exception pops up when the lifetime validation feature of the container is turned on and the validation fails at some point. Depending on which phase of the validation failed, the exception message could be one of the following:
-- When the life-span of a dependency is shorter then its parent's:
-  
+- When the life-span of a dependency is shorter then its parent's:  
   *`The life-span of Namespace.Service (ScopedLifetime|10) is shorter than its direct or indirect parent's Namespace.Dependency (Singleton|20). 
 This could lead to incidental lifetime promotions with longer life-span, it's recommended to double check your lifetime configurations.`*
 
-- When a `Scoped` service is requested from the **root scope**:
-
+- When a `Scoped` service is requested from the **root scope**:  
   *`Resolution of Namespace.Service (ScopedLifetime) from the root scope is not allowed, that would promote the service's lifetime to singleton.`*
