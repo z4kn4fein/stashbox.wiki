@@ -91,8 +91,8 @@ The exception message is:
 *`The type Namespace.Service is already registered.`*
 
 ## InvalidRegistrationException
-During the service registration the container executes some validation rules on the given service types, and if the validation fails, it throws an `InvalidRegistrationException`.
-The exceptions messages are the following:
+During the service registration, the container executes validation rules on the service types and if the validation fails, it throws an `InvalidRegistrationException`.
+It could show the following messages:
 - When the implementation does not implement the service type like `Register(typeof(ICar), typeof(MotorCycle))`:
 
   *`The type Namespace.MotorCycle does not implement the service type Namespace.ICar.`*
@@ -100,3 +100,14 @@ The exceptions messages are the following:
 - The given type is not resolvable like `Register<IService>()`:
 
   *`The type Namespace.IService could not be resolved. It's probably an interface, abstract class or primitive type.`*
+
+## LifetimeValidationFailedException
+This exception pops up when the lifetime validation feature of the container is turned on and the validation fails at some point. Depending on which phase of the validation failed, the exception message could be one of the following:
+- When the life-span of a dependency is shorter then its parent's:
+  
+  *`The life-span of Namespace.Service (ScopedLifetime|10) is shorter than its direct or indirect parent's Namespace.Dependency (Singleton|20). 
+This could lead to incidental lifetime promotions with longer life-span, it's recommended to double check your lifetime configurations.`*
+
+- When a `Scoped` service is requested from the **root scope**:
+
+  *`Resolution of Namespace.Service (ScopedLifetime) from the root scope is not allowed, that would promote the service's lifetime to singleton.`*
