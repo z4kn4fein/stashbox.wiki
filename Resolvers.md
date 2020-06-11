@@ -1,4 +1,4 @@
-Stasbox is using custom Resolver implementations to activate the registered services. These Resolvers are holding the rules how different types should be instantiated like `IEnumerable`, `Func<>` or even a type which is completely unknown for the container.
+Stasbox is using custom resolver implementations to activate special services. These Resolvers are holding the rules how different types should be instantiated like `IEnumerable`, `Func<>` or even a type which is completely unknown for the container.
 
 ## Pre-defined Resolvers
 * `EnumerableResolver`: It can resolve every registered type of a service as a collection type.
@@ -15,17 +15,15 @@ You can also implement your own resolver to define custom rules how your service
 ```c#
 class MagicalWeaponResolver : IResolver
 {
-    public override Expression GetExpression(IContainerContext containerContext, 
-                                             IResolutionStrategy resolutionStrategy,
-                                             TypeInformation typeInfo, 
-                                             ResolutionContext resolutionContext)
+    public Expression GetExpression(IResolutionStrategy resolutionStrategy,
+                                    TypeInformation typeInfo, 
+                                    ResolutionContext resolutionContext)
     {
         //Resolution expression generation
     }
 
-    public override bool CanUseForResolution(IContainerContext containerContext, 
-                                             TypeInformation typeInfo, 
-                                             ResolutionContext resolutionContext)
+    public bool CanUseForResolution(TypeInformation typeInfo, 
+                                    ResolutionContext resolutionContext)
     {
 	//Executes the predicate which determines that the resolver 
         //is able to activate the requested service or not.
@@ -46,7 +44,7 @@ Stashbox visits the resolvers in the following order to accomplish the current r
 3. `FuncResolver`
 4. `TupleResolver`
 5. `OptionalValueResolver`
-5. `DefaultValueResolver`
-6. **Custom, user-defined resolvers**
-7. `ParentContainerResolver`
-8. `UnknownTypeResolver`
+6. `DefaultValueResolver`
+7. **Custom, user-defined resolvers**
+8. `ParentContainerResolver`
+9. `UnknownTypeResolver`
