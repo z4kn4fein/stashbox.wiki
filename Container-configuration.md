@@ -34,7 +34,7 @@ The **re-configuration** of the container is also supported by calling the `cont
 - **TreatParameterAndMemberNameAsDependencyName()** - Enables conventional resolution, which means the container treats the constructor/method parameter or member names as dependency names used by named resolution.
 - **WithNamedDependencyResolutionForUnNamedRequests()** - Enables the resolution of a named registration when a request ha been made without dependency name but with the same type.
 - **WithExpressionCompiler()** - Forces the usage of an external expression tree compiler. This can be useful on platforms where the IL generator modules are not available, therefore the expression compiler in Stashbox couldn't work.
-  > using the Microsoft expression compiler: `new StashboxContainer(c => c.WithExpressionCompiler(Rules.ExpressionCompilers.MicrosoftExpressionCompiler))`
+  > Usage of the Microsoft expression compiler: `new StashboxContainer(c => c.WithExpressionCompiler(Rules.ExpressionCompilers.MicrosoftExpressionCompiler))`
 - **WithDefaultLifetime(lifetime)** - Sets the default lifetime, used when a service doesn't have a configured one. 
     > Usage example: `new StashboxContainer(c => c.WithDefaultLifetime(new ScopedLifetime()))`.
 - **WithLifetimeValidation()** - Enables the life-span and root resolution validation on the dependency tree.
