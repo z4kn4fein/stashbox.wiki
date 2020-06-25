@@ -46,28 +46,42 @@ container.Register<IDrow, Drizzt>(config => config.InNamedScope("CompanionsOfThe
 container.Register<IDrow, Drizzt>(config => config.InScopeDefinedBy<CompanionsOfTheHall>());
 ```
 
-## Per resolution request lifetime
-With this lifetime the requested service will behave like a singleton, but only within the dependency graph of a resolution request.
+## Per scoped request lifetime
+With this lifetime the requested service will behave like a singleton, but only within a scoped dependency request. That means every scoped service will get a new exclusive instance as dependency, which will be used by their sub-dependencies as well (like a singleton).
 ```c#
 container.Register<IDrow, Drizzt>(config => config.WithPerScopedRequestLifetime());
-
-class Entreri : IEnemyOfDrizzt { // has a dependency on Drizzt }
-class Errtu : IEnemyOfDrizzt { // has a dependency on Drizzt }
-
-// all the enemies will get the same instance of Drizzt
-var enemiesOfDrizzt = container.ResolveAll<IEnemyOfDrizzt>();
-
-// they will also get the same instance but a new one, because this is a new request
-var enemiesOfDrizztAgain = container.ResolveAll<IEnemyOfDrizzt>();
 ```
 
 ## Custom lifetime
-If you'd like to use a custom lifetime then you can create your own implementation by inheriting from the `LifetimeBase` base class and you can pass it to the `WithLifetime()` configuration method.
-```c#
-class DwarvenLifetime : LifetimeBase
-{
-}
+If you'd like to use a custom lifetime then you can create your own implementation by inheriting either from `FactoryLifetimeDescriptor` or from `ExpressionLifetimeDescriptor` depending on how do you want to manage the given service, then you can pass it to the `WithLifetime()` configuration method.
 
-container.Register<IDwarf, Bruenor>(context => context.WithLifetime(new DwarvenLifetime());
-```
-> You can check the already implemented [lifetime managers](https://github.com/z4kn4fein/stashbox/tree/master/src/Lifetime) as an example for a custom lifetime.
+- **ExpressionLifetimeDescriptor**: With this you can build your lifetime manager based on the expression form of the service instantiation.
+  ```c#
+  class DwarvenLifetime : ExpressionLifetimeDescriptor
+  {
+      protected override Expression ApplyLifetime(
+          Expression expression, // The expression which describes the service creation
+          ServiceRegistration serviceRegistration, 
+          ResolutionContext resolutionContext, 
+          Type resolveType)
+      {
+          // Lifetime managing functionality
+      }
+  }
+  ```
+
+- **FactoryLifetimeDescriptor**: With this you can build your lifetime manager based on a pre-compiled factory delegate used for service instantiation.
+  ```c#
+  class DwarvenLifetime : ExpressionLifetimeDescriptor
+  {
+      protected override Expression ApplyLifetime(
+          Func<IResolutionScope, object> factory, // The factory used for service creation
+          ServiceRegistration serviceRegistration, 
+          ResolutionContext resolutionContext, 
+          Type resolveType)
+      {
+          // Lifetime managing functionality
+      }
+  }
+  ```
+> You can check the already implemented [lifetime managers](https://github.com/z4kn4fein/stashbox/tree/master/src/Lifetime) for an example.
