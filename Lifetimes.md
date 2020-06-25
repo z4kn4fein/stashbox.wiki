@@ -72,7 +72,7 @@ If you'd like to use a custom lifetime then you can create your own implementati
 
 - **FactoryLifetimeDescriptor**: With this you can build your lifetime manager based on a pre-compiled factory delegate used for service instantiation.
   ```c#
-  class DwarvenLifetime : ExpressionLifetimeDescriptor
+  class DwarvenLifetime : FactoryLifetimeDescriptor
   {
       protected override Expression ApplyLifetime(
           Func<IResolutionScope, object> factory, // The factory used for service creation
@@ -84,4 +84,8 @@ If you'd like to use a custom lifetime then you can create your own implementati
       }
   }
   ```
+Then you can use your lifetime manager like this:
+```c#
+container.Register<IDwarf, Bruenor>(config => config.WithLifetime(new DwarvenLifetime()));
+```
 > You can check the already implemented [lifetime managers](https://github.com/z4kn4fein/stashbox/tree/master/src/Lifetime) for an example.
