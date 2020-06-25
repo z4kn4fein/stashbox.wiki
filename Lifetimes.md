@@ -1,7 +1,7 @@
 With lifetime managers you can customize the way how Stashbox will manage the lifecycle of your services.
 
 ## Default lifetime
-You can control which lifetime should be used when you don't specify one during the registration of a service. By default it's the Transient lifetime, but you can modify it with the `new StashboxContainer(config => config.WithDefaultLifetime(<LIFETIME>))` container configuration option. You can choose either from the pre-defined lifetimes in the `Lifetimes` static class or use a custom one.
+You can control which lifetime should be used when you don't specify one during the registration of a service. By default it's the Transient lifetime, but you can modify it with the `new StashboxContainer(config => config.WithDefaultLifetime(<LIFETIME>))` container configuration option. You can choose either from the pre-defined lifetimes in the `Lifetimes` static class or use a [custom one](#Custom lifetime).
 
 ## Transient lifetime
 With this lifetime configuration, a new instance is created for every resolution request.
