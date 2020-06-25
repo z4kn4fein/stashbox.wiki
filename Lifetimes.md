@@ -1,20 +1,29 @@
 With lifetime managers you can customize the way how Stashbox will manage the lifecycle of your services.
+
+## Default lifetime
+You can control which lifetime should be used when you don't specify one during the registration of a service. By default it's the Transient lifetime, but you can modify it with the `new StashboxContainer(config => config.WithDefaultLifetime(<LIFETIME>))` container configuration option. You can choose either from the pre-defined lifetimes in the `Lifetimes` static class or use a custom one.
+
 ## Transient lifetime
 With this lifetime configuration, a new instance is created for every resolution request.
-If you don't specify an explicit lifetime manager during the service registration, the container will use this configuration to control the service lifetime.
 ```c#
 container.Register<IDrow, Drizzt>();
+// or
+container.Register<IDrow, Drizzt>(config => config.WithLifetime(Lifetimes.Transient));
 ```
 
 ## Singleton lifetime
 If you register your service with a singleton lifetime, Stashbox will create an instance from the requested service at the first resolution, and will store it for further requests.
 ```c#
 container.RegisterSingleton<IDrow, Drizzt>();
+// or
+container.Register<IDrow, Drizzt>(config => config.WithLifetime(Lifetimes.Singleton));
 ```
 ## Scoped lifetime
 If you register your service with scoped lifetime, Stashbox will create a singleton instance for every scope opened from the container.
 ```c#
 container.RegisterScoped<IDrow, Drizzt>();
+// or
+container.Register<IDrow, Drizzt>(config => config.WithLifetime(Lifetimes.Scoped));
 
 using(var scope = container.BeginScope())
     var drizzt = scope.Resolve<IDrow>();
@@ -22,18 +31,25 @@ using(var scope = container.BeginScope())
 > The scoped service will be resolved to the same instance (singleton) for the entire lifetime of the scope.
 
 ## Named scope lifetime
-Same as the scoped lifetime except that the given service will only be selected by the container when the resolution request is coming from a scope with the same name.
+Same as the scoped lifetime except that the given service will be only selected when the resolution request is coming from a scope with the same name.
 ```c#
 container.Register<IDrow, Drizzt>(config => config.InNamedScope("CompanionsOfTheHall"));
 
 using(var scope = container.BeginScope("CompanionsOfTheHall"))
     var drow = scope.Resolve<IDrow>(); // Drizzt
 ```
+The same applies to services which are defining scopes within themselves:
+```c#
+container.Register<CompanionsOfTheHall>(config => config.DefinesScope("CompanionsOfTheHall"));
+container.Register<IDrow, Drizzt>(config => config.InNamedScope("CompanionsOfTheHall"));
+// Or
+container.Register<IDrow, Drizzt>(config => config.InScopeDefinedBy<CompanionsOfTheHall>());
+```
 
 ## Per resolution request lifetime
 With this lifetime the requested service will behave like a singleton, but only within the dependency graph of a resolution request.
 ```c#
-container.Register<IDrow, Drizzt>(config => config.WithPerResolutionRequestLifetime());
+container.Register<IDrow, Drizzt>(config => config.WithPerScopedRequestLifetime());
 
 class Entreri : IEnemyOfDrizzt { // has a dependency on Drizzt }
 class Errtu : IEnemyOfDrizzt { // has a dependency on Drizzt }
