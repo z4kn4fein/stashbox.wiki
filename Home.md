@@ -25,6 +25,5 @@
      - Nested wrappers like `Tuple<TService, IEnumerable<Func<TParam, Lazy<TService1>>>>`.
  - **[Custom resolvers](https://github.com/z4kn4fein/stashbox/wiki/Resolvers)** - the existing activation rutines are extendable with custom resolvers.
  - **[Custom configuration](https://github.com/z4kn4fein/stashbox/wiki/Container-configuration)** - the behavior of the container can be controlled by custom configuration options.
- - **[Error detection](https://github.com/z4kn4fein/stashbox/wiki/Error-handling)** - the container throws specific exceptions when something goes wrong.
- - **[Validation](https://github.com/z4kn4fein/stashbox/wiki/Container-diagnostics)** - detect and solve common configuration issues.
+ - **[Diagnostics](https://github.com/z4kn4fein/stashbox/wiki/Container-diagnostics)** - detect and solve common configuration issues.
  - **[Decorator support / Interception](https://github.com/z4kn4fein/stashbox/wiki/Decorators)** - decorator services can be registered and used for interception with [Castle DynamicProxy](http://www.castleproject.org/projects/dynamicproxy).
