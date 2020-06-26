@@ -16,4 +16,5 @@
 16. [[Resolvers]]
 17. [[Scopes]]
 18. [[Container configuration]]
-19. [[Error handling]]
+19. [[Container diagnostics]]
+20. [[Error handling]]
