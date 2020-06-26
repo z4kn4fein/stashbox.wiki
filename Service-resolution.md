@@ -44,7 +44,7 @@ container.Activate<IDrow>();
 container.Activate<IDrow>(new Twinkle());
 ```
 ## BuildUp
-You have the option to request an *on the fly* post-processing (member/method injection, execute container extensions etc.) on an already instantiated service with the `BuildUp()` method.
+You have the option to request an *on the fly* post-processing (member/method injection) on an already instantiated service with the `BuildUp()` method.
 ```c#
 var drizzt = new Drizzt();
 var builtDrizzt = container.BuildUp(drizzt);
