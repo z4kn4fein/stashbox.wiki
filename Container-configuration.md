@@ -36,5 +36,5 @@ The **re-configuration** of the container is also supported by calling the `cont
 - **WithExpressionCompiler()** - Forces the usage of an external expression tree compiler. This can be useful on platforms where the IL generator modules are not available, therefore the expression compiler in Stashbox couldn't work.
   > Usage of the Microsoft expression compiler: `new StashboxContainer(c => c.WithExpressionCompiler(Rules.ExpressionCompilers.MicrosoftExpressionCompiler))`
 - **WithDefaultLifetime(lifetime)** - Sets the default lifetime, used when a service doesn't have a configured one. 
-    > Usage example: `new StashboxContainer(c => c.WithDefaultLifetime(new ScopedLifetime()))`.
+    > Usage example: `new StashboxContainer(c => c.WithDefaultLifetime(Lifetimes.Scoped))`.
 - **WithLifetimeValidation()** - Enables the life-span and root resolution validation on the dependency tree.
