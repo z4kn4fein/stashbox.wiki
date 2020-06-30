@@ -41,7 +41,7 @@ container.RegisterInstances<ICreature>(dizzt, bruenor);
 ## ReMap
 Stashbox supports the remapping of already registered services. 
 
-**Important:** If there are multiple services mapped to an interface, *ReMap()* will replace all of them with the current one. If you want to replace only one specified service, use the **ReplaceExisting()** configuration e.g. `container.Register<IDwarf, Bruenor>(context => context.ReplaceExisting());`
+**Important:** If there are multiple services mapped to an interface, `ReMap()` will replace all of them with the current one. If you want to replace only one specified service, use the `ReplaceExisting()` configuration e.g. `container.Register<IDwarf, Bruenor>(context => context.ReplaceExisting());`
 ```c#
 container.Register<IDwarf, Bruenor>()
          .ReMap<IDwarf, Pwent>();
