@@ -25,6 +25,7 @@ The dependencies of the generic services are choosed by matching to their generi
 interface IConstraint { }
 interface IConstraint1 { }
 interface IConstraintTest<T> { }
+
 class ConstraintTest<T> : IConstraintTest<T> where T : IConstraint { }
 class ConstraintTest1<T> : IConstraintTest<T> where T : IConstraint1 { }
 class ConstraintArgument : IConstraint1 { }
@@ -38,7 +39,7 @@ using (var container = new StashboxContainer())
      Assert.IsInstanceOfType(inst, typeof(ConstraintTest1<ConstraintArgument>));
 }
 ```
-> The example above shows that the container chooses `ConstraintTest1` because its generic argument constraint matches to the interface implemented by the requested `ConstraintArgument`.
+> The example above shows that the container chooses `ConstraintTest1` because its generic argument constraint matches the interface implemented by the requested `ConstraintArgument`.
 
 ## Collection filters by constraints
 ```c#
@@ -51,4 +52,4 @@ using (var container = new StashboxContainer())
     Assert.AreEqual(1, inst.Length);
 }
 ```
-> The example above shows that the container filters out those services from the returned collection, whichs constraint doesn't allow the resolution of the given closed generic type.
+> The example above shows that the container filters out those services from the returned collection whichs constraint doesn't allow the resolution of the given closed generic type.
