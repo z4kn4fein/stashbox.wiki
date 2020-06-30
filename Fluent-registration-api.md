@@ -56,7 +56,6 @@ The fluent API allows the following operations:
   container.Register<IDrow, Drizzt>(context => context
       .WithConstructorByArgumentTypes(typeof(IWeapon)));
   ```
-
 - **WithConstructorByArguments(params object[] arguments)** - Selects a constructor by its arguments for resolution, those arguments will be used to invoke the selected constructor.
   ```c#
   container.Register<IDrow, Drizzt>(context => context
@@ -120,18 +119,15 @@ The fluent API allows the following operations:
   ```c#
   container.Register<IDrow, Drizzt>(context => context.InNamedScope("CompanionsOfTheHall"));
   ```
-
 - **DefinesScope(object scopeName)** - This registration would be used as a logical scope for its dependencies, the dependencies registered with the `InNamedScope()` setting with the same name are preferred during the resolution.
   ```c#
   container.Register<IDrow, Drizzt>(context => context.DefinesScope("DualWield"));
   ```
-
 - **InScopeDefinedBy<IScopeDefiner>()** - Sets a condition for the registration that it will be used only within the scope defined by the given type.
   ```c#
   container.Register<IWeapon, Twinkle>(context => context.InScopeDefinedBy<Drizzt>());
   container.Register<IDrow, Drizzt>(context => context.DefinesScope());
   ```
-
 - **DefinesScope()** - This registration would be used as a logical scope for its dependencies, the dependencies bound to the current registration by the `InScopeDefinedBy()` are preferred during the resolution.
   ```c#
   container.Register<IDrow, Drizzt>(context => context.DefinesScope());
