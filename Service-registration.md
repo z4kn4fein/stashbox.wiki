@@ -41,12 +41,11 @@ container.RegisterInstances<ICreature>(dizzt, bruenor);
 ## ReMap
 Stashbox supports the remapping of already registered services. 
 
-**Important:** If there are multiple services mapped to an interface, *ReMap()* will replace all of them with the current one.
+**Important:** If there are multiple services mapped to an interface, *ReMap()* will replace all of them with the current one. If you want to replace only one specified service, use the **ReplaceExisting()** configuration e.g. `container.Register<IDwarf, Bruenor>(context => context.ReplaceExisting());`
 ```c#
 container.Register<IDwarf, Bruenor>()
          .ReMap<IDwarf, Pwent>();
 ```
-> If you want to replace only one specified service, use the **ReplaceExisting()** configuration e.g. `container.Register<IDwarf, Bruenor>(context => context.ReplaceExisting());`
 
 ## WireUp
 Similar to the [Instance registration](https://github.com/z4kn4fein/stashbox/wiki/Service-registration#instance) except that this will tell the container, that it should execute further operations (member injection, container extensions, etc.) on the registered instance during resolution.
