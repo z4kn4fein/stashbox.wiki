@@ -1,7 +1,6 @@
 When you enable the conventional resolution, the container treats the member and method parameter names as their dependency identifier. Just like with the [Dependency attribute](https://github.com/z4kn4fein/stashbox/wiki/Resolution-by-attributes), but without using the attribute itself.
 ## Usage
-First, you have to enable the conventional resolution:
-
+First, you have to enable the conventional resolution:  
 `var container = new StashboxContainer(c => c.TreatParameterAndMemberNameAsDependencyName());`
 
 ### Parameters
@@ -22,8 +21,7 @@ container.Register<Drizzt>()
 Then, when you resolve `Drizzt`, the container will choose that registration which has a matching name to the related parameter.
 
 ### Members
-You can achieve the same as above with member injection as well.
-
+You can achieve the same as above with member injection as well.  
 With a class like this:
 ```c#
 class Drizzt
