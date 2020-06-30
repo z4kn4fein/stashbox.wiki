@@ -7,7 +7,7 @@ The validation fails when:
 - The implementation type does not implement the service type.
 - The given implementation type is already registered and the `RegistrationBehavior` container configuration option is set to `ThrowException`. 
 
-When any of above occurs the container throws a specific [exception](https://github.com/z4kn4fein/stashbox/wiki/Exceptions#servicealreadyregisteredexception).
+When any of above occurs, the container throws a specific [exception](https://github.com/z4kn4fein/stashbox/wiki/Exceptions#servicealreadyregisteredexception).
 
 ## Dependency tree validation
 During the construction of the dependency tree the container constantly checks its actual state to ensure its stability.
@@ -22,4 +22,4 @@ During the construction of the dependency tree the container constantly checks i
      - **PerScopedRequest**: 0
      - **Transient**: 0
 
-> You can check the containers state anytime by calling its `.Validate()` function.
+You can check the containers state anytime by calling its `.Validate()` function.
