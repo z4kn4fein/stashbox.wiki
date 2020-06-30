@@ -52,7 +52,7 @@ using(var scope1 = container.BeginScope())
 ```
 
 ### Disposal
-The lifetime scope tracks the resolved objects and disposes them (only if they are implements the `IDisposable` interface) when the scope is being disposed.
+The lifetime scope tracks the resolved objects and disposes them (only if they are implementing the `IDisposable` or `IAsyncDisposable` interface) when the scope is being disposed.
 You can control this behavior with some configuration:
 ```c#
 //This will include transient objects into the disposal tracking
