@@ -47,7 +47,7 @@ container.Register<IDrow, Drizzt>(config => config.InScopeDefinedBy<CompanionsOf
 ```
 
 ## Per scoped request lifetime
-With this lifetime the requested service will behave like a singleton, but only within a scoped dependency request. That means every scoped service will get a new exclusive instance as dependency, which will be used by their sub-dependencies as well (like a singleton).
+With this lifetime the requested service will behave like a singleton, but only within a scoped dependency request. That means every scoped service will get a new exclusive instance as dependency which will be used by their sub-dependencies as well (like a singleton).
 ```c#
 container.Register<IDrow, Drizzt>(config => config.WithPerScopedRequestLifetime());
 ```
