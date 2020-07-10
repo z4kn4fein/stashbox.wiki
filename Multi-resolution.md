@@ -1,48 +1,41 @@
 ## Mapping to the same type
-When you want to register multiple implementations for a service, you can request a collection of them:
+When are registering multiple implementations for a service, you can request a collection of them:
 ```c#
+// register all implementations.
 container.Register<ICreature, Dwarf>("Bruenor")
          .Register<ICreature, Drow>("Drizzt")
          .Register<ICreature, Human>("Catti-brie")
          .Register<ICreature, Barbarian>("Wulfgar")
          .Register<ICreature, Halfling>("Regis");
-```
-Then you can get all of them by calling the `ResolveAll()` method:
-```c#
+
+// get all of them.
 var companionsOfTheHall = container.ResolveAll<ICreature>();
 ```
+
 ## Injecting multiple services
-You can also get all implementations injected into constructor/member/method:
+You can also get all implementations by constructor injection:
+```c#
+class CompanionsOfTheHall
+{
+    public CompanionsOfTheHall(IEnumerable<ICreature> members)
+    { }
+}
+```
+Or property/field injection:
 ```c#
 class CompanionsOfTheHall
 {
     [Dependency]
-    public IReadOnlyCollection<ICreature> Members { get; set; }
-
-    public CompanionsOfTheHall(IEnumerable<ICreature> members)
-    { }
-	
-    //or
-	
-    public CompanionsOfTheHall(ICreature[] members)
-    { }
-
-    //or
-	
-    public CompanionsOfTheHall(ICollection<ICreature> members)
-    { }
-
-    //etc...
+    public IEnumerable<ICreature> Members { get; set; }
 }
 ```
+
 ## Result type
 You can also specify in which form you want to get the requested collection:
 ```c#
-var companions = container.Resolve<IEnumerable<ICreature>>();
+container.Resolve<IEnumerable<ICreature>>();
 // or
-companions = container.Resolve<ICreature[]>();
+container.Resolve<ICreature[]>();
 // or
-companions = container.Resolve<IReadOnlyCollection<ICreature>>();
-
-// or else
+container.Resolve<IReadOnlyCollection<ICreature>>();
 ```
