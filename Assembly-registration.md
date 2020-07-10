@@ -2,7 +2,7 @@ You can register services defined within a given assembly:
 ```c#
 container.RegisterAssembly(assembly);
 ```
->, In this case, all services defined in the given assembly will be registered by their implemented interfaces, base types, and themselves.
+> In this case, all services defined in the given assembly will be registered by their implemented interfaces, base types, and themselves.
 
 You can also register an assembly by using just a type defined in it:
 ```c#
