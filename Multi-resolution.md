@@ -1,5 +1,4 @@
-## Mapping to the same type
-When are registering multiple implementations for a service, you can request a collection of them:
+When you are registering multiple implementations for a service, you can request a collection of them:
 ```c#
 // register all implementations.
 container.Register<ICreature, Dwarf>("Bruenor")
