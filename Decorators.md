@@ -1,50 +1,88 @@
-Stashbox supports the decoration of all the built-in service types (including wrappers, open generics, etc.) by injecting the decorator service into the resolution graph. With this, you can use the decorated services like the original ones.
+Stashbox supports the registration of decorator services to take advantage of the [Decorator pattern](https://en.wikipedia.org/wiki/Decorator_pattern).
 
 ## Example
 ```c#
-public class Cloak: ICloak
-{
-}
-
-public class Piwafwi : ICloak
-{
-    public Piwafwi(ICloak cloak)
+// here we have a regular sword.
+public class Sword : IWeapon
+{ 
+    public int CalculateDamage() 
     { }
 }
 
-container.Register<ICloak, Cloak>()
-         .RegisterDecorator<ICloak, Piwafwi>();
+// let's give it some magical traits!
+public class FrostSword : IWeapon
+{
+    public FrostSword(IWeapon weapon)
+    { }
 
-var piwafwi = container.Resolve<ICloak>(); // new Piwafwi(new Cloak()));
+    public int CalculateDemage() 
+    { /* add the frost bonus to the original damage */ }
+}
+
+container.Register<IWeapon, Sword>()
+         .RegisterDecorator<IWeapon, FrostSword>();
+
+var weapon = container.Resolve<IWeapon>(); // new FrostSword(new Sword()));
 ```
 
 ## Wrappers
-The wrapped service will be the decorator which holds the original one:
+Decorators are also applied to wrapped services:
 ```c#
-container.Resolve<Lazy<ICloak>>(); // new Lazy<ICloak>(new Piwafwi(new Cloak())));
+container.Resolve<Lazy<IWeapon>>(); // new Lazy<IWeapon>(new FrostSword(new Sword())));
 ```
-The decorator can depend on the original service as a wrapper:
+The decorator can also depend on the original service as a wrapper:
 ```c#
-public class Piwafwi : ICloak
+public class FrostSword : IWeapon
 {
-    public Piwafwi(Func<ICloak> cloak)
+    public FrostSword(Func<IWeapon> weapon)
     { }
 }
 ```
 
+## Generic decorators
+Stashbox supports the registration of open generic decorators which allows the decoration of open generic services.
+
+```c#
+public class Sword<TRune> : IWeapon<TRune> { }
+public class FrostSword<TRune> : IWeapon<TRune> { }
+
+container.Register(typeof(IWeapon<>), typeof(Sword<>))
+         .RegisterDecorator(typeof(IWeapon<>), typeof(FrostSword<>));
+
+var weapon = container.Resolve<IWeapon<RuneOfIce>>(); // new FrostWind<RuneOfIce>(new Sword<RuneOfIce>());
+```
+> The generic constraint filter [described here](https://github.com/z4kn4fein/stashbox/wiki/Generics#collection-filters-by-constraints) also works with decorators.
+
 ## Lifetime
-The decorator service gets the lifetime configuration directly from the original service.
+Decorator services could have their own lifetime:
+```c#
+container.RegisterScoped<IWeapon, Sword>()
+         .RegisterDecorator<IWeapon, FrostSword>(config => config.WithTransientLifetime());
+
+// the decorator gets transient lifetime, 
+// the decorated service remains scoped.
+var weapon = container.Resolve<IWeapon>(); // Transient[new FrostSword](Scoped[new Sword()]) 
+```
+But when they don't have set any, they will use the lifetime of the decorated service.
+```c#
+container.RegisterScoped<IWeapon, Sword>()
+         // as the decorator doesn't have its own lifetime, 
+         // it'll use the decorated service's lifetime.
+         .RegisterDecorator<IWeapon, FrostSword>();
+
+// the decorator inherits the decoratee's scoped lifetime
+var weapon = container.Resolve<IWeapon>(); // Scoped[new FrostSword](Scoped[new Sword()]) 
+```
 
 ### Order of nested decorators
 The decoration order is the same as the registration order of the decorators:
 ```c#
-container.Register<ICloak, Cloak>()
-         .RegisterDecorator<ICloak, Piwafwi>()
-         .RegisterDecorator<ICloak, PiwafwiOfFireResistance>()
-         .RegisterDecorator<ICloak, PiwafwiDestroyedBySun>();
+container.Register<IWeapon, Sword>()
+         .RegisterDecorator<IWeapon, FrostSword>()
+         .RegisterDecorator<IWeapon, ChillToTheBone>()
 
 var piwafwi = container.Resolve<ICloak>(); 
-// new PiwafwiDestroyedBySun(new PiwafwiOfFireResistance(new Piwafwi(new Cloak())));
+// new ChillToTheBone(new FrostSword(new Sword()));
 ```
 
 ## Customizations
@@ -63,8 +101,7 @@ container.RegisterDecorator<IDrow, Drizzt>(context => context
 ```
 
 ## Interception
-With the decorator pattern support and with the proxy generator of [Castle DynamicProxy](http://www.castleproject.org/projects/dynamicproxy/) we can take the advantage of the Aspect Oriented Programmings benefits.
-#### Example
+With the decorator support and with the proxy generator of [Castle DynamicProxy](http://www.castleproject.org/projects/dynamicproxy/) we can take the advantage of the benefits of Aspect Oriented Programming:
 ```c#
 public class BarbarianAttackInterceptor : IInterceptor 
 {
