@@ -1,4 +1,4 @@
-You have the option to specify what conditions has to be satisfied by a service to become selected during resolution.
+You have the option to specify what conditions a service must satisfy to become selected during resolution.
 ## Parent type filter
 ```c#
 class Wulfgar : IBarbarian
