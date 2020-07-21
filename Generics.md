@@ -20,7 +20,7 @@ var drizzt = container.Resolve<IDrow<Twinkle, Icingdeath>>();
 > A registered concrete generic type has always priority over an open generic type.
 
 ## Dependency selection by contraints
-The dependencies of the generic services are choosed by matching to their generic argument constraints.
+This example shows that the container chooses `ConstraintTest1` because its generic argument constraint satisfies the interface implemented by the requested `ConstraintArgument`.
 ```c#
 interface IConstraint { }
 interface IConstraint1 { }
@@ -39,9 +39,9 @@ using (var container = new StashboxContainer())
      Assert.IsInstanceOfType(inst, typeof(ConstraintTest1<ConstraintArgument>));
 }
 ```
-> The example above shows that the container chooses `ConstraintTest1` because its generic argument constraint matches the interface implemented by the requested `ConstraintArgument`.
 
 ## Collection filters by constraints
+This example shows that the container is filtering out the services from the returned collection which doesn't satisfy the given generic constraint that needed to create the closed generic type.
 ```c#
 using (var container = new StashboxContainer())
 {
@@ -52,4 +52,3 @@ using (var container = new StashboxContainer())
     Assert.AreEqual(1, inst.Length);
 }
 ```
-> The example above shows that the container filters out those services from the returned collection which has a constraint that doesn't allow the resolution of the given closed generic type.
