@@ -90,8 +90,8 @@ With the [conditional resolution api](https://github.com/z4kn4fein/stashbox/wiki
 container.Register<IWeapon, Sword>("Sword")
          .Register<IWeapon, Axe>("Axe")
          // this decorator is selected only when the type Sword is being resolved.
-         .RegisterDecorator<IWeapon, FrostEffect>(config => config.When(t => t.Type == typeof(Sword)))
-         .RegisterDecorator<IWeapon, FireEffect>(config => config.When(t => t.Type == typeof(Axe)));
+         .RegisterDecorator<IWeapon, FrostEffect>(config => config.WhenDecoratedServiceIs<Sword>())
+         .RegisterDecorator<IWeapon, FireEffect>(config => config.WhenDecoratedServiceIs<Axe>());
 
 var sword = container.Resolve<IWeapon>("Sword"); // new FrostEffect(new Sword());
 var axe = container.Resolve<IWeapon>("Axe"); // new FireEffect(new Axe());
@@ -100,20 +100,20 @@ Another example with attributes:
 ```c#
 class Drizzt
 {
-    [Silver]
+    [ElvenSword]
     public IWeapon weapon { get; set; }
 }
 
 class Bruenor
 {
-    [Mithral]
+    [DwarvenAxe]
     public IWeapon weapon { get; set; }
 }
 
 container.Register<IWeapon, Scimitar>(config => config.WhenDependantIs<Drizzt>())
          .Register<IWeapon, Axe>(config => config.WhenDependantIs<Bruenor>())
-         .RegisterDecorator<IWeapon, Silver>(config => config.WhenHas<SilverAttribute>())
-         .RegisterDecorator<IWeapon, Mithril>(config => config.WhenHas<MithrilAttribute>());
+         .RegisterDecorator<IWeapon, Silver>(config => config.WhenHas<ElvenSwordAttribute>())
+         .RegisterDecorator<IWeapon, Mithral>(config => config.WhenHas<DwarvenAxeAttribute>());
 ```
 
 
