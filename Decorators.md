@@ -93,8 +93,8 @@ container.Register<IWeapon, Sword>("Sword")
          .RegisterDecorator<IWeapon, FrostEffect>(config => config.When(t => t.Type == typeof(Sword)))
          .RegisterDecorator<IWeapon, FireEffect>(config => config.When(t => t.Type == typeof(Axe)));
 
-var weapon = container.Resolve<IWeapon>("Sword"); // new FrostEffect(new Sword());
-var weapon = container.Resolve<IWeapon>("Axe"); // new FireEffect(new Axe());
+var sword = container.Resolve<IWeapon>("Sword"); // new FrostEffect(new Sword());
+var axe = container.Resolve<IWeapon>("Axe"); // new FireEffect(new Axe());
 ```
 Another example with attributes:
 ```c#
