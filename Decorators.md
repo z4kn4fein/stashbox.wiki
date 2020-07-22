@@ -59,8 +59,6 @@ Decorator services could have their own lifetime:
 container.RegisterScoped<IWeapon, Sword>()
          .RegisterDecorator<IWeapon, FrostEffect>(config => config.WithTransientLifetime());
 
-// the decorator gets transient lifetime, 
-// the decorated service remains scoped.
 var weapon = container.Resolve<IWeapon>(); // Transient[new FrostEffect](Scoped[new Sword()]) 
 ```
 But when they don't have set any, they will use the lifetime of the decorated service.
