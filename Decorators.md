@@ -100,21 +100,23 @@ Another example with attributes:
 class Drizzt
 {
     [ElvenSword]
-    public IWeapon weapon { get; set; }
+    public IWeapon Weapon { get; set; }
 }
 
 class Bruenor
 {
     [DwarvenAxe]
-    public IWeapon weapon { get; set; }
+    public IWeapon Weapon { get; set; }
 }
 
 container.Register<IWeapon, Scimitar>(config => config.WhenDependantIs<Drizzt>())
          .Register<IWeapon, Axe>(config => config.WhenDependantIs<Bruenor>())
          .RegisterDecorator<IWeapon, Silver>(config => config.WhenHas<ElvenSwordAttribute>())
          .RegisterDecorator<IWeapon, Mithral>(config => config.WhenHas<DwarvenAxeAttribute>());
-```
 
+var bruenor = container.Resolve<Bruenor>(); // new Bruenor { Weapon = new Mithral(new Axe()); }
+var drizzt = container.Resolve<Drizzt>(); // new Drizzt { Weapon = new Silver(new Scimitar()); }
+```
 
 ## Interception
 With the decorator support and with the proxy generator of [Castle DynamicProxy](http://www.castleproject.org/projects/dynamicproxy/) we can take the advantage of the benefits of Aspect Oriented Programming:
