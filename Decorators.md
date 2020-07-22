@@ -87,8 +87,9 @@ With the [conditional resolution api](https://github.com/z4kn4fein/stashbox/wiki
 ```c#
 container.Register<IWeapon, Sword>("Sword")
          .Register<IWeapon, Axe>("Axe")
-         // this decorator is selected only when the type Sword is being resolved.
+         // select only when the type Sword is being resolved.
          .RegisterDecorator<IWeapon, FrostEffect>(config => config.WhenDecoratedServiceIs<Sword>())
+         // select only when the type Axe is being resolved.
          .RegisterDecorator<IWeapon, FireEffect>(config => config.WhenDecoratedServiceIs<Axe>());
 
 var sword = container.Resolve<IWeapon>("Sword"); // new FrostEffect(new Sword());
