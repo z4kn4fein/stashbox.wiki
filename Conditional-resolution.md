@@ -29,8 +29,8 @@ class Yvonnel : IDrow
     public IPatron Patron { get; set; }
 }
 
-container.Register<IPatron, Mielikki>(context => context.WhenHas<NeutralGood>())
-         .Register<IPatron, Lolth>(context => context.WhenHas<ChaoticEvil>());
+container.Register<IPatron, Mielikki>(context => context.WhenHas<NeutralGoodAttribute>())
+         .Register<IPatron, Lolth>(context => context.WhenHas<ChaoticEvilAttribute>());
 ```
 ## Custom user-defined filter
 You can specify custom filters with the `When(TypeInformation)` configuration expression e.g.:
