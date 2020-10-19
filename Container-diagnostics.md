@@ -24,4 +24,4 @@ During the construction of the dependency tree, the container constantly checks 
      - **Transient**: 0
 - **Circular dependency**: when the container notices an infinite dependency loop in the resolution tree, it throws an [exception](https://github.com/z4kn4fein/stashbox/wiki/Exceptions#circulardependencyexception) with every diagnostic detail included.
 
-You can check the containers state anytime by calling its `.Validate()` function, it walks through the whole dependency tree and collects all the issues into an `AggregateException`.
+You can check the containers state anytime by calling its `.Validate()` function. This method walks through the whole dependency tree and collects all the issues into an [AggregateException](https://github.com/z4kn4fein/stashbox/wiki/Exceptions#aggregateexception).
