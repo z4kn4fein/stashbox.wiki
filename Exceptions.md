@@ -2,7 +2,7 @@ When something goes wrong with the internal state of the container, it throws a 
 
 ## ResolutionFailedException
 This exception could pop up:
-* **When a dependency is missing from the resolution graph**:
+* **When a dependency is missing from the resolution tree**:
     ```c#
     class Service
     {
@@ -41,7 +41,7 @@ This exception could pop up:
     `Unresolvable property: (Namespace.Dependency)Dep.`*
 
 ## CircularDependencyException
-When this exception occurs that means the container noticed an infinite dependency loop in the resolution graph.
+When this exception occurs that means the container noticed an infinite dependency loop in the resolution tree.
 ```c#
 class Service1
 {
