@@ -163,6 +163,10 @@ The fluent API allows the following operations:
   ```c#
   container.Register<IDrow, Drizzt>(context => context.ReplaceExisting());
   ```
+- **ReplaceOnlyIfExists()** - Tells the container that it should replace an existing registration with the current one, but only if there is an existing registration.
+  ```c#
+  container.Register<IDrow, Drizzt>(context => context.ReplaceOnlyIfExists());
+  ```
 - **AsImplementedTypes()** - The service will be mapped to all of its implemented interfaces and base types.
   ```c#
   container.Register<IDrow, Drizzt>(context => context.AsImplementedTypes());
