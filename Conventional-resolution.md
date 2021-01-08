@@ -1,7 +1,9 @@
 When you enable the conventional resolution, the container treats the member and method parameter names as their dependency identifier. Just like with the [Dependency attribute](https://github.com/z4kn4fein/stashbox/wiki/Resolution-by-attributes), but without using the attribute itself.
 ## Usage
 First, you have to enable the conventional resolution:  
-`var container = new StashboxContainer(c => c.TreatParameterAndMemberNameAsDependencyName());`
+```c#
+var container = new StashboxContainer(c => c.TreatParameterAndMemberNameAsDependencyName());
+```
 
 ### Parameters
 Let's say, you have a service class like this:
