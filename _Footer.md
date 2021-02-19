@@ -1,1 +1,0 @@
-*The name references are from the [The Legend of Drizzt](https://en.wikipedia.org/wiki/The_Legend_of_Drizzt) fantasy novel series by [R. A. Salvatore](https://en.wikipedia.org/wiki/R._A._Salvatore).*
